@@ -1,5 +1,3 @@
-<h1>Wallpaper</h1>
-
 <h2>English</h2>
 <p>If you want to publish a wallpaper that is compatible with our project in Sucrose Store, you can add your own wallpaper by visiting the <a href="https://github.com/Taiizor/Wallpaper">Wallpaper</a> repository and obtaining the necessary information from there.</p>
 <p>To get more information, you can open a topic in the <a href="https://github.com/Taiizor/Wallpaper/discussions/new/choose">Discussions</a> section.</p>
