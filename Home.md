@@ -1,14 +1,16 @@
 <h1>Home</h1>
 
-<h2>Türkçe</h2>
-<p>Çalışmamızla uyumlu bir duvar kağıdını Sucrose Mağazası'nda yayınlamak istiyorsanız, kendi duvar kağıdınızı eklemek için <a href="https://github.com/Taiizor/Wallpaper">Wallpaper</a> deposuna giderek gerekli bilgileri edinebilirsiniz.</p>
-<p>Daha fazla bilgi almak için <a href="https://github.com/Taiizor/Wallpaper/discussions/new/choose">Tartışma</a> bölümünden bir konu açabilirsiniz.</p>
-
 <h2>English</h2>
-<p>Welcome to the Sucrose wiki!</p>
-<p>Use the panel on the right to navigate trough our pages. Feel free to improve or add new ones!</p>
-<p>Enjoy using!</p>
+<p>Thank you for visiting the Sucrose Wiki! This wiki is designed to provide you with information about our project.</p>
+<p>Use the panel on the right to navigate through our pages. Feel free to explore and improve existing content, or contribute by adding new pages!</p>
+<p>We hope you find the information here useful. Enjoy using Sucrose!</p>
 
 <h2>Español</h2>
-<p>Si deseas publicar un fondo de pantalla compatible con nuestro proyecto en la Tienda Sucrose, puedes agregar tu propio fondo de pantalla visitando el repositorio de <a href="https://github.com/Taiizor/Wallpaper">Wallpaper</a> y obteniendo la información necesaria desde allí.</p>
-<p>Para obtener más información, puedes abrir un tema en la sección de <a href="https://github.com/Taiizor/Wallpaper/discussions/new/choose">Discussions</a>.</p>
+<p>¡Bienvenido/a a la Wiki de Sucrose! Esta wiki está diseñada para proporcionarte información sobre nuestro proyecto.</p>
+<p>Utiliza el panel de la derecha para navegar por nuestras páginas. ¡Siéntete libre de explorar y mejorar el contenido existente, o contribuir añadiendo nuevas páginas!</p>
+<p>Esperamos que encuentres útil la información que aquí se encuentra. ¡Disfruta usando Sucrose!</p>
+
+<h2>Türkçe</h2>
+<p>Sucrose Wiki'ye hoş geldiniz! Bu wiki, projemiz hakkında size bilgi sağlamak için tasarlanmıştır.</p>
+<p>Sayfalarımız arasında gezinmek için sağ taraftaki paneli kullanabilirsiniz. Var olan içeriği keşfetmek, iyileştirmek veya yeni sayfalar ekleyerek katkıda bulunmak tamamen size bağlıdır!</p>
+<p>Umarız burada bulunan bilgiler sizin için faydalı olur. Sucrose'u kullanmaktan keyif alın!</p>
