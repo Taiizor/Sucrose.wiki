@@ -1,5 +1,3 @@
-<h1>Home</h1>
-
 <h2>English</h2>
 <p>Thank you for visiting the Sucrose Wiki! This wiki is designed to provide you with information about our project.</p>
 <p>Use the panel on the right to navigate through our pages. Feel free to explore and improve existing content, or contribute by adding new pages!</p>
