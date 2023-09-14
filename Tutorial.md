@@ -14,4 +14,4 @@ Esperamos que encuentres útil esta tutorial mientras disfrutas usando Sucrose.
 
 Sucrose'u kullanırken bu öğreticinin size faydalı olmasını umuyoruz!
 
-[Çalma Listesi Bağlantısı](https://www.youtube.com/playlist?list=PLPU_0X-WyJi5eNcBrRkEg9uoGX0R1Z5SY)
+[Oynatma Listesi Bağlantısı](https://www.youtube.com/playlist?list=PLPU_0X-WyJi5eNcBrRkEg9uoGX0R1Z5SY)
