@@ -12,6 +12,6 @@ Esperamos que encuentres útil esta tutorial mientras disfrutas usando Sucrose.
 
 ## Türkçe
 
-Sucrose'u kullanırken bu öğreticinin size faydalı olmasını umuyoruz!
+Sucrose'yi kullanırken bu öğreticinin size faydalı olmasını umuyoruz!
 
 [Oynatma Listesi Bağlantısı](https://www.youtube.com/playlist?list=PLPU_0X-WyJi5eNcBrRkEg9uoGX0R1Z5SY)
