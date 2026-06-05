@@ -18,7 +18,7 @@ Many wallpapers can be tweaked live without re-applying them. The **Customize** 
 
 Right-click a wallpaper in the [Library](Managing-Library) and choose **Customize** (`MenuCustomize`). This launches the wallpaper's property editor through the **Property** service (`Sucrose.Property`), dispatched as Commandog `PropertyA`. The panel that appears is chosen from the wallpaper's `PropertiesType` (`Base`, `WebView`, `CefSharp`, or `MpvPlayer`), which is determined by the wallpaper type and the engine you have selected for it.
 
-> 📷 **Screenshot needed:** The Customize / Property editor window for a video wallpaper (MpvPlayer panel).
+![The Customize / Property editor window for a video wallpaper (MpvPlayer panel)](.images/Customizing-Wallpaper-1.png)
 
 ## Which wallpapers can be customized
 
@@ -70,7 +70,7 @@ When a Gif, Video, or YouTube wallpaper is rendered by a browser engine ([CefSha
 | **muted** | Mute audio |
 | **caption** | Caption/subtitle toggle |
 
-> 📷 **Screenshot needed:** The Customize / Property editor window for a web/browser wallpaper showing the filter sliders.
+![The Customize / Property editor window for a web/browser wallpaper showing the filter sliders](.images/Customizing-Wallpaper-2.png)
 
 ## Author-defined controls (Web wallpapers)
 

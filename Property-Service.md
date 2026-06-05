@@ -98,7 +98,7 @@ Each property type in the wallpaper's schema maps to a WPF `UserControl`:
 
 These correspond directly to the control types authors define in `SucroseProperties.json`. For the authoring side — field names, the `PropertyListener` template, and localization (`loc_*`) — see [Create Customization Controls](Create-Customization-Controls).
 
-> 📷 **Screenshot needed:** the Property (Customize) window showing a mix of slider, dropdown, checkbox, and color-picker controls for a wallpaper.
+![The Property (Customize) window showing a mix of slider, dropdown, checkbox, and color-picker controls for a wallpaper](.images/Property-Service-1.png)
 
 ## Error handling
 

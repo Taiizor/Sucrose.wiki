@@ -59,7 +59,7 @@ GIF wallpapers expose an adjustment panel that depends on the rendering engine:
 
 Open the panel from the Library card's **Customize** entry. Changes re-apply live without restarting the wallpaper. See [Customizing Wallpaper](Customizing-Wallpaper) and [Create Property Listener & Filters](Create-Property-Listener-Filters).
 
-> 📷 **Screenshot needed:** The Customize panel for a GIF wallpaper showing the MpvPlayer property sliders.
+![The Customize panel for a GIF wallpaper showing the MpvPlayer property sliders](.images/Type-Gif-1.png)
 
 ## Interactivity and performance
 

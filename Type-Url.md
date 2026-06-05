@@ -55,7 +55,7 @@ URL wallpapers are convenient but come with real trade-offs:
 
 URL wallpapers use the browser engine, so the engine's Customize panel applies where relevant (the same CSS-style filter set as other browser-served types: scale/zoom, saturate, hue-rotate, brightness, contrast, blur, grayscale, sepia, invert, mirror, animation). Because the page is external, filters style the *rendered* page; you cannot inject custom controls into a site you don't own. See [Customizing Wallpaper](Customizing-Wallpaper).
 
-> 📷 **Screenshot needed:** A URL wallpaper showing a live external page on the desktop.
+![A URL wallpaper showing a live external page on the desktop](.images/Type-Url-1.png)
 
 ## Tips
 

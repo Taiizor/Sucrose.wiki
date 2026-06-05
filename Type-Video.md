@@ -75,7 +75,7 @@ The Customize panel depends on the engine:
 
 Changes re-apply live. See [Customizing Wallpaper](Customizing-Wallpaper).
 
-> 📷 **Screenshot needed:** The Customize panel for a Video wallpaper rendered by MpvPlayer.
+![The Customize panel for a Video wallpaper rendered by MpvPlayer](.images/Type-Video-1.png)
 
 ## Interactivity and performance
 

@@ -67,7 +67,7 @@ These map to the global wallpaper settings (loop, shuffle, stretch, volume) so t
 
 YouTube wallpapers use the browser engine's filter panel: scale (zoom), saturate, hue-rotate, brightness, contrast, blur, grayscale, sepia, invert, mirror, animation effect, playbackRate, muted, and **caption**. Changes re-apply live. See [Customizing Wallpaper](Customizing-Wallpaper).
 
-> 📷 **Screenshot needed:** The Customize panel for a YouTube wallpaper showing the caption and playbackRate controls.
+![The Customize panel for a YouTube wallpaper showing the caption and playbackRate controls](.images/Type-YouTube-1.png)
 
 ## Caveats
 

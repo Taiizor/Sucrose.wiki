@@ -79,11 +79,11 @@ To tweak a diagram, just edit its ```mermaid block in the page.
 
 ## Screenshot checklist (the only assets still needed)
 
-**32 screenshot placeholders** remain across 28 pages, each marked with a
+**25 screenshot placeholders** remain across 22 pages, each marked with a
 `> 📷 **Screenshot needed:**` blockquote. Capture each one, add the image to the wiki,
 and replace the placeholder blockquote with the image. Grouped by page:
 
-> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, the Undo-Internals and Uninstalling-Sucrose screenshots, both Discord-Rich-Presence screenshots, and all 3 Theme-Tray-Startup screenshots.
+> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, the Undo-Internals and Uninstalling-Sucrose screenshots, both Discord-Rich-Presence screenshots, all 3 Theme-Tray-Startup screenshots, and the wallpaper-type Customize panels (Type-Gif, Type-Video, Type-Url, Type-YouTube, both Customizing-Wallpaper, Property-Service).
 
 ### Automation-Examples.md
 - [ ] `Sucrose.Commandog.exe` console output after running `✔Test✖true✖42✖hello`, showing the `Test Values:` line and the three parsed values.
@@ -111,10 +111,6 @@ and replace the placeholder blockquote with the image. Grouped by page:
 
 ### Create-Step-By-Step.md
 - [ ] The Portal "Create Theme" dialog showing the Title/Description/Author/Contact fields, tag chips, thumbnail/preview pickers, and the type-specific Source input.
-
-### Customizing-Wallpaper.md
-- [ ] The Customize / Property editor window for a video wallpaper (MpvPlayer panel).
-- [ ] The Customize / Property editor window for a web/browser wallpaper showing the filter sliders.
 
 ### Data-Locations.md
 - [ ] Windows File Explorer at `%AppData%\Sucrose` with the `Setting`, `Log`, `Cache`, `Library`, and `Showcase` folders expanded one level.
@@ -145,26 +141,11 @@ and replace the placeholder blockquote with the image. Grouped by page:
 ### Portal-Interface-Tour.md
 - [ ] The Portal main window with the top navigation bar and toolbar, a populated Library, and the bottom status bar visible.
 
-### Property-Service.md
-- [ ] The Property (Customize) window showing a mix of slider, dropdown, checkbox, and color-picker controls for a wallpaper.
-
 ### Quick-Start.md
 - [ ] The Portal main window on the Library page right after first launch, showing the auto-imported Showcase wallpapers.
 
 ### Troubleshooting-Common.md
 - [ ] Portal → Settings → Wallpaper page showing the per-type engine selectors (used to switch engines while troubleshooting).
-
-### Type-Gif.md
-- [ ] The Customize panel for a GIF wallpaper showing the MpvPlayer property sliders.
-
-### Type-Url.md
-- [ ] A URL wallpaper showing a live external page on the desktop.
-
-### Type-Video.md
-- [ ] The Customize panel for a Video wallpaper rendered by MpvPlayer.
-
-### Type-YouTube.md
-- [ ] The Customize panel for a YouTube wallpaper showing the caption and playbackRate controls.
 
 ### Using-Store.md
 - [ ] Portal → Store page (FullStorePage) with the category navigation on the left and a grid of wallpaper cards.
