@@ -31,7 +31,7 @@ When launched interactively, Undo shows a localized **Yes / No / Cancel** dialog
 | **No** | Yes | No — keeps `%AppData%\Sucrose` |
 | **Cancel** | No (abort) | — |
 
-> 📷 **Screenshot needed:** the Sucrose Undo Yes/No/Cancel uninstall confirmation dialog.
+![The Sucrose Undo Yes/No/Cancel uninstall confirmation dialog](.images/Undo-Internals.png)
 
 ## Removal sequence
 

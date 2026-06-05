@@ -79,11 +79,11 @@ To tweak a diagram, just edit its ```mermaid block in the page.
 
 ## Screenshot checklist (the only assets still needed)
 
-**39 screenshot placeholders** remain across 32 pages, each marked with a
+**37 screenshot placeholders** remain across 30 pages, each marked with a
 `> 📷 **Screenshot needed:**` blockquote. Capture each one, add the image to the wiki,
 and replace the placeholder blockquote with the image. Grouped by page:
 
-> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other) and the Setting-folder screenshot on Settings-Overview.
+> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, and the Undo-Internals and Uninstalling-Sucrose screenshots.
 
 ### Automation-Examples.md
 - [ ] `Sucrose.Commandog.exe` console output after running `✔Test✖true✖42✖hello`, showing the `Test Values:` line and the three parsed values.
@@ -174,12 +174,6 @@ and replace the placeholder blockquote with the image. Grouped by page:
 
 ### Type-YouTube.md
 - [ ] The Customize panel for a YouTube wallpaper showing the caption and playbackRate controls.
-
-### Undo-Internals.md
-- [ ] The Sucrose Undo Yes/No/Cancel uninstall confirmation dialog.
-
-### Uninstalling-Sucrose.md
-- [ ] Windows "Installed apps" list with the Sucrose Wallpaper Engine entry and its Uninstall option.
 
 ### Using-Store.md
 - [ ] Portal → Store page (FullStorePage) with the category navigation on the left and a grid of wallpaper cards.

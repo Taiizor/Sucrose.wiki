@@ -20,7 +20,7 @@ Sucrose uninstalls cleanly through Windows **Apps & Features**, which runs the d
 
 Windows reads the `UninstallString` from `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Sucrose` (Sucrose installs per-user, so the uninstall entry is under `HKCU`) and runs `%LocalAppData%\Sucrose\Sucrose.Undo\Sucrose.Undo.exe`.
 
-> 📷 **Screenshot needed:** Windows "Installed apps" list with the Sucrose Wallpaper Engine entry and its Uninstall option.
+![Windows "Installed apps" list with the Sucrose Wallpaper Engine entry and its Uninstall option](.images/Uninstalling-Sucrose.png)
 
 ---
 
