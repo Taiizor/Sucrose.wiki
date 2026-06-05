@@ -2,7 +2,7 @@
 
 A **Video wallpaper** (type value `3`, `Video`) plays a local video file — an `.mp4`, `.mkv`, `.webm`, and many more — as your desktop background. Video is the type to reach for when you want a smooth, cinematic, looping scene with the lowest practical overhead: the default engine, MpvPlayer (libmpv), is hardware-accelerated and far lighter than a browser. This page covers accepted formats, the engines that can play video, hardware acceleration, audio, customization, and limits.
 
-![Video wallpaper example](../.screenshots/Video.gif)
+![Video wallpaper example](.images/Video.gif)
 
 ## Contents
 

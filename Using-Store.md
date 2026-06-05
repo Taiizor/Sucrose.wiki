@@ -25,7 +25,7 @@ The Store is the second item in the top navigation (menu item **General2**, icon
 
 > 📷 **Screenshot needed:** Portal → Store page (FullStorePage) with the category navigation on the left and a grid of wallpaper cards.
 
-![Store view](../.screenshots/Store.png)
+![Store view](.images/Store.png)
 
 ## The two backends
 

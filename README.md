@@ -267,7 +267,7 @@ blockquote with the image. Grouped by page:
 ### Wallpaper-Types.md
 - [ ] Wallpaper-Types.md: Diagram — a 6-box row of the wallpaper types (Gif, Url, Web, Video, YouTube, Application), each with a representative icon, fanning out to the engines that can render them.
 
-> Inline screenshot/preview references such as `../.screenshots/Preview.png` and the per-type `*.gif`
+> Inline screenshot/preview references such as `.images/Preview.png` and the per-type `*.gif`
 > previews in `Home.md` and the `Type-*` pages point at existing repo assets and are **not** counted
 > as placeholders above. On the GitHub Wiki those relative paths will not resolve — re-upload the
 > images to the wiki (or use absolute raw URLs) when publishing.

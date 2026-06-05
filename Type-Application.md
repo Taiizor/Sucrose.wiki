@@ -2,7 +2,7 @@
 
 An **Application wallpaper** (type value `5`, `Application`) runs a real external program — a game, a screensaver, a graphics demo, or any Windows app — as your live desktop background. Instead of *rendering* content, Sucrose's **Aurora** engine launches the actual executable and **reparents its window** behind your desktop icons, one instance per monitor. This is the most open-ended type: anything that opens a window can become a wallpaper. This page covers how it works, its arguments, and its limitations.
 
-![Application wallpaper example](../.screenshots/Application.gif)
+![Application wallpaper example](.images/Application.gif)
 
 ## Contents
 

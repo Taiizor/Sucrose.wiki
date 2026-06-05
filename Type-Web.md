@@ -2,7 +2,7 @@
 
 A **Web wallpaper** (type value `2`, `Web`) is a local HTML/CSS/JavaScript theme that runs as your desktop background. It is the most powerful wallpaper type in Sucrose: it is **interactive** (it receives mouse and keyboard input) and it is the **only** type that receives Sucrose's live data — the audio-reactive `SucroseAudioData` callback and the full suite of system-status callbacks (CPU, GPU, memory, network, battery, and more). If you want a music visualizer, an equalizer, or an on-desktop system monitor, you build it as a Web wallpaper. This page explains what a Web wallpaper is, how it runs, and what it can do.
 
-![Web wallpaper example](../.screenshots/Web.gif)
+![Web wallpaper example](.images/Web.gif)
 
 ## Contents
 

@@ -2,7 +2,7 @@
 
 A **YouTube wallpaper** (type value `4`, `YouTube`) plays a YouTube video — or an entire playlist — live on your desktop. You paste a YouTube or YouTube Music URL and Sucrose embeds it via the YouTube IFrame player, complete with JavaScript playback controls (play/pause, loop, shuffle, speed). It is ideal for music videos, ambient loops, lo-fi playlists, and relaxing scenes you don't want to download. This page covers what a YouTube wallpaper is, its engines, the URLs it accepts, playback controls, and its caveats.
 
-![YouTube wallpaper example](../.screenshots/YouTube.gif)
+![YouTube wallpaper example](.images/YouTube.gif)
 
 ## Contents
 

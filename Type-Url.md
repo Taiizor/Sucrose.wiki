@@ -2,7 +2,7 @@
 
 A **URL wallpaper** (type value `1`, `Url`) displays a remote web page — any `http`/`https` address — live on your desktop. Unlike a [Web](Type-Web) wallpaper (which is a local, self-contained HTML/JS theme you author), a URL wallpaper simply points a browser engine at an external website. It is the quickest way to put a live web page, a shader playground, an online clock, or your own hosted page behind your icons. This page explains what a URL wallpaper is, its engines, how to apply one, and its important caveats.
 
-![URL wallpaper example](../.screenshots/Url.gif)
+![URL wallpaper example](.images/Url.gif)
 
 ## Contents
 

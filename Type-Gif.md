@@ -2,7 +2,7 @@
 
 A **GIF wallpaper** (type value `0`, `Gif`) turns an animated `.gif` file into your desktop background. It is the simplest type to create — drop in a GIF and you are done — and it is also the most flexible when it comes to engine choice: five of Sucrose's seven engines can render a GIF, so you can trade quality, memory, and feature set to suit your machine. This page covers what a GIF wallpaper is, the engines that render it, how to apply and tune one, and its limits.
 
-![GIF wallpaper example](../.screenshots/Gif.gif)
+![GIF wallpaper example](.images/Gif.gif)
 
 ## Contents
 
