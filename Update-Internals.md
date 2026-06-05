@@ -46,7 +46,22 @@ On startup (`App.OnStartup` → `Configure`):
 | 8 | `StepDownloading` | Download the asset via the chosen module, driving a progress ring + taskbar progress. |
 | 9 | `StepExtracting` / `StepRunning` | After download, by extension type: `Compressed` → extract the 7-Zip then run the extracted `.exe`; `Executable` → run the installer directly. |
 
-> 🖼️ **Diagram needed:** the update step pipeline as a flowchart — Cache → Network → Releases → Release → Comparing → Searching → (Silent) → Downloading → Extracting/Running, with the abort-on-false branches.
+```mermaid
+flowchart TD
+    S1["1. StepCache<br/>clear / recreate cache"] --> S2["2. StepNetwork<br/>connectivity + telemetry"]
+    S2 --> S3["3. StepReleases<br/>fetch release list (GitHub / Soferity)"]
+    S3 --> S4["4. StepRelease<br/>pick newest (skip pre-release on Release)"]
+    S4 --> S5{"5. StepComparing<br/>newer version?"}
+    S5 -->|no| Abort["abort — already up to date"]
+    S5 -->|yes| S6["6. StepSearching<br/>match installer asset"]
+    S6 --> S7["7. StepSilent<br/>SemiSilent: reveal window"]
+    S7 --> S8["8. StepDownloading<br/>Native or Downloader + progress"]
+    S8 --> S9{"9. ExtensionType"}
+    S9 -->|Compressed| Ext["StepExtracting<br/>extract 7-Zip, run .exe"]
+    S9 -->|Executable| RunEx["StepRunning<br/>run installer (/s if CompleteSilent)"]
+```
+
+> Each step must return `true` to proceed; any step returning `false` aborts the chain.
 
 ## Settings and enums
 

@@ -66,7 +66,22 @@ del "%~f0"
 
 In words: `taskkill` the Undo process itself, wait 3 seconds for handles to release, recursively delete the remaining install / runtime / uninstall paths, then delete the batch file. This is how the last on-disk traces are removed after the WPF process is already gone.
 
-> 🖼️ **Diagram needed:** Undo removal sequence — confirm dialog → kill all Sucrose processes (3 passes) → restore desktop → delete install (keep Undo/Runtime) → optional data delete → remove shortcuts + registry key → spawn del_<guid>.bat → self-delete.
+```mermaid
+flowchart TD
+    Start["Sucrose.Undo.exe"] --> Dlg{"Yes / No / Cancel"}
+    Dlg -->|Cancel| Abort["abort, no changes"]
+    Dlg -->|Yes or No| Kill["kill all Sucrose processes<br/>3 passes, 1s apart"]
+    Kill --> Desk["restore desktop icons<br/>+ RefreshDesktop()"]
+    Desk --> DelInstall["delete %LocalAppData%/Sucrose<br/>keep Undo + Runtime folders"]
+    DelInstall --> Data{"choice == Yes?"}
+    Data -->|yes| DelData["also delete %AppData%/Sucrose"]
+    Data -->|no| KeepData["keep user data"]
+    DelData --> Short["remove Desktop + Start-Menu shortcuts"]
+    KeepData --> Short
+    Short --> Reg["delete HKCU Uninstall key (Sucrose)"]
+    Reg --> Bat["spawn %TEMP%/del_&lt;guid&gt;.bat"]
+    Bat --> Self["batch: taskkill Undo,<br/>delete install/runtime/uninstall, self-delete"]
+```
 
 ## Registry and the uninstall entry
 

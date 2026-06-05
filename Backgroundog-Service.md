@@ -36,7 +36,21 @@ Startup sequence (`App.Main`):
 
 `Internal.Exit` defaults to `true`. When there is **no live wallpaper** after a retry sequence, `Attempt.Start()` sets `Exit = false` and the service terminates itself — Backgroundog never lingers without a wallpaper to feed.
 
-> 🖼️ **Diagram needed:** Backgroundog lifecycle — on-demand launch via Commandog → single-instance gate → Initialize loop (Specification + Performance/Condition/Attempt) → self-exit when no live wallpaper.
+```mermaid
+flowchart TD
+    Cmd["Commandog: ✔Backgroundog✖&lt;path&gt;"] --> Gate{"Instance.Basic<br/>single-instance gate"}
+    Gate -->|already running| Stop1["exit"]
+    Gate -->|first instance| Init["Initialize.Start()"]
+    Init --> Loop["Loop: AppTime = 1000 ms<br/>InitializeTimer tick = 100 ms"]
+    Loop --> Spec["Specification.Start()<br/>collect all sensors"]
+    Spec --> Pick{"live wallpaper?"}
+    Pick -->|"running, not paused"| Perf["Performance.Start()<br/>should a rule trip?"]
+    Pick -->|"paused / closed"| Cond["Condition.Start()<br/>should it resume?"]
+    Pick -->|none| Attempt["Attempt.Start()<br/>retry Run() up to 5x"]
+    Attempt -->|nothing starts| Exit["Exit = false<br/>service self-terminates"]
+    Perf --> Loop
+    Cond --> Loop
+```
 
 ## Timers and timing constants
 
@@ -120,7 +134,18 @@ After collection, `Specification.Start()` builds a single payload of **10 `JObje
 
 The active transport is selected by the `CommunicationType` setting (default `Transmission`) on the engine side; the producer reads the `*Required`/`TransmissionPort` flags the engine sets. The payload is JSON-serialized with Newtonsoft (`Formatting.None`, `TypeNameHandling.None`). Only the **WebView** and **CefSharp** engines consume this channel (`#if LIVE_WEBVIEW || LIVE_CEFSHARP`). See [IPC](IPC) for the full transport mechanics.
 
-> 🖼️ **Diagram needed:** Backgroundog data pump — Specification.Start() builds the 10-JObject payload → branches on PipeRequired/SignalRequired/TransmissionRequired → WebView/CefSharp Web.cs server → JS bridge ExecuteScriptAsync.
+```mermaid
+flowchart LR
+    Spec["Specification.Start()<br/>builds 10-JObject payload<br/>Bios/Date/Audio/Memory/Battery/<br/>Graphic/Network/Storage/Processor/Motherboard"]
+    Spec -->|PipeRequired| Pipe["StartClient(json)<br/>Backgroundog.Pipe"]
+    Spec -->|SignalRequired| Signal["FileSave<br/>Backgroundog-&lt;guid&gt;.sgnl"]
+    Spec -->|TransmissionRequired| Trans["TCP loopback<br/>: TransmissionPort"]
+    Pipe --> Web["WebView / CefSharp<br/>Web.cs server"]
+    Signal --> Web
+    Trans --> Web
+    Web --> Exec["Compatible hooks<br/>ExecuteScriptAsync"]
+    Exec --> JS["Wallpaper JS<br/>SucroseAudioData / Sucrose&lt;X&gt;Data"]
+```
 
 ## The data contract (field reference)
 

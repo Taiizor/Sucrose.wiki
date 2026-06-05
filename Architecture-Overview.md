@@ -2,7 +2,24 @@
 
 Sucrose is **not** a single monolithic application. It is a constellation of small, independent Windows executables that cooperate through three loose coupling mechanisms: short-lived process spawning (`Sucrose.Commandog.exe`), named-pipe / file-signal / TCP-loopback IPC, and shared on-disk state (settings JSON, readonly constants, and wallpaper library files). The design goal is fault isolation: each concern — UI, rendering, monitoring, crash reporting, updating, uninstall — runs in its own process so that a crash in one does not take down the wallpaper or the tray icon. This page is the developer entry point to the multi-process model: the process roster, why processes are separated, the physical-to-logical folder mapping, who spawns whom, and the conditional-compilation symbols that vary shared code per process.
 
-> 🖼️ **Diagram needed:** A "who-spawns-whom" map: Launcher (entry point) at the root, branching through Commandog to Portal, the live engine, Backgroundog, Reportdog, Update, Property, Watchdog, and Undo.
+```mermaid
+flowchart TD
+    User(["User"]) --> Launcher["Sucrose.Launcher.exe<br/>tray entry point"]
+    Launcher -. owns .-> Tray["System tray icon<br/>+ Discord Rich Presence"]
+    Launcher -->|spawns| Commandog["Sucrose.Commandog.exe<br/>command dispatcher"]
+
+    Commandog --> Portal["Sucrose.Portal.exe"]
+    Commandog --> Engine["Live engine<br/>Sucrose.Live.*.exe"]
+    Commandog --> Backgroundog["Sucrose.Backgroundog.exe"]
+    Commandog --> Reportdog["Sucrose.Reportdog.exe"]
+    Commandog --> Update["Sucrose.Update.exe"]
+    Commandog --> Property["Sucrose.Property.exe"]
+    Commandog --> Watchdog["Sucrose.Watchdog.exe"]
+
+    Any["Any process throws"] -->|"Watchdog command (Base64)"| Commandog
+    Windows(["Windows Apps &amp; Features"]) --> Undo["Sucrose.Undo.exe<br/>uninstaller"]
+    Engine -. spawns .-> Children["msedgewebview2 /<br/>CefSharp.BrowserSubprocess"]
+```
 
 ## Contents
 

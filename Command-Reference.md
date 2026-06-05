@@ -105,7 +105,18 @@ The `CommandType` enum (`src/Shared/Sucrose.Shared.Dependency/Enum/CommandType.c
 | 30 | `QuotingGoogle` | `[0]=url` | `Processor.Run(url)`. |
 | 31 | `QuotingTranslate` | `[0]=url` | `Processor.Run(url)`. |
 
-> 🖼️ **Diagram needed:** A flow showing an emitter (Portal/Launcher/engine) building a `✔Command✖value` string → spawning `Sucrose.Commandog.exe` → Commandog parsing the string → switch dispatching to either `Processor.Run`/`Processor.Kill` or a shared helper → the target `.exe` launching.
+```mermaid
+flowchart LR
+    Emitter["Emitter<br/>Portal / Launcher tray / engine"] -->|"builds ✔Command✖value"| Spawn["spawn<br/>Sucrose.Commandog.exe"]
+    Spawn --> Parse{"starts with ✔<br/>and contains ✖ ?"}
+    Parse -->|no| Ignore["ignored"]
+    Parse -->|yes| Switch["Enum.TryParse&lt;CommandType&gt;<br/>switch on command"]
+    Switch --> Run["Processor.Run /<br/>Processor.Kill"]
+    Switch --> Helper["shared helper<br/>Run.Start / Import / Reset / Scheduler"]
+    Run --> Target["target .exe launches"]
+    Helper --> Target
+    Target --> Done["Commandog Environment.Exit(0)"]
+```
 
 ## ArgumentCommandType — settings-page targets
 

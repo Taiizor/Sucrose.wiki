@@ -2,7 +2,25 @@
 
 This page traces the runtime lifecycle of the Sucrose process stack: the cold start from `Sucrose.Launcher.exe` (single-instance gate → `Configure()` → tray icon + signal channel + Discord), how the wallpaper auto-restores on launch, the configuration helpers every process runs first, and the two teardown paths — "Exit" (leave the wallpaper running) versus "Close" (full stack teardown). It is a developer reference and complements the [Architecture Overview](Architecture-Overview) (who exists) with *when and in what order things happen*.
 
-> 🖼️ **Diagram needed:** A timeline/sequence diagram of the cold start: Launcher `OnStartup` → `Instance.Basic` → `Configure()` → `TrayIconManager.Start()` (engine auto-restore, Reportdog, update check) → signal channel → Discord.
+```mermaid
+sequenceDiagram
+    actor User
+    participant L as Launcher
+    participant Tray as TrayIconManager
+    participant Cmd as Commandog
+    participant Eng as Live engine
+    User->>L: run Sucrose.Launcher.exe
+    L->>L: OnStartup, SetLanguage(Culture)
+    L->>L: Instance.Basic mutex gate (first instance)
+    L->>L: Configure()
+    L->>Tray: TrayIconManager.Start()
+    Tray->>Cmd: Engine.Command(false) auto-restore
+    Cmd->>Eng: spawn Backgroundog, then Live engine
+    Tray->>Cmd: Reportdog.Command() flush reports
+    Tray->>Cmd: silent Update check (if Auto)
+    L->>L: LauncherManager.StartChannel (signal)
+    L->>L: Discord.Initialize() 5s timer
+```
 
 ## Contents
 

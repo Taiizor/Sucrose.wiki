@@ -2,7 +2,21 @@
 
 Sucrose's separate Windows processes coordinate through **four** distinct mechanisms that fall into two categories. The first category is **live-data channels** — three functionally interchangeable transports (**Pipe**, **Signal**, **Transmission**) that push live system/audio data from `Backgroundog` to the running web engine, plus a tray-control channel that lets the Portal and Backgroundog drive the Launcher's tray icon. The second category is the **command bus** — the one-shot, process-launch string protocol handled by `Sucrose.Commandog`, described separately on the [Commandog Dispatcher](Commandog-Dispatcher) and [Command Reference](Command-Reference) pages. This page is the developer reference for the live-data channels: the exact pipe/signal/port names, the shared payload schema, and the end-to-end flow.
 
-> 🖼️ **Diagram needed:** Producer (Backgroundog) → one of {Pipe, Signal, Transmission} → Consumer (WebView/CefSharp engine) → `ExecuteScriptAsync` → JavaScript in the wallpaper page. Plus the tray-control side channel (Portal/Backgroundog → Signal → Launcher → TrayIconManager).
+```mermaid
+flowchart LR
+    BG["Sucrose.Backgroundog<br/>Specification.Start()"]
+    BG -->|PipeRequired| Pipe["Named Pipe<br/>...Backgroundog.Pipe"]
+    BG -->|SignalRequired| Signal["Signal file<br/>Backgroundog-&lt;guid&gt;.sgnl"]
+    BG -->|TransmissionRequired| Trans["TCP loopback<br/>127.0.0.1 : TransmissionPort"]
+    Pipe --> Eng
+    Signal --> Eng
+    Trans --> Eng
+    Eng["WebView / CefSharp engine<br/>Web.StartCompatible()"] --> Exec["ExecuteScriptAsync"]
+    Exec --> JS["Wallpaper JavaScript<br/>audio + system API"]
+
+    Prod2["Portal / Backgroundog"] -->|"Launcher flags: Show / Hide / Icon / Release"| Sig2["Signal: Launcher.sgnl"]
+    Sig2 --> Launcher2["Launcher<br/>TrayIconManager"]
+```
 
 ## Contents
 

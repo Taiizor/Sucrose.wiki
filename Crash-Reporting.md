@@ -68,7 +68,20 @@ After logging, the handler calls `Sucrose.Shared.Space.Helper.Watchdog.Start(app
 
 The `✔` (U+2714) start marker and `✖` (U+2716) separator are the standard command-bus wire format (see [IPC](IPC) and [Command Reference](Command-Reference)).
 
-> 🖼️ **Diagram needed:** crash flow — any process throws → Watch.* logs locally → Watchdog.Start builds Base64(app✖exception✖show✖log) → Commandog spawns Watchdog.exe → Report/<guid>.json written + faulting process killed + optional dialog → Reportdog uploads later.
+```mermaid
+flowchart LR
+    Throw["Any process throws"] --> Log["Watch.* handler<br/>logs 5-line block locally"]
+    Log --> Start["Watchdog.Start(app, ex, show, log)"]
+    Start --> Payload["build payload<br/>app✖exception✖show✖log<br/>then Base64-encode"]
+    Payload --> Cmd["Commandog<br/>✔Watchdog✖&lt;exe&gt;✖&lt;Base64&gt;"]
+    Cmd --> WD["Sucrose.Watchdog.exe"]
+    WD --> Report["write Cache/Report/&lt;guid&gt;.json"]
+    WD --> Kill["kill faulting process<br/>unless it is Watchdog"]
+    WD --> Dialog{"show == true?"}
+    Dialog -->|yes| Box["Dark / Light error dialog"]
+    Dialog -->|no| SilentNode["silent"]
+    Report -. later .-> RD["Reportdog uploads to Soferity v8<br/>if ExceptionData is on"]
+```
 
 ## What the Watchdog writes
 
