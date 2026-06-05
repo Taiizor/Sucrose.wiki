@@ -25,7 +25,27 @@ The type of a wallpaper is fixed in its manifest (`SucroseInfo.json`) as an inte
 | `4` | **YouTube** | A YouTube video or playlist | a YouTube video or playlist URL | [YouTube Wallpapers](Type-YouTube) |
 | `5` | **Application** | An external program/game run as the wallpaper | local executable file name inside the folder | [Application Wallpapers](Type-Application) |
 
-> 🖼️ **Diagram needed:** A 6-box row of the wallpaper types (Gif, Url, Web, Video, YouTube, Application) each with a representative icon, fanning out to the engines that can render them.
+```mermaid
+flowchart LR
+    Gif["Gif (0)"] --> Mpv["MpvPlayer"]
+    Gif --> Vex["Vexana"]
+    Gif --> Xav["Xavier"]
+    Gif --> WV["WebView"]
+    Gif --> Cef["CefSharp"]
+    Video["Video (3)"] --> Mpv
+    Video --> Neb["Nebula"]
+    Video --> WV
+    Video --> Cef
+    Url["Url (1)"] --> WV
+    Url --> Cef
+    Web["Web (2)"] --> WV
+    Web --> Cef
+    YouTube["YouTube (4)"] --> WV
+    YouTube --> Cef
+    Application["Application (5)"] --> Aur["Aurora"]
+```
+
+> Defaults: **Gif/Video → MpvPlayer**, **Url/Web/YouTube → CefSharp**, **Application → Aurora**.
 
 ## How a type becomes a wallpaper
 

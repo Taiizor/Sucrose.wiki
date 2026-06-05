@@ -115,7 +115,23 @@ The engine picks the transport from `CommunicationType` and stands up exactly on
   (separately) raw mouse/keyboard -> Win32 messages -> page events
 ```
 
-> 🖼️ **Diagram needed:** Sequence diagram of the above — Backgroundog timer → build bundle → transport (Pipe/Signal/Transmission) → engine handler → `ExecuteScriptAsync` → page callbacks; with side branches for property push (init + change) and raw-input forwarding.
+```mermaid
+sequenceDiagram
+    participant BG as Backgroundog
+    participant Eng as Browser engine
+    participant Page as Wallpaper page
+    Note over Eng: on apply: start local HTTP server, serve theme
+    Eng->>Page: SucrosePropertyListener (init values)
+    loop each tick
+        BG->>BG: collect 10 categories, build payload, to JSON
+        BG->>Eng: send over Pipe / Signal / Transmission
+        Eng->>Eng: deserialize, store as JSON strings
+        Eng->>Page: for each hook, ExecuteScriptAsync
+        Note over Page: SucroseAudioData(obj), SucroseProcessorData(obj), ...
+    end
+    Note over Eng,Page: property change: FileSystemWatcher then SucrosePropertyListener
+    Note over Eng,Page: raw mouse/keyboard then Win32 messages then page events
+```
 
 ## Why this matters to creators
 

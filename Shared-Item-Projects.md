@@ -25,7 +25,22 @@ The class libraries (`Manager`, `Memory`, `Mpv.NET`, `Pipe`, `Resources`, `Signa
 
 ## The file pair: .shproj and .projitems
 
-> 🖼️ **Diagram needed:** A shared project's `.shproj`/`.projitems` pair on the left, arrows to several consuming `.csproj` files, each compiling the shared `.cs` files into its own executable with a different preprocessor symbol.
+```mermaid
+flowchart LR
+    subgraph Shared["Shared Item Project"]
+      Shproj[".shproj<br/>IDE wrapper, ProjectGuid"]
+      Projitems[".projitems<br/>file list, Compile entries"]
+      CS["shared .cs / .xaml source"]
+      Shproj -. imports .-> Projitems
+      Projitems --> CS
+    end
+    CS -->|"import .projitems, Label=Shared"| Launcher["Sucrose.Launcher.csproj<br/>(LAUNCHER)"]
+    CS -->|"import .projitems, Label=Shared"| Portal["Sucrose.Portal.csproj<br/>(PORTAL)"]
+    CS -->|"import .projitems, Label=Shared"| Engine["Sucrose.Live.*.csproj<br/>(ENGINE + LIVE_*)"]
+    Launcher --> O1["Launcher.exe"]
+    Portal --> O2["Portal.exe"]
+    Engine --> O3["Live.*.exe"]
+```
 
 Each shared project is two files in the same folder:
 

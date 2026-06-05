@@ -44,7 +44,24 @@ Both deliver the full JavaScript bridge (audio, system data, properties, playbac
 
 For the full data-flow walkthrough see [Create Web Architecture](Create-Web-Architecture).
 
-> 🖼️ **Diagram needed:** Sequence diagram — apply Web wallpaper → engine starts local HTTP server → Backgroundog pumps audio/system data over pipe → engine ExecuteScriptAsync into the page's Sucrose* callbacks.
+```mermaid
+sequenceDiagram
+    actor User
+    participant P as Portal
+    participant Eng as Browser engine
+    participant HTTP as Local HTTP server
+    participant BG as Backgroundog
+    participant Page as Wallpaper page
+    User->>P: Use web wallpaper
+    P->>Eng: launch WebView or CefSharp
+    Eng->>Eng: read SucroseInfo.json
+    Eng->>HTTP: serve theme at http://localhost:port/
+    Eng->>Page: SucrosePropertyListener, initial values
+    BG->>BG: capture audio WASAPI then FFT, poll system
+    BG->>Eng: push payload over Pipe/Signal/Transmission
+    Eng->>Page: ExecuteScriptAsync data callbacks
+    User->>Page: mouse and keyboard forwarded
+```
 
 ## Interactivity
 

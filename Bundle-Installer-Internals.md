@@ -31,7 +31,22 @@ Because the installer targets .NET Framework 4.8, the Chocolatey package declare
 
 ## Embedded resources (the payload)
 
-> 🖼️ **Diagram needed:** The single `Sucrose.Bundle.exe` with its embedded resources (`Packages\Sucrose.7z`, `SevenZip\7z.exe`, `Checksum\Hashes.json`, `Checksum\Template.html`, `Showcase\**`) extracting to `%TEMP%`, `%LocalAppData%\Sucrose`, and `%AppData%\Sucrose\Showcase`.
+```mermaid
+flowchart LR
+    subgraph Exe["Sucrose.Bundle.exe (net48, Costura single-file)"]
+      R1["Packages / Sucrose.7z"]
+      R2["SevenZip / 7z.exe"]
+      R3["Checksum / Hashes.json"]
+      R4["Checksum / Template.html"]
+      R5["Showcase / **"]
+    end
+    R1 --> Install["%LocalAppData%/Sucrose<br/>app installed here"]
+    R2 --> Temp["%TEMP%/SevenZip<br/>extractor"]
+    R5 --> Show["%AppData%/Sucrose/Showcase<br/>starter wallpapers"]
+    Install --> Check{"Hashes.json MD5 verify"}
+    Check -->|pass| Done["create shortcuts +<br/>HKCU Uninstall key +<br/>launch Launcher"]
+    Check -->|fail| Err["show Template.html<br/>checksum error page"]
+```
 
 Defined as `<EmbeddedResource>` items in `Sucrose.Bundle.csproj` (the logical names matter — `Main.xaml.cs` reads them by prefix):
 

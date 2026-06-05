@@ -98,7 +98,12 @@ When a black screen or wrong-GPU rendering correlates with multi-GPU laptops (in
 
 See [Data-Locations](Data-Locations) for the full registry/file map and [Engine-Comparison](Engine-Comparison) for which engines are GPU-heavy.
 
-> 🖼️ **Diagram needed:** Where Sucrose state lives — JSON settings files (`%AppData%\Sucrose\Setting`), the Task Scheduler "Autorun for Sucrose" task, and the Windows `UserGpuPreferences` registry key — and which control surface writes each.
+```mermaid
+flowchart LR
+    Portal["Portal / settings managers"] -->|writes| Settings["Settings JSON<br/>%AppData%/Sucrose/Setting/*.json<br/>(auto-reset if corrupt)"]
+    Cmd["Commandog Scheduler command"] -->|creates| Startup["Task Scheduler task<br/>'Autorun for Sucrose'<br/>(not a registry Run key)"]
+    Graphic["Engine.GraphicPreference"] -->|writes| GPU["HKCU DirectX<br/>UserGpuPreferences<br/>(Windows per-app GPU)"]
+```
 
 ---
 

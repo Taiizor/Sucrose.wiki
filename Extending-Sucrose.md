@@ -68,7 +68,14 @@ Add a control bound to the new accessor in the relevant Portal settings page und
 
 Every Sucrose/Skylark namespace import must be aliased to its acronym (e.g. `using SMMI = Sucrose.Manager.Manage.Internal;`). Never use fully-qualified names or bare `using` imports for Sucrose namespaces. See [Code Conventions](Code-Conventions).
 
-> 🖼️ **Diagram needed:** Setting data-flow — Portal control → ViewModel → `Manager.Manage.<Area>` accessor → `SettingManager` → JSON file in `%AppData%\Sucrose\Setting`.
+```mermaid
+flowchart LR
+    Ctrl["Portal control"] --> VM["ViewModel"]
+    VM --> Acc["Manager.Manage.&lt;Area&gt;<br/>typed accessor"]
+    Acc --> Key["Memory.Manage.Constant.&lt;Area&gt;<br/>key constant"]
+    Acc --> Mgr["SettingManager"]
+    Mgr --> File["%AppData%/Sucrose/Setting/<br/>&lt;Area&gt;.json"]
+```
 
 ---
 

@@ -13,7 +13,20 @@ The physical folder names under `src/` deliberately do **not** match the logical
 
 ## Physical folder to logical layer map
 
-> 🖼️ **Diagram needed:** A tree of the `src/` folder annotated with the logical layer each folder maps to.
+```mermaid
+flowchart LR
+    src["src/"] --> Launcher["Launcher/ → Launcher app"]
+    src --> Portal["Portal/ → Portal UI"]
+    src --> Live["Live/ → 7 render engines"]
+    src --> Project["Project/ → Services (Backgroundog, Commandog, Watchdog, Reportdog, Property, Undo)"]
+    src --> Library["Library/ → class libraries (.csproj DLLs)"]
+    src --> Shared["Shared/ → Shared Item Projects (.shproj)"]
+    src --> Update["Update/ → Update service"]
+    src --> Bundle["Bundle/ → installer / packager"]
+    src --> Localizer["Localizer/ → translation tool"]
+    src --> Output["Sucrose/ → build output (generated)"]
+    exp["exp/"] --> Exp["experimental ports (Avalonia, Uno, WinUI) — not in main solution"]
+```
 
 | Physical folder | Logical layer / contents |
 |-----------------|--------------------------|

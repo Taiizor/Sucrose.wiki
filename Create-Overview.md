@@ -18,7 +18,19 @@ A Sucrose wallpaper (internally called a "theme") is a **plain folder** that liv
 
 When you install or create a wallpaper, the folder name is a **random 25‑character string**, *not* the title — do not rely on the folder name to identify a wallpaper. The human‑readable title comes from the `Title` field inside `SucroseInfo.json`.
 
-> 🖼️ **Diagram needed:** A wallpaper folder shown as a box containing `SucroseInfo.json` (required, highlighted) plus the optional siblings and source media files.
+```mermaid
+flowchart TB
+    subgraph Folder["wallpaper folder (random 25-char id)"]
+      Info["SucroseInfo.json — REQUIRED manifest"]:::req
+      Props["SucroseProperties.json — optional controls"]
+      Compat["SucroseCompatible.json — optional live-data hooks"]
+      Store["SucroseStore.json — optional store metadata"]
+      Thumb["Thumbnail + Preview images"]
+      Lic["License.txt (optional)"]
+      Src["source files: .gif / .html + js/css / video / .exe"]
+    end
+    classDef req fill:#2ecc71,stroke:#145a32,color:#000;
+```
 
 ## The six wallpaper types
 

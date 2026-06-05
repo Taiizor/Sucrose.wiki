@@ -18,7 +18,15 @@ The production publish/packaging script is `.build/Sucrose.ps1`. It publishes ~1
 
 ## Where this fits in the build
 
-> 🖼️ **Diagram needed:** Flow from `.build/Sucrose.ps1` → publish 17 projects → install + trim `Sucrose.Runtime` → compress to `Sucrose-<arch>.7z` → consumed by `Sucrose.Bundle` → renamed installer `.exe`.
+```mermaid
+flowchart LR
+    Script[".build/Sucrose.ps1"] --> Pub["publish 17 projects<br/>dotnet publish per project"]
+    Pub --> RT["install + trim<br/>Sucrose.Runtime"]
+    RT --> Zip["compress to Sucrose-&lt;arch&gt;.7z<br/>(7-Zip lzma2)"]
+    Zip --> Bundle["Sucrose.Bundle build<br/>(Costura embeds the .7z)"]
+    Bundle --> Exe["Sucrose_Bundle_..._&lt;arch&gt;_&lt;version&gt;.exe"]
+    Exe --> Upload["GitHub / SourceForge / Soferity<br/>+ update package manifests"]
+```
 
 `dotnet build` (see [Building From Source](Building-From-Source)) compiles the code, but the publish pipeline is what produces a *shippable* layout: per-project published output, the private runtime, and the compressed payload. The Bundle installer cannot be built until this script has produced the `.7z`.
 

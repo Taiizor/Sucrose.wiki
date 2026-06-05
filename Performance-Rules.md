@@ -23,7 +23,19 @@ The **Backgroundog** service (`Sucrose.Backgroundog.exe`) runs a continuous loop
 
 When Backgroundog pauses or closes the engine it also notifies the Launcher tray icon (via a Signal `Icon` flag) so the tray reflects the paused state.
 
-> 🖼️ **Diagram needed:** State machine showing Resume → (condition trips) → Pause or Close → (condition clears) → Resume, with Backgroundog evaluating conditions each tick.
+```mermaid
+stateDiagram-v2
+    [*] --> Running
+    Running --> Paused: Pause rule trips
+    Running --> Closed: Close rule trips
+    Paused --> Running: condition clears, resume
+    Closed --> Running: condition clears, Run.Start
+    note right of Running
+        Backgroundog evaluates rules each tick, first match wins:
+        Lock, Focus, Sleep, Memory, Remote, Battery, Console, Graphic,
+        Network, Session, Virtual, Processor, FullScreen, ScreenSaver, BatterySaver
+    end note
+```
 
 Backgroundog **auto-exits when there is no live wallpaper** (after a few retries), and is started on demand. The master toggle that enables the whole system is **Performance Counter** (see below).
 

@@ -28,7 +28,18 @@ This page is a side-by-side matrix of Sucrose's **seven render engines** — the
 | [Xavier](Engine-Xavier) | `Sucrose.Live.Xavier.exe` | **`Sucrose.XamlAnimatedGif`** (XAML attached behavior) | Gif |
 | [Aurora](Engine-Aurora) | `Sucrose.Live.Aurora.exe` | **External process embedding** (per monitor) | Application |
 
-> 🖼️ **Diagram needed:** A matrix/grid graphic mapping the six wallpaper types (rows) to the seven engines (columns), with cells marked "default" or "available".
+```mermaid
+flowchart LR
+    Mpv["MpvPlayer"] --> Gif & Video
+    WV["WebView"] --> Gif & Url & Web & Video & YouTube
+    Cef["CefSharp"] --> Gif & Url & Web & Video & YouTube
+    Neb["Nebula"] --> Video
+    Vex["Vexana"] --> Gif
+    Xav["Xavier"] --> Gif
+    Aur["Aurora"] --> Application
+```
+
+> Engine → types it can render. For a default/available cell grid see the [Full capability matrix](#full-capability-matrix) below.
 
 ## Engine enum order
 

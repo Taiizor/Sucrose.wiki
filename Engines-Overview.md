@@ -32,7 +32,14 @@ Each engine is a distinct process under `src/Live/`. They are branded with inter
 
 Each engine project defines the `ENGINE` preprocessor symbol plus an engine-specific symbol (`LIVE_MPVPLAYER`, `LIVE_WEBVIEW`, `LIVE_CEFSHARP`, `LIVE_NEBULA`, `LIVE_VEXANA`, `LIVE_XAVIER`, `LIVE_AURORA`). Shared rendering logic lives in `src/Shared/Engine/Sucrose.Shared.Engine.*` shared-item projects, imported into the matching engine `.csproj`; the common base is `Sucrose.Shared.Engine`.
 
-> 🖼️ **Diagram needed:** Type → engine → process flow: a wallpaper's `SucroseInfo.json` Type feeds `Run.cs`, which resolves an engine setting and asks Commandog to launch `Sucrose.Live.<Name>.exe`, which then attaches to the desktop.
+```mermaid
+flowchart LR
+    Info["SucroseInfo.json<br/>Type (0-5)"] --> Run["Run.cs<br/>resolve engine setting"]
+    Run --> Cmd["Commandog<br/>✔Live✖&lt;enginePath&gt;"]
+    Cmd --> Exe["Sucrose.Live.&lt;Name&gt;.exe"]
+    Exe --> Cfg["App.Configure()<br/>switch on Type, show Window"]
+    Cfg --> Attach["Event/Handler.cs<br/>attach behind desktop icons<br/>(WorkerW / Progman)"]
+```
 
 ## Wallpaper types
 

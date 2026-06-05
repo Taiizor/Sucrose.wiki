@@ -31,7 +31,25 @@ A wallpaper is a folder containing the manifest plus its media/source files. A t
 
 When a wallpaper is created through the Portal, source files are copied in with prefixes: source = `s_<name>`, thumbnail = `t_<name>`, preview = `p_<name>`. The folder name is a random 25‑character string — do not rely on it.
 
-> 🖼️ **Diagram needed:** Annotated folder tree mapping each file to the manifest field that references it (Thumbnail → `Thumbnail`, Preview → `Preview`, source file → `Source`, License.txt → `License`).
+```mermaid
+flowchart LR
+    subgraph Files["files on disk"]
+      T["Thumbnail.jpg / t_*.jpg"]
+      P["Preview.gif / p_*.gif"]
+      S["source file (s_*)"]
+      L["License.txt"]
+    end
+    subgraph Manifest["SucroseInfo.json fields"]
+      FT["Thumbnail"]
+      FP["Preview"]
+      FS["Source"]
+      FL["License"]
+    end
+    T --> FT
+    P --> FP
+    S --> FS
+    L --> FL
+```
 
 ## Canonical file names
 

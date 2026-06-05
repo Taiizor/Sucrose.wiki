@@ -39,7 +39,42 @@ Each type only offers the engines that can render it. The Portal UI only lists c
 
 The underlying `EngineType` enum order is `AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive`. Per-type sub-enums restrict which engines a given type may use.
 
-> 🖼️ **Diagram needed:** A type → engine mapping diagram (six type boxes on the left, seven engine boxes on the right, arrows showing which engines each type can use, defaults highlighted).
+```mermaid
+flowchart LR
+    subgraph Types
+      G["Gif"]
+      V["Video"]
+      U["Url"]
+      W["Web"]
+      Y["YouTube"]
+      A["Application"]
+    end
+    subgraph Engines
+      Mpv["MpvPlayer"]
+      Neb["Nebula"]
+      Vex["Vexana"]
+      Xav["Xavier"]
+      WV["WebView"]
+      Cef["CefSharp"]
+      Aur["Aurora"]
+    end
+    G -->|default| Mpv
+    G --> Vex
+    G --> Xav
+    G --> WV
+    G --> Cef
+    V -->|default| Mpv
+    V --> Neb
+    V --> WV
+    V --> Cef
+    U -->|default| Cef
+    U --> WV
+    W -->|default| Cef
+    W --> WV
+    Y -->|default| Cef
+    Y --> WV
+    A -->|default| Aur
+```
 
 ## Changing an engine per type
 

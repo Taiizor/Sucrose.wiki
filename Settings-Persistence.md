@@ -71,7 +71,14 @@ _settingsFilePath = Path.Combine(SMMRP.ApplicationData, SMMRG.AppName, SMMRF.Set
 
 Where `Path.ApplicationData` is the Roaming AppData, `General.AppName` is `"Sucrose"`, and `Folder.Setting` is `"Setting"`. The directory is auto-created on construction.
 
-> 🖼️ **Diagram needed:** Settings read/write flow — `Manage.* accessor` → `SettingManager` (freshness check / in-memory copy) → mutex-guarded `Reader`/`Writer` → `%AppData%\Sucrose\Setting\<Category>.json`.
+```mermaid
+flowchart LR
+    Acc["Manage.* accessor<br/>typed default + clamp"] --> Mgr["SettingManager<br/>freshness check / in-memory copy"]
+    Mgr --> RW["mutex-guarded Reader / Writer<br/>mutex name = MD5 of file path"]
+    RW --> File["%AppData%/Sucrose/Setting/<br/>&lt;Category&gt;.json"]
+    File -. invalid or missing .-> Reset["auto-reset to empty Properties"]
+    Reset --> File
+```
 
 ## Public API surface
 

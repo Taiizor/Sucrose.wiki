@@ -36,7 +36,20 @@ On exit, Aurora **kills the spawned application processes** it launched, so the 
 
 See [Engine-Aurora](Engine-Aurora) for the full embedding internals.
 
-> 🖼️ **Diagram needed:** Aurora launching one app instance per monitor and reparenting each window behind the desktop icons.
+```mermaid
+flowchart TD
+    Aurora["Sucrose.Live.Aurora.exe"] --> Resolve["resolve Source executable<br/>+ Arguments"]
+    Resolve --> Enum["enumerate monitors"]
+    Enum --> M1["launch app instance<br/>Monitor 1"]
+    Enum --> M2["launch app instance<br/>Monitor 2"]
+    Enum --> Mn["launch app instance<br/>Monitor N"]
+    M1 --> R1["reparent window<br/>behind desktop icons"]
+    M2 --> R2["reparent window<br/>behind desktop icons"]
+    Mn --> Rn["reparent window<br/>behind desktop icons"]
+    R1 --> Watch["watcher timer<br/>exit or hang closes wallpaper"]
+    R2 --> Watch
+    Rn --> Watch
+```
 
 ## Per-monitor embedding
 
