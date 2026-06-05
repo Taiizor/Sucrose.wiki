@@ -22,7 +22,7 @@ The **System Settings** page (`SystemSettingPage`, the `MenuSystem` item in the 
 | Areas | Log, Cache, Library, Backup, Reset |
 | Dispatch | Most actions run through the **Commandog** process |
 
-> 📷 **Screenshot needed:** Portal → Settings → System page showing the action cards with their live folder-size hints.
+![Sucrose Portal — System settings page](.images/Settings-System.png)
 
 ## Log maintenance
 

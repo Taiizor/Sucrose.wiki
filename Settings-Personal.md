@@ -17,7 +17,7 @@ The **Personal** settings page (`PersonalSettingPage`) controls the in‑app **S
 
 In the Portal, open **Settings** (footer gear) → **Personal** (icon `PersonLock16`).
 
-> 📷 **Screenshot needed:** Portal → Settings → Personal page showing the Store, Library, and Appearance cards.
+![Sucrose Portal — Personal settings page](.images/Settings-Personal.png)
 
 ## Store
 

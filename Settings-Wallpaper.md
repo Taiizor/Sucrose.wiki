@@ -25,7 +25,7 @@ The **Wallpaper Settings** page (`WallpaperSettingPage`, the `MenuWallpaper` ite
 
 The page is organized into three areas: **AppearanceBehavior**, **Extensions**, and **Engines**.
 
-> 📷 **Screenshot needed:** Portal → Settings → Wallpaper page showing the per-type engine selectors and global toggles.
+![Sucrose Portal — Wallpaper settings page](.images/Settings-Wallpaper.png)
 
 ## Input and interactivity
 

@@ -22,7 +22,7 @@ The **Other Settings** page (`OtherSettingPage`, the `MenuOther` item in the Set
 | JSON files | `General.json`, `Hook.json`, `Objectionable.json`, `Update.json`, `Engine.json` |
 | Areas | Data, Hook, Priority, Update, Developer |
 
-> 📷 **Screenshot needed:** Portal → Settings → Other page showing the Data, Discord, Update, and Developer cards.
+![Sucrose Portal — Other settings page](.images/Settings-Other.png)
 
 ## Privacy and telemetry
 

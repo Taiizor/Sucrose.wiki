@@ -20,7 +20,7 @@ The **Performance** settings page (`PerformanceSettingPage`) is where you decide
 
 In the Portal, open **Settings** (footer gear) → **Performance** (icon `DesktopPulse16`).
 
-> 📷 **Screenshot needed:** Portal → Settings → Performance page showing the per‑condition Close/Pause/Resume combo boxes and the threshold number boxes.
+![Sucrose Portal — Performance settings page](.images/Settings-Performance.png)
 
 ## The PerformanceType action model
 

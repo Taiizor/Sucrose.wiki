@@ -35,7 +35,7 @@ All settings JSON files live in the **Roaming** AppData tree:
 
 That is `Environment.SpecialFolder.ApplicationData` (Roaming) + `Sucrose` (the `AppName`) + `Setting`. The directory is auto‑created the first time a `SettingManager` is constructed. Note that the *installed application binaries* live under a **different** root — `%LocalAppData%\Sucrose` — not under `%AppData%`. See [Data Locations](Data-Locations) for the complete folder map.
 
-> 📷 **Screenshot needed:** `%AppData%\Sucrose\Setting\` folder open in File Explorer showing the individual `*.json` files.
+![The %AppData%\Sucrose\Setting folder with the per-category JSON files](.images/Setting-Folder.png)
 
 ## Portal page → JSON file map
 

@@ -15,7 +15,7 @@ The **General** settings page (`GeneralSettingPage`) is the first Settings page 
 
 In the Portal, click the **Settings** gear in the footer toolbar, then choose **General** (icon `WindowApps16`). See [Portal-Interface-Tour](Portal-Interface-Tour) for the navigation layout.
 
-> 📷 **Screenshot needed:** Portal → Settings → General page showing the Appearance & Behavior, Sound, and Library cards.
+![Sucrose Portal — General settings page](.images/Settings-General.png)
 
 ## Appearance & Behavior
 
