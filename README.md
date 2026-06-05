@@ -79,9 +79,11 @@ To tweak a diagram, just edit its ```mermaid block in the page.
 
 ## Screenshot checklist (the only assets still needed)
 
-**46 screenshot placeholders** remain across 39 pages, each marked with a
+**39 screenshot placeholders** remain across 32 pages, each marked with a
 `> 📷 **Screenshot needed:**` blockquote. Capture each one, add the image to the wiki,
 and replace the placeholder blockquote with the image. Grouped by page:
+
+> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other) and the Setting-folder screenshot on Settings-Overview.
 
 ### Automation-Examples.md
 - [ ] `Sucrose.Commandog.exe` console output after running `✔Test✖true✖42✖hello`, showing the `Test Values:` line and the three parsed values.
@@ -152,27 +154,6 @@ and replace the placeholder blockquote with the image. Grouped by page:
 
 ### Quick-Start.md
 - [ ] The Portal main window on the Library page right after first launch, showing the auto-imported Showcase wallpapers.
-
-### Settings-General.md
-- [ ] Portal → Settings → General page showing the Appearance & Behavior, Sound, and Library cards.
-
-### Settings-Other.md
-- [ ] Portal → Settings → Other page showing the Data, Discord, Update, and Developer cards.
-
-### Settings-Overview.md
-- [ ] `%AppData%\Sucrose\Setting\` folder open in File Explorer showing the individual `*.json` files.
-
-### Settings-Performance.md
-- [ ] Portal → Settings → Performance page showing the per-condition Close/Pause/Resume combo boxes and the threshold number boxes.
-
-### Settings-Personal.md
-- [ ] Portal → Settings → Personal page showing the Store, Library, and Appearance cards.
-
-### Settings-System.md
-- [ ] Portal → Settings → System page showing the action cards with their live folder-size hints.
-
-### Settings-Wallpaper.md
-- [ ] Portal → Settings → Wallpaper page showing the per-type engine selectors and global toggles.
 
 ### Theme-Tray-Startup.md
 - [ ] Portal footer toolbar with the light/dark theme toggle button highlighted.
