@@ -21,7 +21,7 @@ When active, the Rich Presence appears on your Discord profile as "Playing Sucro
   - **Browse** — opens the Sucrose GitHub repository.
   - **Download** — opens the Sucrose listing on the Microsoft Store.
 
-> 📷 **Screenshot needed:** A Discord profile card showing the Sucrose Rich Presence with its state text, images, and the Browse / Download buttons.
+![A Discord profile card showing the Sucrose Rich Presence with its state text, images, and the Browse / Download buttons](.images/Discord-Rich-Presence-1.png)
 
 ## Requirements
 
@@ -44,7 +44,7 @@ The controls live on the **Settings → Other** page (area: *Hook*):
 
 To turn Rich Presence off entirely, disable **Discord Hook**. The settings are stored in `Hook.json`.
 
-> 📷 **Screenshot needed:** Portal → Settings → Other page showing the Discord Hook, Discord refresh, and Discord delay controls.
+![Portal Settings Other page showing the Discord Hook, Discord refresh, and Discord delay controls](.images/Discord-Rich-Presence-2.png)
 
 ## Refresh and delay
 

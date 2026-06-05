@@ -79,11 +79,11 @@ To tweak a diagram, just edit its ```mermaid block in the page.
 
 ## Screenshot checklist (the only assets still needed)
 
-**37 screenshot placeholders** remain across 30 pages, each marked with a
+**35 screenshot placeholders** remain across 29 pages, each marked with a
 `> 📷 **Screenshot needed:**` blockquote. Capture each one, add the image to the wiki,
 and replace the placeholder blockquote with the image. Grouped by page:
 
-> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, and the Undo-Internals and Uninstalling-Sucrose screenshots.
+> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, the Undo-Internals and Uninstalling-Sucrose screenshots, and both Discord-Rich-Presence screenshots.
 
 ### Automation-Examples.md
 - [ ] `Sucrose.Commandog.exe` console output after running `✔Test✖true✖42✖hello`, showing the `Test Values:` line and the three parsed values.
@@ -118,10 +118,6 @@ and replace the placeholder blockquote with the image. Grouped by page:
 
 ### Data-Locations.md
 - [ ] Windows File Explorer at `%AppData%\Sucrose` with the `Setting`, `Log`, `Cache`, `Library`, and `Showcase` folders expanded one level.
-
-### Discord-Rich-Presence.md
-- [ ] A Discord profile card showing the Sucrose Rich Presence with its state text, images, and the Browse / Download buttons.
-- [ ] Portal → Settings → Other page showing the Discord Hook, Discord refresh, and Discord delay controls.
 
 ### Engine-Aurora.md
 - [ ] An Application wallpaper running via Aurora across two monitors (e.g. a game or screensaver embedded behind the desktop icons).
