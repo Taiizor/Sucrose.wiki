@@ -55,7 +55,7 @@ If you see **Broken**, check your internet connection; if you see **Unknown**, t
 `FullStorePage` builds a left-hand **category navigation** from the catalog's categories, alphabetically, with an **"All"** item placed first. Each category has its own Fluent icon (from `SPMI.CategoryIcons`, falling back to `SPMI.DefaultIcon`).
 
 - **Pagination** — wallpapers are shown in pages of `StorePagination` items (default `30`, range 1–100).
-- **Search** — type in the footer search box (max 20 characters, 500 ms debounce). On the Soferity backend, results are ranked by how many of the search words match each wallpaper's `Pattern` text (falling back to the lowercased title), ordered by descending match count. The GitHub backend matches against the title only.
+- **Search** — type in the top toolbar search box (max 20 characters, 500 ms debounce). On the Soferity backend, results are ranked by how many of the search words match each wallpaper's `Pattern` text (falling back to the lowercased title), ordered by descending match count. The GitHub backend matches against the title only.
 - **Grid layout** — uses the same **Adaptive margin** (`AdaptiveMargin`, 5–25) and **Adaptive layout** (`AdaptiveLayout`, max items per row) settings as the library.
 
 ## Hover preview

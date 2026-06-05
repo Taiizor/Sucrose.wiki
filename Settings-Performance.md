@@ -18,7 +18,7 @@ The **Performance** settings page (`PerformanceSettingPage`) is where you decide
 
 ## Where to find it
 
-In the Portal, open **Settings** (footer gear) → **Performance** (icon `DesktopPulse16`).
+In the Portal, open **Settings** (top toolbar gear) → **Performance** (icon `DesktopPulse16`).
 
 ![Sucrose Portal — Performance settings page](.images/Settings-Performance.png)
 

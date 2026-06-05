@@ -26,7 +26,7 @@ Every installed wallpaper is a sub-folder that contains a valid `SucroseInfo.jso
 
 ## Opening the Library
 
-The Library is the first item in the top navigation (menu item **General1**, icon `Library16`). The Store is its sibling (**General2**, icon `Gift16`). The footer toolbar (Create Wallpaper, Wallpaper Cycling, Display Preferences, theme toggle, Help/About) is visible while you are on the Library or Store. See [Portal Interface Tour](Portal-Interface-Tour) for the full window walkthrough.
+The Library is the first item in the top navigation (menu item **General1**, icon `Library16`). The Store is its sibling (**General2**, icon `Gift16`). The top toolbar (Create Wallpaper, Wallpaper Cycling, Display Preferences, theme toggle, Help/About) is visible while you are on the Library or Store. See [Portal Interface Tour](Portal-Interface-Tour) for the full window walkthrough.
 
 ## How wallpapers get into the library
 
@@ -92,7 +92,7 @@ These are all on **Settings → Personal**:
 | Grid item margin | `AdaptiveMargin` | `5` | 5–25 |
 | Max items per row | `AdaptiveLayout` | `0` | 0–100 (0 = auto) |
 
-The footer **search box** (max 20 characters, 500 ms debounce) filters library cards by word match. See [Settings: Personal](Settings-Personal) for the full list.
+The top toolbar **search box** (max 20 characters, 500 ms debounce) filters library cards by word match. See [Settings: Personal](Settings-Personal) for the full list.
 
 ## Engine restart on Use
 

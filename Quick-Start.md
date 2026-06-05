@@ -43,7 +43,7 @@ For wallpapers that support it (Web wallpapers with properties, and Gif/Video/Yo
 ### 5. Adjust audio and display (optional)
 
 - **Volume:** Open **Settings → General** and set **Engine Volume** (`WallpaperVolume`, default `100`). You can also mute on the desktop or when other audio is active. See [Settings General](Settings-General).
-- **Multiple monitors:** Use the **Display Preferences** dialog from the footer toolbar to choose a per-display, span, or duplicate layout. See [Multi-Monitor](Multi-Monitor).
+- **Multiple monitors:** Use the **Display Preferences** dialog from the top toolbar to choose a per-display, span, or duplicate layout. See [Multi-Monitor](Multi-Monitor).
 
 ### 6. Start with Windows (recommended)
 

@@ -79,7 +79,7 @@ flowchart LR
 ## Changing an engine per type
 
 1. Open the Portal.
-2. Click the **Settings** button in the footer toolbar, then open the **Wallpaper** settings page.
+2. Click the **Settings** button in the top toolbar, then open the **Wallpaper** settings page.
 3. Each type has its own engine ComboBox:
    - **Gif Player** (`Gif` key, in the *Extensions* area)
    - **Video Player** (`Video` key, in the *Extensions* area)

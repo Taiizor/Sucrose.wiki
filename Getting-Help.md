@@ -34,7 +34,7 @@ Notes:
 
 A good report lets a maintainer reproduce the problem without a back-and-forth. Include:
 
-1. **Sucrose version.** Open the **About** dialog (footer toolbar → Other Options → About) — it shows the version, framework, and architecture. The version format is `yy.MM.dd(.0)`.
+1. **Sucrose version.** Open the **About** dialog (top toolbar → Other Options → About) — it shows the version, framework, and architecture. The version format is `yy.MM.dd(.0)`.
 2. **Windows version & architecture.** e.g. Windows 11 24H2, x64 (or ARM64).
 3. **What you did, expected, and got.** Exact steps to reproduce, the expected result, and the actual result.
 4. **The wallpaper involved.** Its **type** (Gif/Url/Web/Video/YouTube/Application) and the **engine** in use for that type (Settings → Wallpaper). Many issues are engine-specific. See [Engine-Comparison](Engine-Comparison).

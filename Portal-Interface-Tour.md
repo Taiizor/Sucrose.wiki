@@ -1,12 +1,12 @@
 # Portal Interface Tour
 
-The **Portal** (`Sucrose.Portal`) is the main settings and management window of Sucrose — the window you see when you open the app. It is built with **WPF-UI** (a Fluent design system) using MVVM and dependency injection. This page is a guided tour of the window's regions: the top navigation (Library / Store), the footer toolbar (theme toggle, Create Wallpaper, Wallpaper Cycling, Display Preferences, Help, About), the search box, the seven Settings pages, and the bottom status bar. A key thing to know: the Portal is a window you can close at will — the **system-tray icon is owned by the Launcher process**, not the Portal.
+The **Portal** (`Sucrose.Portal`) is the main settings and management window of Sucrose — the window you see when you open the app. It is built with **WPF-UI** (a Fluent design system) using MVVM and dependency injection. This page is a guided tour of the window's regions: the top navigation bar (Library / Store), the top toolbar (theme toggle, Create Wallpaper, Wallpaper Cycling, Display Preferences, Help, About), the search box, the seven Settings pages, and the bottom status bar. A key thing to know: the Portal is a window you can close at will — the **system-tray icon is owned by the Launcher process**, not the Portal.
 
 ## Table of contents
 
 - [Window basics](#window-basics)
 - [Top navigation: General mode vs Settings mode](#top-navigation-general-mode-vs-settings-mode)
-- [The footer toolbar](#the-footer-toolbar)
+- [The top toolbar](#the-top-toolbar)
 - [The search box](#the-search-box)
 - [The Settings pages](#the-settings-pages)
 - [The status bar](#the-status-bar)
@@ -17,9 +17,9 @@ The **Portal** (`Sucrose.Portal`) is the main settings and management window of 
 
 ## Window basics
 
-The main window (`MainWindow`) is a Fluent window, **900 × 600** (also its minimum size), centered on screen, with the title bar content extended into the window chrome. Light/dark theming follows your Windows system theme by default and is toggleable from the footer (see below).
+The main window (`MainWindow`) is a Fluent window, **900 × 600** (also its minimum size), centered on screen, with the title bar content extended into the window chrome. Light/dark theming follows your Windows system theme by default and is toggleable from the top toolbar (see below).
 
-> 📷 **Screenshot needed:** The Portal main window with the top navigation, a populated Library, and the footer toolbar visible.
+> 📷 **Screenshot needed:** The Portal main window with the top navigation bar and toolbar, a populated Library, and the bottom status bar visible.
 
 ---
 
@@ -27,20 +27,20 @@ The main window (`MainWindow`) is a Fluent window, **900 × 600** (also its mini
 
 The Portal uses a top navigation bar with two logical modes:
 
-- **General mode** — shows the two main pages and the footer toolbar:
+- **General mode** — shows the two main pages and the top toolbar:
 
   | Menu item | Page | Description |
   |-----------|------|-------------|
   | **Library** | `LibraryPage` | Your installed wallpapers. See [Managing Library](Managing-Library). |
   | **Store** | `StorePage` | Browse and install community wallpapers. See [Using Store](Using-Store). |
 
-- **Settings mode** — entered with the footer **Settings** button; the toolbar hides and a back arrow returns you to General mode. The settings pages are listed in [The Settings pages](#the-settings-pages) below.
+- **Settings mode** — entered with the **Settings** button in the top toolbar; the toolbar hides and a back arrow returns you to General mode. The settings pages are listed in [The Settings pages](#the-settings-pages) below.
 
 ---
 
-## The footer toolbar
+## The top toolbar
 
-Shown only in **General mode** (the toolbar hides while you are in Settings). From left to right it contains:
+The toolbar sits on the **right of the top navigation bar** and is shown only in **General mode** (it hides while you are in Settings). From left to right it contains:
 
 | Control | Action |
 |---------|--------|
@@ -58,13 +58,13 @@ Shown only in **General mode** (the toolbar hides while you are in Settings). Fr
 
 ## The search box
 
-The footer search box accepts up to **20 characters** and is debounced by 500 ms. As you type, it filters the cards on the Library or Store page by word match (and, on the Store, sorts results by how many words match). When statistics/telemetry is enabled, search queries may be sent to the Soferity telemetry endpoint along with the active page and app version; you can disable telemetry under [Settings Other](Settings-Other) / [Privacy & Telemetry](Privacy-Telemetry).
+The top toolbar's search box accepts up to **20 characters** and is debounced by 500 ms. As you type, it filters the cards on the Library or Store page by word match (and, on the Store, sorts results by how many words match). When statistics/telemetry is enabled, search queries may be sent to the Soferity telemetry endpoint along with the active page and app version; you can disable telemetry under [Settings Other](Settings-Other) / [Privacy & Telemetry](Privacy-Telemetry).
 
 ---
 
 ## The Settings pages
 
-Entered via the footer **Settings** button. Each page groups related options into Fluent "expander" cards. The pages are:
+Entered via the **Settings** button in the top toolbar. Each page groups related options into Fluent "expander" cards. The pages are:
 
 | Page | Covers | Wiki page |
 |------|--------|-----------|

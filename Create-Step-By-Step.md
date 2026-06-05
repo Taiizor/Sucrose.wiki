@@ -14,7 +14,7 @@
 
 ## Opening the Create dialog
 
-The "Create" (Create Theme) dialog is reached from the Portal footer toolbar — see [Portal Interface Tour](Portal-Interface-Tour). It is the recommended authoring path because it validates your inputs, copies your source files into a new wallpaper folder, and writes a correct `SucroseInfo.json` automatically.
+The "Create" (Create Theme) dialog is reached from the Portal top toolbar — see [Portal Interface Tour](Portal-Interface-Tour). It is the recommended authoring path because it validates your inputs, copies your source files into a new wallpaper folder, and writes a correct `SucroseInfo.json` automatically.
 
 > 📷 **Screenshot needed:** The Portal "Create Theme" dialog showing the Title/Description/Author/Contact fields, tag chips, thumbnail/preview pickers, and the type‑specific Source input.
 

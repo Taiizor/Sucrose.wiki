@@ -50,7 +50,7 @@ Each Settings page in the Portal writes to one or more JSON files. A single page
 | System | *(action‑only — operates on `Setting`/`Cache`/`Log`/`Library` folders)* | [Settings-System](Settings-System) |
 | Other | `General.json`, `Hook.json`, `Update.json`, `Objectionable.json`, `Engine.json` | [Settings-Other](Settings-Other) |
 
-The footer dialogs reachable from the Library/Store view also persist to JSON: **Wallpaper Cycling** → `Cycling.json` ([Wallpaper-Cycling](Wallpaper-Cycling)), **Display Preferences** → `Engine.json` ([Multi-Monitor](Multi-Monitor)).
+The top-toolbar dialogs reachable from the Library/Store view also persist to JSON: **Wallpaper Cycling** → `Cycling.json` ([Wallpaper-Cycling](Wallpaper-Cycling)), **Display Preferences** → `Engine.json` ([Multi-Monitor](Multi-Monitor)).
 
 For a single master table that aggregates *every* setting → file/key/type/default/range, see [Settings-All-Keys](Settings-All-Keys).
 

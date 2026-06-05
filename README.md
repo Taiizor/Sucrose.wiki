@@ -143,7 +143,7 @@ and replace the placeholder blockquote with the image. Grouped by page:
 - [ ] The Display Preferences dialog showing the Screen/Expand/Duplicate radio group and the clickable monitor tiles.
 
 ### Portal-Interface-Tour.md
-- [ ] The Portal main window with the top navigation, a populated Library, and the footer toolbar visible.
+- [ ] The Portal main window with the top navigation bar and toolbar, a populated Library, and the bottom status bar visible.
 
 ### Property-Service.md
 - [ ] The Property (Customize) window showing a mix of slider, dropdown, checkbox, and color-picker controls for a wallpaper.
@@ -152,7 +152,7 @@ and replace the placeholder blockquote with the image. Grouped by page:
 - [ ] The Portal main window on the Library page right after first launch, showing the auto-imported Showcase wallpapers.
 
 ### Theme-Tray-Startup.md
-- [ ] Portal footer toolbar with the light/dark theme toggle button highlighted.
+- [ ] Portal top toolbar with the light/dark theme toggle button highlighted.
 - [ ] The Sucrose system-tray icon with its context menu expanded.
 - [ ] Portal → Settings → General page showing the Application Startup, Notify Icon visibility, and Notify → Exit on close controls.
 

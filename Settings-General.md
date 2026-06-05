@@ -13,7 +13,7 @@ The **General** settings page (`GeneralSettingPage`) is the first Settings page 
 
 ## Where to find it
 
-In the Portal, click the **Settings** gear in the footer toolbar, then choose **General** (icon `WindowApps16`). See [Portal-Interface-Tour](Portal-Interface-Tour) for the navigation layout.
+In the Portal, click the **Settings** gear in the top toolbar, then choose **General** (icon `WindowApps16`). See [Portal-Interface-Tour](Portal-Interface-Tour) for the navigation layout.
 
 ![Sucrose Portal — General settings page](.images/Settings-General.png)
 
@@ -30,7 +30,7 @@ In the Portal, click the **Settings** gear in the footer toolbar, then choose **
 | → Backdrop stretch | ComboBox | `BackgroundStretch` | `Portal.json` | *(default `Stretch`)* | None / Fill / Uniform / UniformToFill | How the background image fills the window |
 | → Backdrop opacity | NumberBox | `BackgroundOpacity` | `Portal.json` | `100` | 0–100 (%) | Opacity of the window backdrop/background image |
 
-> The application theme (light/dark) is **not** on this page — it is toggled from the footer toolbar and stored as `ThemeType` in `General.json`. See [Theme-Tray-Startup](Theme-Tray-Startup).
+> The application theme (light/dark) is **not** on this page — it is toggled from the top toolbar and stored as `ThemeType` in `General.json`. See [Theme-Tray-Startup](Theme-Tray-Startup).
 
 ## Sound
 

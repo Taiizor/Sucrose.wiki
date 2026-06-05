@@ -18,11 +18,11 @@ Sucrose's Portal can run in light or dark mode:
 
 - The theme is stored as a `Skylark.Enum.WindowsThemeType` (`Light` / `Dark`) under the `ThemeType` key in `General.json`.
 - The **default is your current Windows system theme**, detected at startup.
-- You toggle it with the **theme button** in the Portal's footer toolbar — two buttons (`Dark` / `Light`, only one visible at a time) using the sun (`WeatherSunny16`, switch to dark) and moon (`WeatherMoon16`, switch to light) icons.
+- You toggle it with the **theme button** in the Portal's top toolbar (on the right of the top navigation bar) — two buttons (`Dark` / `Light`, only one visible at a time) using the sun (`WeatherSunny16`, switch to dark) and moon (`WeatherMoon16`, switch to light) icons.
 
 Toggling applies the new theme immediately to the window. If the **Window Backdrop** is set to `Auto`, the Portal forces its theme to match the live Windows theme on startup.
 
-> 📷 **Screenshot needed:** Portal footer toolbar with the light/dark theme toggle button highlighted.
+> 📷 **Screenshot needed:** Portal top toolbar with the light/dark theme toggle button highlighted.
 
 ## Window backdrop (Mica / Acrylic) and background image
 

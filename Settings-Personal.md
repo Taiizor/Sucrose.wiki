@@ -15,7 +15,7 @@ The **Personal** settings page (`PersonalSettingPage`) controls the in‑app **S
 
 ## Where to find it
 
-In the Portal, open **Settings** (footer gear) → **Personal** (icon `PersonLock16`).
+In the Portal, open **Settings** (top toolbar gear) → **Personal** (icon `PersonLock16`).
 
 ![Sucrose Portal — Personal settings page](.images/Settings-Personal.png)
 

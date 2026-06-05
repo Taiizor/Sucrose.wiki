@@ -1,6 +1,6 @@
 # Wallpaper Cycling
 
-**Wallpaper Cycling** turns your [library](Managing-Library) into a slideshow: Sucrose automatically switches to a different installed wallpaper on a timer, either in order or at random. You configure it in the **Wallpaper Cycling** dialog from the footer toolbar, and you can exclude individual wallpapers from the rotation. This page documents the cycling settings (active flag, transition time, transition type), how to build the exclusion list, and where the configuration is stored.
+**Wallpaper Cycling** turns your [library](Managing-Library) into a slideshow: Sucrose automatically switches to a different installed wallpaper on a timer, either in order or at random. You configure it in the **Wallpaper Cycling** dialog from the top toolbar, and you can exclude individual wallpapers from the rotation. This page documents the cycling settings (active flag, transition time, transition type), how to build the exclusion list, and where the configuration is stored.
 
 ## Contents
 
@@ -17,7 +17,7 @@
 
 ## Opening Wallpaper Cycling
 
-Open the **Wallpaper Cycling** dialog from the Portal footer toolbar (icon `PlayCircle48`, command `WallpaperCyclingCommand`). Its settings are stored in `Cycling.json`. See [Portal Interface Tour](Portal-Interface-Tour) for the toolbar layout.
+Open the **Wallpaper Cycling** dialog from the Portal top toolbar (icon `PlayCircle48`, command `WallpaperCyclingCommand`). Its settings are stored in `Cycling.json`. See [Portal Interface Tour](Portal-Interface-Tour) for the toolbar layout.
 
 > 📷 **Screenshot needed:** The Wallpaper Cycling dialog showing the active toggle, transition-time number box, transition-type dropdown, and the reset-exclusion button.
 

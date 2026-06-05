@@ -1,6 +1,6 @@
 # Multi-Monitor Setup
 
-Sucrose can place a wallpaper on a single chosen display, or span one wallpaper across all displays. You configure this in the **Display Preferences** dialog reached from the Portal's footer toolbar — not from the Settings pages. This page explains the three display modes, how the monitor tiles pick a target screen (`ScreenIndex`), the per-mode sub-options, and the fact that changing any of these settings restarts the live engine.
+Sucrose can place a wallpaper on a single chosen display, or span one wallpaper across all displays. You configure this in the **Display Preferences** dialog reached from the Portal's top toolbar — not from the Settings pages. This page explains the three display modes, how the monitor tiles pick a target screen (`ScreenIndex`), the per-mode sub-options, and the fact that changing any of these settings restarts the live engine.
 
 ## Contents
 
@@ -18,7 +18,7 @@ Sucrose can place a wallpaper on a single chosen display, or span one wallpaper 
 
 ## Opening Display Preferences
 
-Open the **Display Preferences** dialog from the footer toolbar (icon `ShareScreenPerson16`, command `DisplayPreferencesCommand`). Multi-monitor behavior is configured here; the settings are stored in `Engine.json`. See [Portal Interface Tour](Portal-Interface-Tour) for where the toolbar lives.
+Open the **Display Preferences** dialog from the top toolbar (icon `ShareScreenPerson16`, command `DisplayPreferencesCommand`). Multi-monitor behavior is configured here; the settings are stored in `Engine.json`. See [Portal Interface Tour](Portal-Interface-Tour) for where the toolbar lives.
 
 > 📷 **Screenshot needed:** The Display Preferences dialog showing the Screen/Expand/Duplicate radio group and the clickable monitor tiles.
 
