@@ -46,7 +46,7 @@ flowchart TD
     M1 --> R1["reparent window<br/>behind desktop icons"]
     M2 --> R2["reparent window<br/>behind desktop icons"]
     Mn --> Rn["reparent window<br/>behind desktop icons"]
-    R1 --> Watch["watcher timer<br/>exit or hang closes wallpaper"]
+    R1 --> Watch["watcher timer<br/>exit / no longer running closes wallpaper"]
     R2 --> Watch
     Rn --> Watch
 ```

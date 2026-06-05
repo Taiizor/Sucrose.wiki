@@ -55,7 +55,7 @@ If the installer won't launch, install .NET Framework 4.8 from `https://dotnet.m
 The **WebView** engine (`Sucrose.Live.WebView`) is built on the evergreen Microsoft Edge WebView2 runtime and requires version **131.0.2903.70 or newer**.
 
 - On launch, the engine calls `CoreWebView2Environment.GetAvailableBrowserVersionString()`. If WebView2 is missing or older than the minimum, it shows a dialog with **Continue / Download / Remember / Close**.
-- **Download** fetches the WebView2 bootstrapper from `https://go.microsoft.com/fwlink/p/?LinkId=2124703` and installs it silently.
+- **Download** fetches the WebView2 bootstrapper from `https://go.microsoft.com/fwlink/p/?LinkId=2124703` and runs it — launched with no command-line switches, so the bootstrapper installs with its own progress UI rather than fully silently.
 - **Remember** snoozes the prompt for one day.
 
 WebView is the default fallback you can switch to if CefSharp's VC++ requirement is a problem, since it covers Gif, Url, Web, Video, and YouTube. See [Engine-WebView](Engine-WebView), [Type-Web](Type-Web), and [Type-Url](Type-Url).
