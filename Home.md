@@ -4,7 +4,7 @@
 
 Sucrose is completely free: no feature is paywalled. You can build media-responsive wallpapers with the **Sucrose Audio API**, surface live system status with the **Sucrose System API**, and turn any website into a wallpaper using the **CefSharp** and **WebView** engines. Create your own wallpapers simply or in detail, then share them with friends or publish them to the **Sucrose Store**. Under the hood, Sucrose optimizes CPU and GPU usage, auto-pauses wallpapers when fullscreen apps or games are running, and includes a power-saving mode for laptops on battery.
 
-[![Sucrose Wallpaper Engine Preview](../.screenshots/Preview.png)](https://www.youtube.com/watch?v=skjSyV7cLEI)
+[![Sucrose Wallpaper Engine Preview](.images/preview.png)](https://www.youtube.com/watch?v=skjSyV7cLEI)
 
 ## Quick Links
 
