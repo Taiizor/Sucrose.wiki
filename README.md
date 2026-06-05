@@ -79,11 +79,11 @@ To tweak a diagram, just edit its ```mermaid block in the page.
 
 ## Screenshot checklist (the only assets still needed)
 
-**25 screenshot placeholders** remain across 22 pages, each marked with a
+**24 screenshot placeholders** remain across 21 pages, each marked with a
 `> 📷 **Screenshot needed:**` blockquote. Capture each one, add the image to the wiki,
 and replace the placeholder blockquote with the image. Grouped by page:
 
-> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, the Undo-Internals and Uninstalling-Sucrose screenshots, both Discord-Rich-Presence screenshots, all 3 Theme-Tray-Startup screenshots, and the wallpaper-type Customize panels (Type-Gif, Type-Video, Type-Url, Type-YouTube, both Customizing-Wallpaper, Property-Service).
+> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, the Undo-Internals and Uninstalling-Sucrose screenshots, both Discord-Rich-Presence screenshots, all 3 Theme-Tray-Startup screenshots, the wallpaper-type Customize panels (Type-Gif, Type-Video, Type-Url, Type-YouTube, both Customizing-Wallpaper, Property-Service), and both Getting-Help screenshots (About dialog + status bar).
 
 ### Automation-Examples.md
 - [ ] `Sucrose.Commandog.exe` console output after running `✔Test✖true✖42✖hello`, showing the `Test Values:` line and the three parsed values.
@@ -120,9 +120,6 @@ and replace the placeholder blockquote with the image. Grouped by page:
 
 ### Engines-Overview.md
 - [ ] Portal → Settings → Wallpaper page showing the per-type engine selectors (GifPlayer / VideoPlayer / UrlPlayer / WebPlayer / YouTubePlayer / ApplicationPlayer).
-
-### Getting-Help.md
-- [ ] Portal → About dialog showing the version, framework, and architecture fields to include in a bug report.
 
 ### Installation.md
 - [ ] The Sucrose listing on the Microsoft Store (apps.microsoft.com) showing the Get/Install button.

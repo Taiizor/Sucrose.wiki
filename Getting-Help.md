@@ -34,7 +34,7 @@ Notes:
 
 A good report lets a maintainer reproduce the problem without a back-and-forth. Include:
 
-1. **Sucrose version.** Open the **About** dialog (top toolbar → Other Options → About) — it shows the version, framework, and architecture. The version format is `yy.MM.dd(.0)`.
+1. **Sucrose version, framework & architecture.** The Portal's **bottom status bar** shows the release channel, framework (e.g. `.NET 10.0`), architecture (e.g. `x64`), and version (`yy.MM.dd.0`) together. The **About** dialog (top toolbar → Other Options → About) also shows the version, the last-checked time, and a **Release Notes** link — but not the framework/architecture.
 2. **Windows version & architecture.** e.g. Windows 11 24H2, x64 (or ARM64).
 3. **What you did, expected, and got.** Exact steps to reproduce, the expected result, and the actual result.
 4. **The wallpaper involved.** Its **type** (Gif/Url/Web/Video/YouTube/Application) and the **engine** in use for that type (Settings → Wallpaper). Many issues are engine-specific. See [Engine-Comparison](Engine-Comparison).
@@ -42,7 +42,9 @@ A good report lets a maintainer reproduce the problem without a back-and-forth. 
 6. **Logs.** Attach the log bundle (next section). This is the single most helpful thing you can include.
 7. **Screenshots/recording** if it's a visual problem (black screen, layout, flicker).
 
-> 📷 **Screenshot needed:** Portal → About dialog showing the version, framework, and architecture fields to include in a bug report.
+![Portal About dialog (top toolbar, Other Options, About) showing the version, the Last Checked time, and the Release Notes button](.images/Getting-Help-1.png)
+
+![The Portal bottom status bar showing the release channel, framework (.NET 10.0), architecture (x64), and version](.images/Getting-Help-2.png)
 
 ---
 
