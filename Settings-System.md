@@ -53,7 +53,7 @@ Each "clear" card targets a specific on-disk folder:
 | Setting Backup | **Export** / **Import** | A folder picker, then the Commandog `Export` / `Import` command. **Export** copies every `*.json` from `%AppData%\Sucrose\Setting\` into the chosen folder. **Import** copies external `*.json` back into the Setting folder. |
 | Setting Reset | **Start** | The Commandog `Reset` command — a factory reset that deletes every `*.json` in `%AppData%\Sucrose\Setting\`, restoring all defaults. |
 
-All three operations (`Export`, `Import`, `Reset`) **kill all Sucrose processes first**, perform the file operation, then **reopen the Portal on the System Settings page** (via `ArgumentCommandType.SystemSetting`). Export does not include `Objectionable.json` in the same way the log bundle excludes it; for the exact semantics see [Backup-Restore-Reset](Backup-Restore-Reset).
+All three operations (`Export`, `Import`, `Reset`) **kill all Sucrose processes first**, perform the file operation, then **reopen the Portal on the System Settings page** (via `ArgumentCommandType.SystemSetting`). Unlike the log bundle, Export does **not** exclude `Objectionable.json` -- it copies every `*.json` in the Setting folder verbatim, so a settings backup **includes** your Personal Access Token. Import and Reset apply no exclusion either; only the log-bundle path (`Zip.Compress` with an Excludes list) omits it. For the exact semantics see [Backup-Restore-Reset](Backup-Restore-Reset).
 
 ## What the folders contain
 

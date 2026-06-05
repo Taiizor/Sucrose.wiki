@@ -36,7 +36,7 @@ Sucrose is split across three `.slnx` (the new XML-based solution format) files:
 |----------|----------|-----------|
 | `src/Sucrose.slnx` | The **main app** — all live engines, services, and class libraries | x86, x64, ARM64 |
 | `src/Sucrose.Bundle.slnx` | Only the `Sucrose.Bundle` installer/packager project (plus solution-items: build props/targets, packages, `global.json`, `NuGet.Config`) | ARM64, x64, x86 |
-| `src/Sucrose.Localizer.slnx` | The `Sucrose.Localizer` translation tool | — |
+| `src/Sucrose.Localizer.slnx` | The `Sucrose.Localizer` translation tool | ARM64, x64, x86 |
 
 Most development happens against `src/Sucrose.slnx`. The Bundle and Localizer have their own solutions because they target a different framework (`net48` for the Bundle) or are standalone utilities.
 

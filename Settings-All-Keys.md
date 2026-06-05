@@ -105,7 +105,7 @@ This is the **master reference** for every persisted Sucrose setting: the on-dis
 
 | Key | Type | Default | Range / options | Docs |
 |-----|------|---------|-----------------|------|
-| `BackdropType` | `Wpf.Ui.Controls.WindowBackdropType` | `Mica` | every `WindowBackdropType` (Mica/Acrylic need Win11) | [Settings-General](Settings-General) |
+| `BackdropType` | `Wpf.Ui.Controls.WindowBackdropType` | `None` | every `WindowBackdropType` (Mica/Acrylic need Win11) | [Settings-General](Settings-General) |
 | `BackgroundImage` | string | empty | image file behind window | [Settings-General](Settings-General) |
 | `BackgroundStretch` | `System.Windows.Media.Stretch` | (`SSDMI.DefaultBackgroundStretch`) | None / Fill / Uniform / UniformToFill | [Settings-General](Settings-General) |
 | `BackgroundOpacity` | int | `100` | 0–100 (%) | [Settings-General](Settings-General) |
@@ -181,10 +181,10 @@ Performance/rules engine. Each per-condition `*Performance` key is a `Performanc
 |-----|------|---------|-----------------|------|
 | `Auto` | bool | `true` | enable automatic updates | [Settings-Other](Settings-Other) |
 | `AutoType` | enum | (`SSDMMU.AutoType`) | `Visible` / `SemiSilent` / `UpdateSilent` / `CompleteSilent` | [Settings-Other](Settings-Other) |
-| `ServerType` | enum | `GitHub` | `GitHub` / `Soferity` | [Settings-Other](Settings-Other) |
-| `ModuleType` | enum | `Native` | `Native` / `Downloader` | [Settings-Other](Settings-Other) |
+| `ServerType` | enum | `Soferity` | `GitHub` / `Soferity` | [Settings-Other](Settings-Other) |
+| `ModuleType` | enum | `Downloader` | `Native` / `Downloader` | [Settings-Other](Settings-Other) |
 | `ChannelType` | enum | `Release` | `Release` / `PreRelease` | [Settings-Other](Settings-Other) |
-| `ExtensionType` | enum | `Compressed` (.7z) | `Compressed` (.7z) / `Executable` (.exe) | [Settings-Other](Settings-Other) |
+| `ExtensionType` | enum | `Executable` (.exe) | `Compressed` (.7z) / `Executable` (.exe) | [Settings-Other](Settings-Other) |
 | `LimitValue` | int | `500` | 0–99999999 | [Settings-Other](Settings-Other) |
 | `LimitType` | `Skylark.Enum.StorageType` | `Megabyte` | unit ≥ Megabyte enabled | [Settings-Other](Settings-Other) |
 | `State` | bool | — | internal update state | [Update-Internals](Update-Internals) |

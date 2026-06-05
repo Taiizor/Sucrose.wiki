@@ -25,9 +25,9 @@ In the Portal, click the **Settings** gear in the top toolbar, then choose **Gen
 | Application Startup | ComboBox | `RunStartup` | `General.json` | `0` (None) | `0`=None, `1`=Normal, `2`=Priority (admin), `3`=Scheduler | Configures autostart‑on‑login; drives the Commandog `Startup` / `StartupP` / `Scheduler` commands (clamped 0–10) |
 | Notify Icon visibility | ComboBox | `AppVisible` | `General.json` | `true` (Show) | Show / Hide | Shows/hides the tray icon; sends the Launcher a `Show` / `Hide` signal |
 | Notify → Exit on close | CheckBox | `AppExit` | `General.json` | `false` | true / false | When true, closing the window exits the app instead of minimizing to the tray |
-| Window Backdrop | ComboBox | `BackdropType` | `Portal.json` | `Mica` | every `WindowBackdropType`; Mica/Acrylic require Windows 11 | Sets the Portal window material; unsupported entries are disabled |
+| Window Backdrop | ComboBox | `BackdropType` | `Portal.json` | `None` | every `WindowBackdropType`; Mica/Acrylic require Windows 11 | Sets the Portal window material; unsupported entries are disabled |
 | → Background image | Button (file picker) | `BackgroundImage` | `Portal.json` | *(empty)* | image file path | Live‑previews an image behind the window; a remove button clears it |
-| → Backdrop stretch | ComboBox | `BackgroundStretch` | `Portal.json` | *(default `Stretch`)* | None / Fill / Uniform / UniformToFill | How the background image fills the window |
+| → Backdrop stretch | ComboBox | `BackgroundStretch` | `Portal.json` | *(default `UniformToFill`)* | None / Fill / Uniform / UniformToFill | How the background image fills the window |
 | → Backdrop opacity | NumberBox | `BackgroundOpacity` | `Portal.json` | `100` | 0–100 (%) | Opacity of the window backdrop/background image |
 
 > The application theme (light/dark) is **not** on this page — it is toggled from the top toolbar and stored as `ThemeType` in `General.json`. See [Theme-Tray-Startup](Theme-Tray-Startup).

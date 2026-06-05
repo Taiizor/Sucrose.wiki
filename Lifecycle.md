@@ -77,12 +77,12 @@ Tray visibility honors the `AppVisible` setting (default `true`).
 
 ## Common per-process configuration
 
-Every process's constructor or `Main` runs the same two configuration helpers before anything else:
+Every process's constructor or `Main` wires the global exception handlers first, then sets its thread culture, and finally runs the same two configuration helpers:
 
 - `SSDHR.Configure()` (`Shared.Dependency.Helper.Runtime`) — **RELEASE-only.** Points the process at the **bundled private .NET runtime** by setting environment variables `DOTNET_ROOT` (and the `(x86)`/`(arm64)` variants), `DOTNET_MULTILEVEL_LOOKUP=0`, `DOTNET_ROLL_FORWARD=LatestMajor`, and prepending the runtime folder `<parent>/Sucrose.Runtime` plus the app dir to `PATH`. (Debug builds use the machine's installed runtime — the path manipulation happens only in `RELEASE`.)
 - `SSDHG.Configure()` (`Shared.Dependency.Helper.Graphic`) — calls `EnsureHighPerformance(exe)` so the process is registered for the high-performance GPU on multi-GPU laptops.
 
-Then each process sets its thread culture from the `Culture` setting. WPF apps set `ShutdownMode`; the console apps (Commandog, Backgroundog, Reportdog) additionally set `Console.InputEncoding/OutputEncoding = UTF8` so the `✔` (U+2714) / `✖` (U+2716) command delimiters are not mangled.
+The thread culture is set from the `Culture` setting (`SHC.All = new CultureInfo(Culture, true)`) *before* the two `Configure()` helpers above, and the global exception handlers are wired earlier still. WPF apps set `ShutdownMode`; the console apps (Commandog, Backgroundog, Reportdog) additionally set `Console.InputEncoding/OutputEncoding = UTF8` so the `✔` (U+2714) / `✖` (U+2716) command delimiters are not mangled.
 
 Build-level runtime/GC config from `Directory.Build.targets` (all non-library outputs): `ThreadPoolMinThreads=10`, `ThreadPoolMaxThreads=500`, `UseWindowsThreadPool=true`; `ServerGarbageCollection=true`, `ConcurrentGarbageCollection=true`, `RetainVMGarbageCollection=false`; `TieredCompilation=true`, `InvariantGlobalization=false`.
 
@@ -132,7 +132,7 @@ Any process throws
      -> spawn Commandog "✔Watchdog✖<Watchdog.exe>✖<Base64(app✖ex✖show✖log)>"
         -> Watchdog: write Cache/Report/<guid>.json -> Kill(app) -> (if show) Dark/Light error dialog
 ... later ...
-Reportdog loop -> upload Cache/Report/*.json   (only if ExceptionData / TelemetryData enabled)
+Reportdog loop -> upload Cache/Report/*.json   (only if ExceptionData enabled)
 ```
 
 Global exception handling is wired identically in Launcher / Portal / Watchdog / Property (handlers for `ThreadException`, `FirstChanceException`, `UnhandledException`, `UnobservedTaskException`, `DispatcherUnhandledException`). See [Crash Reporting](Crash-Reporting).

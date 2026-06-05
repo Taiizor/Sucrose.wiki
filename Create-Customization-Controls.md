@@ -56,7 +56,7 @@ Every control in `PropertyList` shares these base fields:
 | Field | Type | Required | Meaning |
 |-------|------|----------|---------|
 | `type` | string | Yes | Discriminator that selects the control class (see table below). Case‑insensitive. |
-| `text` | string | Yes | The label shown next to the control (often a `loc_*` key). |
+| `text` | string | Yes (except `label`) | The label shown next to the control (often a `loc_*` key). `label` controls may omit `text` — the deserializer injects an empty string for them. |
 | `help` | string | No | Tooltip text (often a `loc_*` key). |
 | `name` | (runtime) | — | Injected at runtime = the dictionary key; **do not** put it in the input JSON. |
 

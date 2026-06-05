@@ -43,7 +43,7 @@ When not `Visible`, the updater window is collapsed and hidden (no taskbar entry
 
 ## Update source (server)
 
-The **Update Server** setting (`ServerType`, default `GitHub`) chooses where releases are fetched from:
+The **Update Server** setting (`ServerType`, default `Soferity`) chooses where releases are fetched from:
 
 | Value | Source |
 |-------|--------|
@@ -67,14 +67,14 @@ The **Update Channel** setting (`ChannelType`, default `Release`) chooses which 
 
 Two settings control *how* the update is downloaded and applied:
 
-- **Update Module** (`ModuleType`, default `Native`):
+- **Update Module** (`ModuleType`, default `Downloader`):
 
   | Value | Behavior |
   |-------|----------|
   | `Native` | Built-in `HttpClient` streaming download (honors the speed limit). |
   | `Downloader` | Uses the `Downloader` library for the download. |
 
-- **Update Extension** (`ExtensionType`, default `Compressed`):
+- **Update Extension** (`ExtensionType`, default `Executable`):
 
   | Value | Behavior |
   |-------|----------|
@@ -103,13 +103,13 @@ All of these live on **Settings → Other** (stored in `Update.json` unless note
 
 | Setting | Key | Default | Options / range |
 |---------|-----|---------|-----------------|
-| Update Server | `ServerType` | `GitHub` | `GitHub`, `Soferity` |
-| Update Module | `ModuleType` | `Native` | `Native`, `Downloader` |
+| Update Server | `ServerType` | `Soferity` | `GitHub`, `Soferity` |
+| Update Module | `ModuleType` | `Downloader` | `Native`, `Downloader` |
 | Update Channel | `ChannelType` | `Release` | `Release`, `PreRelease` |
-| Update Extension | `ExtensionType` | `Compressed` | `Compressed` (.7z), `Executable` (.exe) |
+| Update Extension | `ExtensionType` | `Executable` | `Compressed` (.7z), `Executable` (.exe) |
 | Update download limit | `LimitValue` / `LimitType` | `500` / `Megabyte` | value `0`–`99999999`; unit ≥ Megabyte |
 | Auto Update | `Auto` | `true` | on / off |
-| Auto update type | `AutoType` | (`Visible` when launched directly) | `Visible`, `SemiSilent`, `UpdateSilent`, `CompleteSilent` |
+| Auto update type | `AutoType` | `SemiSilent` (but `Visible` when the updater is launched with no arguments, e.g. the tray Update action) | `Visible`, `SemiSilent`, `UpdateSilent`, `CompleteSilent` |
 
 ---
 

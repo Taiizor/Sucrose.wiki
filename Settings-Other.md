@@ -52,7 +52,7 @@ See [Discord-Rich-Presence](Discord-Rich-Presence) for what the presence card di
 | Setting | Control | Key (file) | Default | Range / notes |
 |---------|---------|-----------|---------|---------------|
 | User Agent | TextBox (read-only) | `UserAgent` (`General.json`) | `Sucrose/2.3 (Windows NT 10.0; Wallpaper Engine) SucroseWebKit` | max 100 chars |
-| Personal Key (token) | TextBox | `PersonalAccessToken` (`Objectionable.json`) | empty | Must be **exactly 93 characters** to save, otherwise it is cleared. Used for YouTube and private (Soferity) Store access. A link to GitHub's PAT help is provided. |
+| Personal Key (token) | TextBox | `PersonalAccessToken` (`Objectionable.json`) | empty | Must be **exactly 93 characters** to save, otherwise it is cleared. Used for YouTube and private (Soferity) Store access. A link to a YouTube tutorial video on creating the access token is provided. |
 
 > ⚠️ The `PersonalAccessToken` is stored in **plaintext** in `Objectionable.json`. The log/backup bundle deliberately excludes this file, but be aware it is not encrypted on disk. See [Privacy-Telemetry](Privacy-Telemetry).
 
@@ -64,10 +64,10 @@ These settings live in `Update.json` and drive the auto-update pipeline.
 
 | Setting | Control | Key (file) | Default | Options / range |
 |---------|---------|-----------|---------|-----------------|
-| Update Server | ComboBox | `ServerType` (`Update.json`) | `GitHub` | `GitHub`, `Soferity` |
-| Update Module | ComboBox | `ModuleType` (`Update.json`) | `Native` | `Native`, `Downloader` |
+| Update Server | ComboBox | `ServerType` (`Update.json`) | `Soferity` | `GitHub`, `Soferity` |
+| Update Module | ComboBox | `ModuleType` (`Update.json`) | `Downloader` | `Native`, `Downloader` |
 | Update Channel | ComboBox | `ChannelType` (`Update.json`) | `Release` | `Release`, `PreRelease` |
-| Update Extension | ComboBox | `ExtensionType` (`Update.json`) | `Compressed` (.7z) | `Compressed` (.7z), `Executable` (.exe) |
+| Update Extension | ComboBox | `ExtensionType` (`Update.json`) | `Executable` (.exe) | `Compressed` (.7z), `Executable` (.exe) |
 | Update download limit | NumberBox + unit | `LimitValue` / `LimitType` (`Update.json`) | `500` / `Megabyte` | value 0–99999999; unit ≥ Megabyte enabled |
 | Auto Update | ToggleSwitch | `Auto` (`Update.json`) | `true` | Enable automatic updates. |
 | Auto update type | ComboBox | `AutoType` (`Update.json`) | (`SSDMMU.AutoType`) | `Visible`, `SemiSilent`, `UpdateSilent`, `CompleteSilent` |

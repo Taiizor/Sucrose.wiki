@@ -112,11 +112,11 @@ The `Hash` column is the **cross-language join key** that ties the same string t
 | Path | Contents |
 |------|----------|
 | `src/Library/Sucrose.Resources/Locales/Locale.<CODE>.xaml` | Runtime XAML resource per language. |
-| `src/Library/Sucrose.Resources/Locales/Locale.csv` | The locale registry (code → display name + version). |
+| `src/Library/Sucrose.Resources/Locales/Locale.xaml` | The runtime locale registry (code → display name + version), e.g. `Locale.EN = "English (v1.4)"`. |
 | `.localize/` (repo root) | Working/translation CSVs (`Portal.csv`, `Launcher.csv`, `Discord.csv`, and per-language `<CODE>.csv`). |
 | `.localize/POEditor/` | POEditor-format CSVs. |
 
-Localized XAML resources under `Sucrose.Resources/Locales/` are grouped by app area — e.g. `Locales/Portal/…` (`Portal.<area>.<CODE>.xaml`, including `Portal.Enum.<CODE>.xaml`, which localizes enum display names such as `StoreServerType`, `ReportThemeType`, and `Category`), plus Launcher and Discord groups. The runtime looks strings up with segment keys via `Sucrose.Resources.Extension.Resources.GetValue("Portal","StoreCard","MenuInstall")`-style calls.
+Localized XAML resources under `Sucrose.Resources/Locales/` are grouped by app area — e.g. `Locales/Portal/…` (`Portal.<area>.<CODE>.xaml`, including `Portal.Enum.<CODE>.xaml`, which localizes enum display names such as `StoreServerType` and `ReportThemeType` (the `Category` names live in a separate `Portal.Category.<CODE>.xaml` group)), plus Launcher and Discord groups. The runtime looks strings up with segment keys via `Sucrose.Resources.Extension.Resources.GetValue("Portal","StoreCard","MenuInstall")`-style calls.
 
 ---
 

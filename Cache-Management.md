@@ -32,6 +32,8 @@ Everything under `Cache\` is regenerable — Sucrose recreates whatever it needs
 │   └── Temporary\   store download temp; also the GIF download cache
 ├── Report\          crash reports: <Id>.json
 ├── Properties\      per-wallpaper saved property values
+├── SignalT\         file-based signal IPC channel (Launcher + Backgroundog, transient .sgnl files)
+├── Content\         engine local HTTP server content for web wallpapers (WebView/CefSharp)
 ├── Gif\             Vexana GIF engine cache
 ├── MpvPlayer\       MpvPlayer engine profile/data + SucroseProperties.json
 ├── CefSharp\        CefSharp engine cache + SucroseProperties.json
@@ -47,6 +49,8 @@ Everything under `Cache\` is regenerable — Sucrose recreates whatever it needs
 | `Store\Temporary\` | Portal Store + GIF loader | Store download temp **and** the GIF download cache | See [GIF / web download cache](#the-gif--web-download-cache). |
 | `Report\` | Watchdog / Reportdog | `<Id>.json` crash reports | See [Crash-Reporting](Crash-Reporting). |
 | `Properties\` | Property service | Per-wallpaper saved customization values | Deleting reverts wallpapers to their default property values. See [Property-Service](Property-Service) and [Customizing-Wallpaper](Customizing-Wallpaper). |
+| `SignalT\` | Launcher + Backgroundog | Transient `.sgnl` signal files | File-based signal IPC channel; files are short-lived and regenerated at runtime. |
+| `Content\` | WebView / CefSharp engines | Files served by the engine's local HTTP server | Local content for web wallpapers; recreated automatically. |
 | `Gif\` | Vexana engine | GIF frame cache | See [Engine-Vexana](Engine-Vexana). |
 | `MpvPlayer\` | MpvPlayer engine | mpv profile/data + `SucroseProperties.json` | See [Engine-MpvPlayer](Engine-MpvPlayer). |
 | `CefSharp\` | CefSharp engine | CEF browser cache + `SucroseProperties.json` | See [Engine-CefSharp](Engine-CefSharp). |
@@ -89,6 +93,7 @@ See [Settings-System](Settings-System) and [Backup-Restore-Reset](Backup-Restore
 | `Cache\Store\Temporary\` | Yes | GIF/web downloads re-fetch |
 | `Cache\Report\` | Yes | Old crash reports removed |
 | `Cache\Properties\` | Yes | Wallpapers revert to default customization values |
+| `Cache\SignalT\`, `Cache\Content\` | Yes | Both are regenerated at runtime; clear only while wallpapers are stopped |
 | `Cache\Gif\`, `Cache\MpvPlayer\`, `Cache\CefSharp\`, `Cache\WebView2\` | Yes | Engine caches rebuild on next use |
 | `Setting\` | **No** (this is your config) | Use [Backup-Restore-Reset](Backup-Restore-Reset) instead |
 | `Library\` | **No** (your installed wallpapers) | Wallpapers would be lost |

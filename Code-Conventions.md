@@ -29,7 +29,7 @@ using SPVPLP = Sucrose.Portal.Views.Pages.LibraryPage;
 Rules:
 
 - The alias is the first letter of each namespace segment, uppercased.
-- **Collisions are disambiguated by appending more letters from the final segment.** For example, `SSDECT` is used for `Sucrose.Shared.Dependency.Enum.CompatibilityType`, distinguishing it from `Sucrose.Shared.Dependency.Enum.CommandType` (which would otherwise also acronym to `SSDEC`).
+- **Collisions are disambiguated by inserting an extra distinguishing letter from the colliding word.** A compound final segment contributes one letter per word (e.g. `CommandType` → `CT`, so `Sucrose.Shared.Dependency.Enum.CommandType` → `SSDECT`). Because `CommandType`, `CompatibilityType`, and `CommunicationType` all reduce to `SSDECT`, files that must import more than one of them add an interior letter from the differing word: `SSDECDT` (Comman**D**Type), `SSDECYT` (Compatibilit**Y**Type), `SSDECNT` (Communicatio**N**Type). In most files only one of these is imported, so the shared `SSDECT` alias is reused as-is.
 - `using` directives go **outside** the namespace.
 
 When you write new code, derive aliases the same way and reuse the existing alias for a namespace if the file already imports it elsewhere in the codebase.
@@ -61,7 +61,7 @@ Files inside shared projects are organized by role (see [Shared Item Projects](S
 | XML files | indent **2 spaces** (`[*.xml] indent_size = 2`) |
 | Namespaces | **block-scoped** (`csharp_style_namespace_declarations = block_scoped`) |
 | Type/method/property/event naming | **PascalCase** |
-| Field naming | **camelCase** |
+| Field naming | **camelCase** (project convention; not enforced by `.editorconfig`) |
 | Interfaces | **prefixed `I`** (`dotnet_naming_style.begins_with_i.required_prefix = I`) |
 | `using` placement | **outside** the namespace (`csharp_using_directive_placement = outside_namespace`) |
 | Types | **explicit types, not `var`** (`csharp_style_var_* = false`) |

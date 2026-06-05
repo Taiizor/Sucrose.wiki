@@ -58,7 +58,7 @@ public static bool TelemetryData => SMMI.GeneralSettingManager.GetSetting(SMMCG.
 | Setting key constants | `Sucrose.Memory.Manage.Constant.<Area>` (alias `SMMCG`, etc.) |
 | Manager instances | `Sucrose.Manager.Manage.Internal` (alias `SMMI`) |
 
-The Manager area classes are grouped by domain: `General, System, Personal (Private), Library, Portal, Engine, Backgroundog, Aurora, Cycling, Donate, Hook, Update, Warehouse, Internal`. Pick the class that matches the setting's purpose.
+The Manager area classes are grouped by domain: `General, System, Objectionable, Library, Portal, Engine, Backgroundog, Aurora, Cycling, Donate, Hook, Update, Warehouse, Internal`. Pick the class that matches the setting's purpose.
 
 ### 3. Surface it in the Portal
 

@@ -94,7 +94,7 @@ When an engine detects a missing or outdated dependency it can resolve, it shows
 | Button | Effect |
 |--------|--------|
 | **Continue** | Try to run anyway (may fail to render) |
-| **Download** | Fetch and silently install the dependency (WebView2 bootstrapper or `VC_redist`) |
+| **Download** | Fetch and run the dependency installer (WebView2 bootstrapper or `VC_redist`). The installer is launched with no command-line switches, so `VC_redist` shows its normal interactive installer UI (the WebView2 bootstrapper installs with little or no wizard). |
 | **Remember** | Snooze the prompt (WebView snoozes one day) |
 | **Close** | Close the engine without rendering |
 

@@ -21,13 +21,13 @@
 | **Application** (WPF runtime) | 23 languages | XAML `ResourceDictionary` | `Sucrose.Localizer` (XAML ⇄ CSV ⇄ POEditor) | `src/Library/Sucrose.Resources/Locales/` |
 | **Website** (`.pages/`, Nuxt) | 28 locales | i18n JSON | Nuxt i18n (separate, **not** the Localizer) | `.pages/i18n/locales/*.json` |
 
-The **installer** (`Sucrose.Bundle`) is a third, separate surface: it ships roughly **70 `Resources_<LANG>.xaml` files**, and its checksum-error page has 29 inline UI translations. The installer's localization is independent of both the app's 23 and the website's 28 sets.
+The **installer** (`Sucrose.Bundle`) is a third, separate surface: it ships **48 `Resources_<LANG>.xaml` files**, and its checksum-error page has 30 inline UI translations. The installer's localization is independent of both the app's 23 and the website's 28 sets.
 
 ---
 
 ## Application languages (23)
 
-The runtime app ships these 23 languages. The source of truth is `src/Library/Sucrose.Resources/Locales/Locale.csv` (and the matching `Locale.<CODE>.xaml` files), which records each language's two-letter code, display name, and a translation-maturity version number.
+The runtime app ships these 23 languages. The display-name and maturity-version registry lives in `src/Library/Sucrose.Resources/Locales/Locale.xaml` (singular), which records each language's two-letter code, display name, and a translation-maturity version number. The per-language `Locale.<CODE>.xaml` files are merge dictionaries that aggregate each language's area-specific resource files. (The Localizer's working CSV registry is the tooling artifact `.localize/Locale.csv`, not a file under Sucrose.Resources.)
 
 | Code | Display name |
 |------|--------------|
@@ -85,9 +85,9 @@ These are **separate translation surfaces**: the website's i18n JSON is maintain
 
 At runtime the app loads one XAML `ResourceDictionary` per language from `src/Library/Sucrose.Resources/Locales/`:
 
-- `Locale.<CODE>.xaml` — top-level language registry entries.
-- Grouped, area-specific files such as `Portal.<area>.<CODE>.xaml` (including `Portal.Enum.<CODE>.xaml`, which localizes enum display names like `StoreServerType`, `ReportThemeType`, and `Category`), plus Launcher and Discord groups.
-- `Locale.csv` — the locale registry mapping each code to its display name and version.
+- `Locale.xaml` — top-level language registry entries (display names + maturity versions); `Locale.<CODE>.xaml` — per-language merge dictionaries aggregating that language's area-specific resource files.
+- Grouped, area-specific files such as `Portal.<area>.<CODE>.xaml` (including `Portal.Enum.<CODE>.xaml`, which localizes enum display names like `StoreServerType`, `ReportThemeType`, and `CompatibilityType` (the `Category` enum is not among the localized enums)), plus Launcher and Discord groups.
+- `Locale.xaml` — the runtime locale registry mapping each code to its display name and maturity version. (The Localizer's `.localize/Locale.csv` is a tooling artifact, not a runtime locale file in this folder.)
 
 The active language is chosen by the `Culture` setting (see [Settings — General](Settings-General)). Strings are resolved at runtime with segment keys via `Sucrose.Resources.Extension.Resources.GetValue(...)`.
 

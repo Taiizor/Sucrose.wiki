@@ -21,9 +21,7 @@ The **Store** is the in-app catalog of community-published wallpapers. You brows
 
 ## Opening the Store
 
-The Store is the second item in the top navigation (menu item **General2**, icon `Gift16`), next to the [Library](Managing-Library). You can have it open automatically every time the app launches with **Settings → Personal → Store start on app launch** (`StoreStart`, default `true`).
-
-> 📷 **Screenshot needed:** Portal → Store page (FullStorePage) with the category navigation on the left and a grid of wallpaper cards.
+The Store is the second item in the top navigation (menu item **General2**, icon `Gift16`), next to the [Library](Managing-Library). The Portal always opens to the Library page on launch. The related **Settings → Personal → Auto Start** (`StoreStart`, default `true`) controls whether a wallpaper downloaded from the Store is automatically set as the active wallpaper and launched right after installing.
 
 ![Store view](.images/Store.png)
 
@@ -60,7 +58,7 @@ If you see **Broken**, check your internet connection; if you see **Unknown**, t
 
 ## Hover preview
 
-Each card can show an animated **live preview** when you hover over it. This is gated by **Settings → Personal → Store preview** (`StorePreview`, default `false`); the related **Store preview hide** (`StorePreviewHide`, default `false`) hides the static cover while the live preview plays. The live preview GIF is streamed directly from the catalog source on hover and is not cached.
+Each card can show an animated **live preview** when you hover over it. This is gated by **Settings → Personal → Store preview** (`StorePreview`, default `false`); the related **Store preview hide** (`StorePreviewHide`, default `false`) hides the static cover while the live preview plays. On first hover the live-preview GIF is downloaded into the Store cache at `%AppData%\Sucrose\Cache\Store\Temporary` and reused from disk on subsequent hovers; the cache entry expires after the **Store Refresh** interval (`StoreDuration`, default 3 hours, range 1–24).
 
 ## Adult-content filter
 
@@ -108,8 +106,10 @@ The catalog and per-card caches are **time-boxed**: they are re-downloaded only 
 
 A Store card's menu includes a **report** action (`ThemeReport`) with these reasons: `Spam`, `Other` (default), `Nudity`, `Harmful`, `Violence`, `Malicious`, `CopyrightViolation`, `MisleadingInformation`.
 
-- On the **Soferity** backend the report is posted to the backend API (requires a valid email contact and a non-empty description).
-- On the **GitHub** backend it opens a pre-filled issue using the `wallpaper_report.yaml` template with the `wallpaper` label.
+The report dialog always offers both actions, regardless of the selected Store backend:
+
+- A **Report** action posts to the Soferity backend API (requires a valid email contact and a non-empty description).
+- A **GitHub** action opens a pre-filled issue using the `wallpaper_report.yaml` template with the `wallpaper` label.
 
 ## Store settings
 
@@ -123,7 +123,7 @@ All of the Store-related options live on **Settings → Personal**:
 | Store preview hide | `StorePreviewHide` | `false` | hide static cover during live preview |
 | Store duration | `StoreDuration` | `3` | cache TTL hours, 1–24 |
 | Store pagination | `StorePagination` | `30` | items per page, 1–100 |
-| Store start on launch | `StoreStart` | `true` | open Store on app start |
+| Auto Start | `StoreStart` | `true` | auto-apply (set as active + launch) a wallpaper downloaded from the Store after install |
 
 Publishing your own wallpaper to the Store (the other half of the `ThemeShare` dialog) is documented separately in [Create: Sharing & Publishing](Create-Sharing-Publishing).
 

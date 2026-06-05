@@ -120,17 +120,19 @@ flowchart LR
 
 ## ArgumentCommandType — settings-page targets
 
-When the `Interface` command opens the Portal on a specific settings page, the second value is an `ArgumentCommandType` member (parsed as an enum). These map to the Portal settings pages:
+When the `Interface` command opens the Portal on a specific settings page, the second value is an `ArgumentCommandType` member (parsed as an enum). Only two of the seven members are actually honored by the Portal — the rest fall back to the Library page:
 
 | Member | Opens |
 |--------|-------|
-| `OtherSetting` | [Settings-Other](Settings-Other) |
-| `DonateSetting` | The Donate page *(built but hidden/disabled — not documented in this wiki)* |
+| `OtherSetting` | Not handled — Portal falls back to the Library page |
+| `DonateSetting` | Not handled — Portal falls back to the Library page |
 | `SystemSetting` | [Settings-System](Settings-System) |
 | `GeneralSetting` | [Settings-General](Settings-General) |
-| `PersonalSetting` | [Settings-Personal](Settings-Personal) |
-| `WallpaperSetting` | [Settings-Wallpaper](Settings-Wallpaper) |
-| `PerformanceSetting` | [Settings-Performance](Settings-Performance) |
+| `PersonalSetting` | Not handled — Portal falls back to the Library page |
+| `WallpaperSetting` | Not handled — Portal falls back to the Library page |
+| `PerformanceSetting` | Not handled — Portal falls back to the Library page |
+
+> **Note.** `MainWindow.xaml.cs` only branches on `SystemSetting` and `GeneralSetting`; any other second value (or none) navigates to the default Library page (`SPVPLP`). So emitting e.g. `✔Interface✖<PortalPath>✖OtherSetting` opens the Library page, not a settings page.
 
 Example: the Launcher tray "Settings" action emits
 

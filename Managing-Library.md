@@ -62,10 +62,10 @@ Each wallpaper is rendered as a `LibraryCard`. Right-click (or open the card men
 | **Use** | `MenuUse` | Sets this wallpaper as the active one (`Selected` in `Library.json`) and restarts the live engine. Disabled if it is already the selected, running wallpaper, or if it is **Incompatible** (requires a newer app version). |
 | **Customize** | `MenuCustomize` | Opens the wallpaper's property UI through the **Property** service (Commandog `PropertyA`, i.e. `Sucrose.Property`). Enabled only for **Web** wallpapers that declare properties, or for **Gif/Video/YouTube** whose selected engine supports a property panel (MpvPlayer / CefSharp / WebView per type). See [Customizing a Wallpaper](Customizing-Wallpaper). |
 | **Find** | `MenuFind` | Opens the wallpaper's folder in File Explorer. |
-| **Edit** | `ThemeEdit` | Re-opens the package metadata for editing. |
-| **Share** | `ThemeShare` | Exports the wallpaper to a `.zip` or publishes it to the Store. See [Create: Sharing & Publishing](Create-Sharing-Publishing). |
-| **Review** | `ThemeReview` | Opens the review dialog for the wallpaper. |
-| **Delete** | `ThemeDelete` | Removes the wallpaper from the library. |
+| **Edit** | `MenuEdit` | Re-opens the package metadata for editing. |
+| **Share** | `MenuShare` | Exports the wallpaper to a `.zip` or publishes it to the Store. See [Create: Sharing & Publishing](Create-Sharing-Publishing). |
+| **Review** | `MenuReview` | Opens the review dialog for the wallpaper. |
+| **Delete** | `MenuDelete` | Removes the wallpaper from the library. |
 | **Cycling add / remove** | — | Adds or removes this wallpaper from the cycling **Exclusion** list in `Cycling.json`. See [Wallpaper Cycling](Wallpaper-Cycling). |
 
 > **Engine paused or closed?** When the **Backgroundog** performance service has Closed or Paused the engine (for example because the workstation is locked or a fullscreen app is running), **Use**, **Delete** and **Customize** are disabled and the card shows a status suffix. The wallpaper resumes according to your [performance rules](Performance-Rules).

@@ -101,7 +101,7 @@ file:///{LibraryLocation}/{Selected}/
 
 WebView is one of the two engines (the other is CefSharp) that deliver Sucrose's live-data JavaScript APIs to **Web**-type wallpapers:
 
-- The theme ships a `SucroseCompatible.json` (struct `Sucrose.Shared.Theme.Helper.Compatible`) declaring the JS callbacks it wants — for example `SystemAudio`, `SystemMemory`, `SystemNetwork`, `SystemBattery`, etc.
+- The theme ships a `SucroseCompatible.json` (class `Sucrose.Shared.Theme.Helper.Compatible`) declaring the JS callbacks it wants — for example `SystemAudio`, `SystemMemory`, `SystemNetwork`, `SystemBattery`, etc.
 - If `SystemAudio` is declared, the engine flips `Backgroundog`'s `AudioRequired` flag and starts a communication channel (`CommunicationType`: Pipe, Signal, or Transmission). `Backgroundog` produces the audio/system data and pushes messages; WebView receives them and calls `CoreWebView2.ExecuteScriptAsync(...)` with the theme's JS callbacks (`Helper/Web.cs::StartCompatible`).
 - Customization controls are pushed via a property file watcher (`Sucrose.Shared.Engine/Helper/Properties.cs`): when the Portal/Property tool writes new property values, the engine re-injects them using the JS template `SucrosePropertyListener('{0}', {1});`.
 

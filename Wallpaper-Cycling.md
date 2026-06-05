@@ -43,7 +43,7 @@ Only wallpapers that are **not** on the exclusion list participate in either mod
 
 ## The exclusion list
 
-By default every installed wallpaper is eligible for cycling. To keep a specific wallpaper out of the rotation, open its [library card](Managing-Library) context menu and use the **Cycling add / remove** command — adding it puts the wallpaper on the **Exclusion** list in `Cycling.json`, and removing it brings it back into rotation. This is the per-wallpaper control; the cycling dialog itself holds the global active flag, timing, and order.
+By default every installed wallpaper is eligible for cycling. To keep a specific wallpaper out of the rotation, open its [library card](Managing-Library) context menu and use the **Add to Cycle / Remove from Cycle** command — *Remove from Cycle* puts the wallpaper on the **Exclusion** list in `Cycling.json` (taking it out of rotation), and *Add to Cycle* removes it from the Exclusion list, bringing it back into rotation. This is the per-wallpaper control; the cycling dialog itself holds the global active flag, timing, and order.
 
 ## Resetting the exclusion list
 

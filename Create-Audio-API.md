@@ -84,7 +84,7 @@ Alongside the spectrum, the audio object carries media‑session ("now playing")
 
 ## Timing fields
 
-Timing values are in **milliseconds**:
+Most timing values are numbers in **milliseconds** — `Position`, `StartTime`, `EndTime`, `MinSeekTime`, and `MaxSeekTime`. The two file-time fields, `LastPlayingFileTime` and `PositionSetFileTime`, are instead emitted as ISO 8601 date/time **strings**, not millisecond numbers.
 
 | Field | Meaning |
 |-------|---------|

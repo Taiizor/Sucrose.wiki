@@ -55,11 +55,15 @@ If you installed with a package manager, uninstall the same way. These ultimatel
 
 ## Silent uninstall
 
-For unattended removal, run the uninstaller with the silent switch. This is exactly what the registry `QuietUninstallString` (`"<Uninstall>" -s`) does:
+> **Heads up:** As of the current code there is **no working silent uninstall.** The registry `QuietUninstallString` stores `"<Uninstall>" -s`, but running `Sucrose.Undo.exe -s` does **not** remove anything. The uninstaller doesn't parse arguments — passing `-s` simply skips the Yes / No / Cancel prompt, leaves the internal result as **Cancel**, and exits immediately without terminating processes, deleting folders, removing shortcuts, or deleting the registry key.
+
+To actually uninstall, run `Sucrose.Undo.exe` **with no arguments** and choose **Yes** or **No** in the dialog (see [The Yes / No / Cancel prompt](#the-yes--no--cancel-prompt)):
 
 ```powershell
-"%LocalAppData%\Sucrose\Sucrose.Undo\Sucrose.Undo.exe" -s
+"%LocalAppData%\Sucrose\Sucrose.Undo\Sucrose.Undo.exe"
 ```
+
+(If true silent support is intended, the uninstaller in `App.xaml.cs` must be changed to perform removal when `-s` is supplied.)
 
 ---
 
@@ -67,7 +71,7 @@ For unattended removal, run the uninstaller with the silent switch. This is exac
 
 When you confirm with **Yes** or **No**, `Sucrose.Undo.exe`:
 
-1. **Terminates all `Sucrose*` processes** (three passes, one second apart) — the Launcher, Portal, services, and the running render engine.
+1. **Terminates all `Sucrose*` processes** (two passes, one second apart) — the Launcher, Portal, services, and the running render engine.
 2. **Restores desktop icon visibility** and refreshes the desktop (undoing the "hide desktop icons" option if it was on — v26.6.4.0 added restoring previously hidden desktop icons).
 3. **Deletes the install path** `%LocalAppData%\Sucrose` (preserving the still-running `Undo` and `Sucrose.Runtime` folders, which are cleaned up afterward).
 4. **Deletes user data** `%AppData%\Sucrose` — only when you chose **Yes**.

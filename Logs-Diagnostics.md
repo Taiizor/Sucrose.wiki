@@ -64,7 +64,7 @@ So a line is timestamped (`HH:mm:ss`), tagged with a thread id and a level, and 
 
 ## Log levels
 
-The level is a `Skylark.Enum.LogType` value. The special level **`None` disables logging**. If logging appears to be off, confirm the log level is not set to `None`.
+The level is a `Skylark.Enum.LevelLogType` value (e.g. Info, Warning, Error). Note that logging can be disabled entirely via the separate `Skylark.Enum.LogType` value `None` on the LogManager; in the shipping app this master type is always `All` (the constructor defaults to `LogType.All` and no instance overrides it), so there is no user-facing setting to set it to `None`.
 
 ## The compressed log bundle
 
@@ -97,7 +97,7 @@ When filing a bug, include **both** the relevant log file(s) and — if a crash 
 
 ## Clearing logs
 
-To clear logs, use the **Clear Log** action on **Settings → System**, which removes `%AppData%\Sucrose\Log\`, or delete the folder's contents manually while Sucrose is closed. Clearing logs never affects your settings; see [Backup-Restore-Reset](Backup-Restore-Reset) for the full list of folder-clearing actions.
+To clear logs, use the **Clear** action under the **Log Files** section on **Settings → System** (alongside the **Create** button that exports a log archive), which removes `%AppData%\Sucrose\Log\`, or delete the folder's contents manually while Sucrose is closed. Clearing logs never affects your settings; see [Backup-Restore-Reset](Backup-Restore-Reset) for the full list of folder-clearing actions.
 
 ## See also
 

@@ -116,8 +116,8 @@ The result is the 128-sample spectrum exposed to web wallpapers as `Audio.Data` 
 `Extension/AudioSession.cs` uses **NPSMLib** (`NowPlayingSessionManager` / `MediaPlaybackDataSource`). On `SessionListChanged` it reads:
 
 - `MediaObjectInfo` — Title, Artist, Subtitle, AlbumTitle, AlbumArtist, TrackNumber, AlbumTrackCount, MediaType.
-- `MediaPlaybackInfo` — RepeatMode, PlaybackRate/Mode/State, ShuffleEnabled, PropsValid, LastPlayingFileTime, SourceAppId.
-- `MediaTimelineProperties` — EndTime, Position, StartTime, Min/MaxSeekTime, PositionSetFileTime (times reported in **TotalMilliseconds**).
+- `MediaPlaybackInfo` — RepeatMode, PlaybackRate/Mode/State, ShuffleEnabled, PropsValid, LastPlayingFileTime. (SourceAppId is read from the NowPlayingSession, not from MediaPlaybackInfo.)
+- `MediaTimelineProperties` — EndTime, Position, StartTime, Min/MaxSeekTime (reported in **TotalMilliseconds**), plus PositionSetFileTime (a DateTime, serialized as-is — not a millisecond value).
 - A thumbnail stream, Base64-encoded into `AudioData.ThumbnailString`.
 
 `AudioData.State` indicates whether a media session currently exists.

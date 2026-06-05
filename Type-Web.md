@@ -32,7 +32,7 @@ Web wallpapers are served by a browser engine. The default and allowed engines:
 | **CefSharp** *(default)* | Chromium Embedded Framework (offscreen) | Serves the theme over a built-in local HTTP server. Requires the VC++ Redistributable (≥ 14.40.33816.0). |
 | **WebView** | Microsoft Edge WebView2 (Chromium) | Serves the theme over a local HTTP server. Requires the WebView2 runtime (≥ 131.0.2903.70). |
 
-Both deliver the full JavaScript bridge (audio, system data, properties, playback). Change the engine in **Settings → Wallpaper** (the **WebPlayer** selector). See [Choosing Engines](Choosing-Engines), [Engine-CefSharp](Engine-CefSharp), and [Engine-WebView](Engine-WebView).
+Both deliver the full JavaScript bridge (audio, system data, properties, playback). Change the engine in **Settings → Wallpaper** (the **Web Engine** selector). See [Choosing Engines](Choosing-Engines), [Engine-CefSharp](Engine-CefSharp), and [Engine-WebView](Engine-WebView).
 
 ## How a web wallpaper runs
 

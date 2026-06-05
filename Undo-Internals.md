@@ -19,7 +19,7 @@ Despite the "rollback" name, the shipped `Sucrose.Undo.exe` is effectively Sucro
 Its behavior depends on whether it is launched with arguments:
 
 - **No arguments** — plays `SystemSounds.Asterisk` and shows a localized confirmation dialog (the interactive uninstall).
-- **With the silent argument** — runs the removal without prompting. The registry uninstall entry stores a `QuietUninstallString` that passes `-s` for unattended removal (used by `choco uninstall`, `scoop uninstall`, winget, etc.).
+- **With any argument (e.g. `-s`)** — the confirmation dialog is skipped. Note: in the current code the no-argument (interactive) path is the only one that triggers removal; when an argument is supplied the dialog is skipped but the internal result stays `Cancel`, so the removal block is not executed and nothing is removed. The registry uninstall entry does store a `QuietUninstallString` of the form `"<Undo.exe path>" -s` (written by the Bundle/installer, intended for `choco uninstall`, `scoop uninstall`, winget, etc.).
 
 ## The Yes / No / Cancel dialog
 
@@ -37,7 +37,7 @@ When launched interactively, Undo shows a localized **Yes / No / Cancel** dialog
 
 On **Yes** or **No**, Undo performs the following (Cancel aborts before any of it):
 
-1. **Terminate all Sucrose processes** — kills every process whose name contains `Sucrose`, in **3 passes** spaced 1 second apart (`Delay = 1000`), so freshly-spawned helpers (Commandog, etc.) are also caught.
+1. **Terminate all Sucrose processes** — kills every process whose name contains `Sucrose`, in **2 passes** spaced 1 second apart (`Delay = 1000`), so freshly-spawned helpers (Commandog, etc.) are also caught.
 2. **Restore the desktop** — restores desktop-icon visibility and calls `RefreshDesktop()` (Sucrose can hide desktop icons while a wallpaper runs).
 3. **Delete the install folder** — removes `UninstallPath` = `%LocalAppData%\Sucrose`, **preserving** the currently running `Undo` and `Runtime` folders (those are removed later by the batch file).
 4. **Optionally delete user data** — on **Yes**, also deletes `UninstallDataPath` = `%AppData%\Sucrose`.
@@ -56,11 +56,11 @@ The install folder cannot fully delete the running `Undo.exe` and the private `S
 The batch:
 
 ```bat
-taskkill /F /IM Sucrose.Undo.exe
+taskkill /PID <undo pid> /T /F
 timeout /t 3
-rd /s /q "<install path>"
-rd /s /q "<runtime path>"
-rd /s /q "<uninstall path>"
+rd /s /q "<Sucrose.Undo folder = %LocalAppData%\Sucrose\Sucrose.Undo>"
+rd /s /q "<Sucrose.Runtime folder = %LocalAppData%\Sucrose\Sucrose.Runtime>"
+rd /s /q "<install root = %LocalAppData%\Sucrose>"
 del "%~f0"
 ```
 
@@ -70,7 +70,7 @@ In words: `taskkill` the Undo process itself, wait 3 seconds for handles to rele
 flowchart TD
     Start["Sucrose.Undo.exe"] --> Dlg{"Yes / No / Cancel"}
     Dlg -->|Cancel| Abort["abort, no changes"]
-    Dlg -->|Yes or No| Kill["kill all Sucrose processes<br/>3 passes, 1s apart"]
+    Dlg -->|Yes or No| Kill["kill all Sucrose processes<br/>2 passes, 1s apart"]
     Kill --> Desk["restore desktop icons<br/>+ RefreshDesktop()"]
     Desk --> DelInstall["delete %LocalAppData%/Sucrose<br/>keep Undo + Runtime folders"]
     DelInstall --> Data{"choice == Yes?"}

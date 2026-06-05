@@ -30,7 +30,7 @@ The Portal window's translucent backdrop is configured on the **General** settin
 
 | Setting | Key (file) | Default | Options |
 |---------|-----------|---------|---------|
-| **Window Backdrop** | `BackdropType` (Portal) | `Mica` | Any `Wpf.Ui.Controls.WindowBackdropType`. Items requiring Windows 11 (e.g. **Mica**, **Acrylic**) are disabled on unsupported systems. |
+| **Window Backdrop** | `BackdropType` (Portal) | `None` | Any `Wpf.Ui.Controls.WindowBackdropType`. Items requiring Windows 11 (e.g. **Mica**, **Acrylic**) are disabled on unsupported systems. |
 | → Background image | `BackgroundImage` (Portal) | empty | An image shown behind the window; a remove button clears it. |
 | → Backdrop stretch | `BackgroundStretch` (Portal) | (default stretch) | `None` / `Fill` / `Uniform` / `UniformToFill`. |
 | → Backdrop opacity | `BackgroundOpacity` (Portal) | `100` | 0–100 (%). |

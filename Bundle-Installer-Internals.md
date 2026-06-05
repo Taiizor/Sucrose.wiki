@@ -130,7 +130,7 @@ Defined in `App.xaml.cs`:
 
 ## Localization
 
-At startup the Bundle loads `Properties/Resources_<LANG>.xaml` based on `CurrentUITwoLetterISOLanguageName`, defaulting to `EN`. About **70** `Resources_<LANG>.xaml` files exist, and the checksum error page (`Template.html`) carries 29 inline UI translations. See [Localization Coverage](Localization-Coverage) for the app-wide language story.
+At startup the Bundle loads `Properties/Resources_<LANG>.xaml` based on `CurrentUITwoLetterISOLanguageName`, defaulting to `EN`. About **48** `Resources_<LANG>.xaml` files exist, and the checksum error page (`Template.html`) carries 29 inline UI translations. See [Localization Coverage](Localization-Coverage) for the app-wide language story.
 
 ## See also
 

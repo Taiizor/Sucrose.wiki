@@ -29,7 +29,7 @@ Application is the only type rendered by **Aurora** (`Sucrose.Live.Aurora.exe`),
 1. It resolves the executable path from `Info.Source` and records the app's process name.
 2. It enumerates your monitors and **launches one process instance per screen** with the configured `Arguments`.
 3. It waits until every instance is ready, then **reparents/embeds** each window behind the desktop.
-4. A watcher timer monitors the child processes; if any instance exits or stops responding, Aurora closes (and the wallpaper ends).
+4. A watcher timer monitors the child processes; if any instance exits (or its process is no longer running), Aurora closes (and the wallpaper ends).
 5. On a display-settings change, Aurora re-applies the embedding to all instances.
 
 On exit, Aurora **kills the spawned application processes** it launched, so the apps don't linger after you change wallpapers.
@@ -75,7 +75,7 @@ Aurora gives the embedded application **volume control only** — it does not in
 - **No live data API.** The audio-reactive (`SucroseAudioData`) and system-status (`Sucrose*Data`) callbacks are exclusive to the local [Web](Type-Web) type; embedded apps do not receive them.
 - **One instance per monitor.** Multi-monitor setups multiply the resource cost.
 - **Behavior is the app's.** Whether the app fills the screen, accepts input, or behaves well when reparented depends entirely on the program. Apps that insist on their own top-level window, require elevation, or fight reparenting may not embed cleanly.
-- **Ends if the app exits.** If the embedded process closes or hangs, Aurora shuts the wallpaper down.
+- **Ends if the app exits.** If the embedded process closes (its process is no longer running), Aurora shuts the wallpaper down.
 - **Resource-heavy.** Running a real game or demo as a wallpaper can be the most demanding type; Sucrose's [Performance Rules](Performance-Rules) (especially the Heavy pause, which suspends the process) help mitigate this.
 
 ## Tips

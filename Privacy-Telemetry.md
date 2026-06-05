@@ -99,7 +99,7 @@ With both disabled, `Sucrose.Reportdog` does not upload anything. (See [Settings
 
 ## The PersonalAccessToken plaintext note
 
-The optional `PersonalAccessToken` setting (Portal → Settings → Other, key in `Sucrose.Manager.Manage.Private.Objectionable`, default empty) is a GitHub Personal Access Token you can supply to raise GitHub API rate limits when browsing the GitHub Store backend. It is sent as an `Authorization: Bearer …` header.
+The optional `PersonalAccessToken` setting (Portal → Settings → Other, key in `Sucrose.Manager.Manage.Objectionable`, default empty) is a GitHub Personal Access Token you can supply to raise GitHub API rate limits when browsing the GitHub Store backend. It is sent as an `Authorization: Bearer …` header.
 
 > **Handling note:** like all Sucrose settings, this token is stored in **plaintext JSON** under `%AppData%\Sucrose\`. It is **not** encrypted. Only provide a token with the minimum scope you need, and be aware it sits in a readable settings file on disk. This is a documented privacy/handling note, not a reported vulnerability — for reporting actual vulnerabilities, see [Security Policy](Security-Policy).
 

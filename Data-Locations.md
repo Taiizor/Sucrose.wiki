@@ -1,6 +1,6 @@
 # Data Locations
 
-This page is the definitive map of every folder, file, mutex, scheduled task, and registry key that Sucrose touches on disk. Sucrose keeps **user data, settings, cache, and logs separate from the installed binaries**: configuration lives in the *Roaming* profile under `%AppData%\Sucrose\`, while the program files (and the bundled private .NET runtime) live in the *Local* profile under `%LocalAppData%\Sucrose\`. There is **no monolithic config file** and **no app-specific registry usage for settings** — the only registry write is to Windows' own DirectX GPU-preference key (see [Windows-owned state](#windows-owned-state-not-in-the-json-files)).
+This page is the definitive map of every folder, file, mutex, scheduled task, and registry key that Sucrose touches on disk. Sucrose keeps **user data, settings, cache, and logs separate from the installed binaries**: configuration lives in the *Roaming* profile under `%AppData%\Sucrose\`, while the program files (and the bundled private .NET runtime) live in the *Local* profile under `%LocalAppData%\Sucrose\`. There is **no monolithic config file** and **no app-specific registry usage for settings** — the registry writes are limited to Windows' own DirectX GPU-preference key (at runtime) and the per-user Uninstall entry written by the Sucrose.Bundle installer under `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Sucrose` (DisplayName, UninstallString, QuietUninstallString, DisplayVersion, InstallLocation, Publisher, NoModify, NoRepair, etc.) (see [Windows-owned state](#windows-owned-state-not-in-the-json-files)).
 
 ## Contents
 
@@ -139,7 +139,7 @@ Some state is stored in Windows rather than in Sucrose's own files:
 |-------|-------|-------|
 | Autostart-on-login | **Windows Task Scheduler** task `Autorun for Sucrose` (description "Sucrose Wallpaper Engine") | Created/enabled/disabled/deleted by `Sucrose.Commandog.Helper.Scheduler`. Driven by the `RunStartup` setting. To remove a stuck autostart, delete this scheduled task. Not a registry Run entry. See [Troubleshooting-Settings-Startup-GPU](Troubleshooting-Settings-Startup-GPU). |
 | Per-app GPU preference | `HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences` | Windows' own per-app GPU setting (semicolon-delimited `GpuPreference=<n>;` per app path), written by `Sucrose.Shared.Space.Extension.GraphicPreference` and driven by the `GraphicPreference` value. |
-| GIF download cache location | `%AppData%\Sucrose\Cache\Store\Temporary` | The Portal repoints `Sucrose.XamlAnimatedGif`'s loader here (its library default is `Path.GetTempPath()`). Cache files are SHA1 hashes of the source URL, with a 30-day expiry. See [Cache-Management](Cache-Management). |
+| GIF download cache location | `%AppData%\Sucrose\Cache\Store\Temporary` | The Portal repoints `Sucrose.XamlAnimatedGif`'s loader here (its library default is `Path.GetTempPath()`). Cache files are SHA1 hashes (uppercase hex) of the source URL's `AbsoluteUri`. The Portal repoints both the cache location and its expiry: the active expiry is `StoreDuration` hours (default 3, clamped 1-24), not 30 days — the 30-day value is only the loader's un-overridden library default. See [Cache-Management](Cache-Management). |
 
 ## Quick lookup table
 

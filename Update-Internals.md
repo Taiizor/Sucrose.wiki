@@ -73,7 +73,7 @@ The pipeline is driven by these enum settings (verified enum members):
 | `UpdateChannelType` | `Release`, `PreRelease` | `Release` skips pre-releases. |
 | `UpdateModuleType` | `Native`, `Downloader` | Download engine (see below). |
 | `UpdateExtensionType` | `Compressed` (`.7z`), `Executable` (`.exe`) | Determines extract-then-run vs. run-directly. |
-| `UpdateAutoType` | `Visible`, `SemiSilent`, `UpdateSilent`, `CompleteSilent` | Window visibility + silent-install behavior. Default `Visible`. |
+| `UpdateAutoType` | `Visible`, `SemiSilent`, `UpdateSilent`, `CompleteSilent` | Window visibility + silent-install behavior. The persisted setting defaults to `SemiSilent`; `Visible` is only the in-process fallback used when `Sucrose.Update.exe` is launched with no args (a manual UI check). |
 
 The `UpdateAutoType` modes in practice:
 

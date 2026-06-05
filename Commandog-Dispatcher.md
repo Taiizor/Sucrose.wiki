@@ -102,7 +102,7 @@ The `switch` in `Arguments.cs` maps each `CommandType` to a side effect. `Run(x)
 | `Cycyling` | Same as `RestartLive` but **without** killing Backgroundog (wallpaper slideshow advance; note the in-code spelling "Cycyling"). |
 | `Scheduler` | Create / Enable / Disable / Delete a Windows scheduled task (`SchedulerCommandType`), task name `Autorun for Sucrose`. |
 | `Startup` / `StartupM` / `StartupP` | Register Windows startup (per-user / machine / priority) via Skylark.Wing. |
-| `Import` / `Export` / `Reset` / `Temp` / `Versioning` | Async theme/library/file operations through `Sucrose.Shared.Space.Helper.*`. |
+| `Import` / `Export` / `Reset` / `Temp` / `Versioning` | Theme/library/file operations through `Sucrose.Shared.Space.Helper.*` (Import/Export/Reset/Temp are awaited async; `Versioning` calls the synchronous `Delete.Folder`). |
 | `Log` / `Wiki` / `Report` / `Publish` / `Official` / `Repository` / `Discussions` / `QuotingGoogle` / `QuotingTranslate` / `Bundle` | `Run(value)` — open a URL or file (the `Bundle` case launches the downloaded installer). |
 | `Test` | Diagnostic echo: prints each typed value to the console. |
 

@@ -61,15 +61,15 @@ The mpv config is built by `Sucrose.Shared.Engine.MpvPlayer/Helper/Config.cs` an
 
 | File | Role |
 |---|---|
-| `MpvPlayerConfig` | The default, Sucrose-generated `mpv.conf`-style config |
-| `uMpvPlayerConfig` | A **user override**; if present it takes priority over the default |
+| `MpvPlayer.config` | The default, Sucrose-generated `mpv.conf`-style config |
+| `uMpvPlayer.config` | A **user override**; if present it takes priority over the default |
 
-To customize libmpv directly, drop a `uMpvPlayerConfig` file into that cache folder. The default config lines come from `Sucrose.Shared.Engine/Manage/Internal.cs` (`MpvConfig`):
+To customize libmpv directly, drop a `uMpvPlayer.config` file into that cache folder. The default config lines come from `Sucrose.Shared.Engine/Manage/Internal.cs` (`MpvConfig`):
 
 | Category | Lines |
 |---|---|
 | Audio | `volume-min=0`, `volume-max=100`, `audio-buffer=0.1`, `audio-channels=stereo`, `audio-pass-through=yes`, `audio-samplerate=48000` |
-| Video | `vo=gpu`, `hwdec=no` (overwritten by Hardware Acceleration), `v-sync=no`, `deband=yes`, `fullscreen=yes`, `hwdec-codecs=all`, `interpolation=no`, `framedrop=decoder`, `profile=low-latency`, `stop-screensaver=no` (overwritten by Stay Awake), `gpu-shader-cache=yes` |
+| Video | `vo=gpu`, `hwdec=no` (overwritten by Hardware Acceleration), `v-sync=no`, `no-idle=no`, `deband=yes`, `fullscreen=yes`, `hwdec-codecs=all`, `interpolation=no`, `scale-antiring=0`, `framedrop=decoder`, `temporal-dither=no`, `profile=low-latency`, `stop-screensaver=no` (overwritten by Stay Awake), `gpu-shader-cache=yes` |
 | Windows | `unregister=yes`, `media-controls=no` |
 | Performance | `cache=yes`, `keep-open=no`, `gpu-context=d3d11`, `demuxer-max-bytes=64M`, `video-sync=display-desync`, `demuxer-seekable-cache=yes` |
 

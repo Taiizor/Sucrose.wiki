@@ -99,7 +99,7 @@ Recognized built-in filter keys:
 | `muted` | Mute audio | boolean |
 | `caption` | Captions (YouTube only) | boolean |
 
-These are the same keys the built-in wrappers translate into CSS filters and transforms. For the `mirror` and `animation` values, the strings above are the exact accepted members.
+These are the same keys the built-in wrappers translate into CSS filters and transforms. For `mirror` and `animation`, the wrappers receive `val.value` as a 0-based index into the member list (the strings above are the dropdown item names, also available as `val.valuetext`); the wrappers map the index back to the member name via an array lookup.
 
 ## Playback and engine-state wrappers
 
@@ -177,7 +177,7 @@ function SucrosePropertyListener(name, val) {
 - **`val` is the whole control, not the bare value** — read `val.value` (and for dropdowns `val.valuetext`).
 - **The function name is set by your `PropertyListener` template**, not by Sucrose. Use the standard `SucrosePropertyListener('{0}', {1});` so values arrive as `(name, valueObject)`.
 - **Reuse the built-in filter keys** (`scale`, `blur`, `mirror`, `animation`, …) where they fit; they have well-defined semantics and value sets.
-- **`mirror` and `animation` take string members**, not numbers — use the exact members listed above.
+- **`mirror` and `animation` are dropdowns whose `val.value` is a numeric 0-based index** into the member list, not a string — index into the same member arrays the built-in wrappers use (mirror: `Flat`/`Vertical`/`Horizontal`/`VerticalHorizontal`; animation: `Flat`/`Flip`/`Pulse`/`Shake`/`Bounce`/`Wiggle`). The member name is also available as `val.valuetext`.
 - **Match the StretchMode mapping** so the Portal's stretch control works as users expect.
 - **Your handler is called repeatedly** (on load and on every change, including live re-application) — keep it fast and side-effect-safe.
 - **Properties are delivered by browser engines only.** GIF/Video/YouTube get them through the built-in wrappers; native Application wallpapers do not receive the JS bridge. See [Choosing Engines](Choosing-Engines).

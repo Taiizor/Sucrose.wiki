@@ -48,20 +48,20 @@ Note that even though libmpv can technically fetch YouTube via youtube-dl, Sucro
 
 ## Playback controls
 
-Because YouTube wallpapers run in a browser engine through the built-in wrapper, they support Sucrose's standard JavaScript playback functions:
+Because YouTube wallpapers run in a browser engine through the built-in wrapper, they expose YouTube-IFrame-specific JavaScript playback functions:
 
 | Function | Effect |
 |----------|--------|
-| `SucrosePlay()` | Start/resume playback |
-| `SucrosePause()` | Pause playback |
-| `SucrosePlayPause()` | Toggle play/pause |
-| `SucroseLoopMode(state)` | Loop the video/playlist |
-| `SucroseShuffleMode(state)` | Shuffle the playlist |
-| `SucroseStretchMode(mode)` | Fit mode (`None`/`Fill`/`Uniform`/`UniformToFill`) |
-| `SucroseSpeedRate(rate)` | Playback speed (playbackRate) |
-| `SucroseVolumeLevel(level)` | Volume |
+| `playVideo()` | Start/resume playback |
+| `pauseVideo()` | Pause playback |
+| `playFirst()` | Play only if not already playing |
+| `setLoop(state)` | Loop the video/playlist |
+| `setShuffle(state)` | Shuffle the playlist |
+| `setVolume(level)` | Set volume |
+| `toggleFullScreen()` | Force the embedded player full-screen |
+| `checkVideoEnded()` / `checkPlayingStatus()` | Report player state back to the engine |
 
-These map to the global wallpaper settings (loop, shuffle, stretch, volume) so the standard Portal controls drive the embedded player. The YouTube wrapper additionally supports a **caption** toggle. See [Create Property Listener & Filters](Create-Property-Listener-Filters).
+These are driven by the engine via `Sucrose.Shared.Engine.{CefSharp,WebView}.Helper.YouTube`, mapping the global loop/shuffle/volume settings to the embedded YouTube IFrame player. Playback speed, mute, and captions are **not** standalone functions for YouTube — they are applied through the property/filter channel (`SucrosePropertyListener`) via the `playbackRate`, `muted`, and `caption` cases. See [Create Property Listener & Filters](Create-Property-Listener-Filters).
 
 ## Customization
 

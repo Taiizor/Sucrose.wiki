@@ -89,7 +89,8 @@ Playback control (`Helper/Gif.cs`):
 | `SetMemory(false)` | Keeps frame caching off. |
 | `SetLoop` | Toggles looping. |
 | `Pause` / `Resume` | Pauses or resumes the animation. |
-| Stretch | Applies the shared `StretchType` (default **UniformToFill**). |
+
+Stretch is not part of `Helper/Gif.cs`; it is applied each second in the View's timer tick (`View/Gif.xaml.cs`, `GeneralTimer_Tick`) via `SSEXMI.ImageEngine.Stretch = (Stretch)SSEHD.GetStretch();`, using the shared `StretchType` setting (default **UniformToFill**).
 
 ## Hardware acceleration and Stay Awake
 

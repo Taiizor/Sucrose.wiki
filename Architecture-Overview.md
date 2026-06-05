@@ -92,7 +92,7 @@ The **physical `src/` folder names do not match the logical layer names** — th
 | `src/Bundle/` | `Sucrose.Bundle` (installer / packager) |
 | `src/Localizer/` | `Sucrose.Localizer` (translation tool) |
 | `src/Sucrose/` | Build output (generated) |
-| `exp/` | Experimental ports (Avalonia, Uno, WinUI) — **not** part of the main solution |
+| `exp/` | Experimental ports (Avalonia, Uno, WinUI, Services) — **not** part of the main solution |
 
 See [Repository Layout](Repository-Layout) for the full mapping.
 

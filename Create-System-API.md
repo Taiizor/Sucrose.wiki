@@ -140,7 +140,7 @@ window.SucroseGraphicData = function (obj) {
 
 ## SucroseMemoryData
 
-Reports physical RAM and virtual (page-file backed) memory. `MemoryLoad` is a percentage; the `*Used`/`*Available` figures are byte counts. To get a total, add used + available (this is exactly what the Simple System Showcase wallpaper does).
+Reports physical RAM and virtual (page-file backed) memory. `MemoryLoad` is a percentage; the `*Used`/`*Available` figures are already in gibibytes (GiB — the raw byte count divided by 1024^3). To get a total, add used + available (this is exactly what the Simple System Showcase wallpaper does).
 
 | Field | Meaning |
 |-------|---------|
@@ -148,17 +148,17 @@ Reports physical RAM and virtual (page-file backed) memory. `MemoryLoad` is a pe
 | `Name` | Physical memory label |
 | `VirtualName` | Virtual memory label |
 | `MemoryLoad` | Physical memory used (%) |
-| `MemoryUsed` | Physical memory used (bytes) |
-| `MemoryAvailable` | Physical memory free (bytes) |
+| `MemoryUsed` | Physical memory used (GiB) |
+| `MemoryAvailable` | Physical memory free (GiB) |
 | `VirtualMemoryLoad` | Virtual memory used (%) |
-| `VirtualMemoryUsed` | Virtual memory used (bytes) |
-| `VirtualMemoryAvailable` | Virtual memory free (bytes) |
+| `VirtualMemoryUsed` | Virtual memory used (GiB) |
+| `VirtualMemoryAvailable` | Virtual memory free (GiB) |
 
 ```js
 window.SucroseMemoryData = function (obj) {
   if (!obj.State) return;
-  const totalBytes = obj.MemoryUsed + obj.MemoryAvailable;
-  const usedGiB = obj.MemoryUsed / (1024 * 1024 * 1024);
+  const totalGiB = obj.MemoryUsed + obj.MemoryAvailable;
+  const usedGiB = obj.MemoryUsed;            // already in GiB
   setText("ram", usedGiB.toFixed(1) + " GiB (" + obj.MemoryLoad + "%)");
 };
 ```
@@ -327,7 +327,7 @@ Note it only requests the four it draws — CPU, GPU, memory, and network — an
 
 - **Request only what you use.** Each declared hook makes Backgroundog collect and ship that category; unused hooks waste CPU.
 - **Always check `State`.** A single bad tick is normal; never assume a field is populated.
-- **Mind the units.** Network `Upload`/`Download` are bytes/second; memory `*Used`/`*Available` are bytes; load fields (`Now`/`MemoryLoad`) are percentages. The `Format*Data` strings are pre-formatted if you would rather not convert.
+- **Mind the units.** Network `Upload`/`Download` are bytes/second; memory `*Used`/`*Available` are gibibytes (GiB); load fields (`Now`/`MemoryLoad`) are percentages. The `Format*Data` strings are pre-formatted if you would rather not convert.
 - **`Type` is a number in the manifest, but the System payload uses real types** — booleans for `State`/`Online`/`SavingMode`, numbers for loads and byte counts.
 - **Function names are yours, but stay standard.** Sucrose just runs your template; the whole ecosystem uses `Sucrose<Thing>Data`, so match it for portability.
 - **Web-engine only.** If your callbacks never fire, confirm the wallpaper is running on WebView or CefSharp, not a video/GIF engine — see [Choosing Engines](Choosing-Engines).

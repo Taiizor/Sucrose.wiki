@@ -155,7 +155,7 @@ Example:
 Sucrose_Bundle_.NET_Framework_4.8_x64_26.6.4.0.exe /s
 ```
 
-The installer localizes its UI at startup based on `CurrentUITwoLetterISOLanguageName` (≈70 language resource files ship with it), defaulting to English.
+The installer localizes its UI at startup based on `CurrentUITwoLetterISOLanguageName` (48 language resource files ship with it), defaulting to English.
 
 ---
 

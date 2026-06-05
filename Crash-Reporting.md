@@ -27,11 +27,11 @@ The logger always runs locally and in-process; the Watchdog UI process is spawne
 
 ## The five global exception handlers
 
-Every Sucrose app (Launcher, Portal, Watchdog, Property, and the rest) wires the same set of handlers during startup (`OnStartup` → `Configure`). Each is implemented in `Sucrose.Shared.Watchdog.Extension.Watch`:
+Every Sucrose app (Launcher, Portal, Watchdog, Property, and the rest) wires the same set of handlers in the application constructor (`App()`). Each is implemented in `Sucrose.Shared.Watchdog.Extension.Watch`:
 
 | Handler | Source event |
 |---|---|
-| `Watch_CatchException` | catch-all helper invoked by the others |
+| `Watch_CatchException` | not invoked by the other handlers; called from manual try/catch sites across the codebase (logs the `CATCH` block) |
 | `Watch_ThreadException` | `Application.ThreadException` |
 | `Watch_FirstChanceException` | `AppDomain.FirstChanceException` — **intentionally a no-op** (`return;`) to avoid log spam |
 | `Watch_UnobservedTaskException` | `TaskScheduler.UnobservedTaskException` |
@@ -130,7 +130,7 @@ The analytic payload (`AnalyticTelemetryData`) is a large snapshot of nearly eve
 
 ## Consent and privacy
 
-Crash reporting is **opt-in** and controlled by two independent switches on the [Settings → Other](Settings-Other) page:
+Crash reporting is **enabled by default (opt-out)** and controlled by two independent switches on the [Settings → Other](Settings-Other) page:
 
 - `ExceptionData` — enables crash-report uploads (the Throw stream).
 - `TelemetryData` — enables analytics and the online heartbeat.

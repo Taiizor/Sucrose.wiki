@@ -24,7 +24,7 @@ Each engine is a distinct process under `src/Live/`. They are branded with inter
 |---|---|---|---|
 | `Sucrose.Live.MpvPlayer` | `Sucrose.Live.MpvPlayer.exe` | libmpv (native, via `Sucrose.Mpv.NET`) | Gif, Video |
 | `Sucrose.Live.WebView` | `Sucrose.Live.WebView.exe` | Microsoft Edge WebView2 (Chromium) | Gif, Url, Web, Video, YouTube |
-| `Sucrose.Live.CefSharp` | `Sucrose.Live.CefSharp.exe` | CEF / CefSharp (Chromium Embedded Framework, offscreen) | Gif, Url, Web, Video, YouTube |
+| `Sucrose.Live.CefSharp` | `Sucrose.Live.CefSharp.exe` | CEF / CefSharp (Chromium Embedded Framework, windowed HwndHost) | Gif, Url, Web, Video, YouTube |
 | `Sucrose.Live.Nebula` | `Sucrose.Live.Nebula.exe` | WPF `MediaElement` (Windows Media / DirectShow) | Video |
 | `Sucrose.Live.Vexana` | `Sucrose.Live.Vexana.exe` | WPF image + in-house frame-by-frame GIF decode | Gif |
 | `Sucrose.Live.Xavier` | `Sucrose.Live.Xavier.exe` | `Sucrose.XamlAnimatedGif` (XAML attached behavior) | Gif |

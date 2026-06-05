@@ -87,7 +87,7 @@ When you confirm the publish, Sucrose runs five steps in order — **Limit → C
 | **4. Check** | Runs the full `.zip` package contract (see above). | Must pass all checks |
 | **5. Upload** | Streams the archive to Soferity as `multipart/form-data` (field `file`, content type `application/zip`), with live progress. | — |
 
-The upload is keyed to your anonymous user GUID and includes the chosen category and your wallpaper's `AppVersion`. Progress is reported as the bytes stream up.
+The upload is keyed to your anonymous user GUID and includes the chosen category and the current Sucrose app version. Progress is reported as the bytes stream up.
 
 > The **90 MB cap** and the `.zip` package contract are the two practical constraints to design around. Keep assets lean (compress media, drop unused files) so you stay well under the limit.
 

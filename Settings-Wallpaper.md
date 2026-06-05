@@ -62,16 +62,16 @@ These settings decide whether (and how) mouse and keyboard events reach interact
 
 ## Per-type engine selectors
 
-Each of the six wallpaper types has its own engine selector. The list of choices is **restricted per type** — the per-type sub-enums in `Sucrose.Shared.Dependency` only allow engines that can actually render that type. The default for each selector is a **platform-conditional** value (the engine defaults come from `Sucrose.Shared.Space.Manage.Internal.{Gif,Video,Web,Url,YouTube,Application}Engine`), so the literal default differs across x86/x64/ARM64 builds.
+Each of the six wallpaper types has its own engine selector. The list of choices is **restricted per type** — the per-type sub-enums in `Sucrose.Shared.Dependency` only allow engines that can actually render that type. The default for each selector is a fixed value (the engine defaults come from `Sucrose.Shared.Space.Manage.Internal.{Gif,Video,Web,Url,YouTube,Application}Engine`); the same default applies across all x86/x64/ARM64 builds.
 
 | Setting | Control | Key | Default | Allowed engines |
 |---------|---------|-----|---------|-----------------|
-| Gif Player | ComboBox | `Gif` | platform default (`GifEngine`) | `Vexana`, `Xavier`, `WebView`, `CefSharp`, `MpvPlayer` |
-| Video Player | ComboBox | `Video` | platform default | `Nebula`, `WebView`, `CefSharp`, `MpvPlayer` |
-| Url Player | ComboBox | `Url` | platform default | `WebView`, `CefSharp` |
-| Web Player | ComboBox | `Web` | platform default | `WebView`, `CefSharp` |
-| YouTube Player | ComboBox | `YouTube` | platform default | `WebView`, `CefSharp` |
-| Application Player | ComboBox | `Application` | platform default | `Aurora` |
+| Gif Player | ComboBox | `Gif` | `MpvPlayer` | `Vexana`, `Xavier`, `WebView`, `CefSharp`, `MpvPlayer` |
+| Video Player | ComboBox | `Video` | `MpvPlayer` | `Nebula`, `WebView`, `CefSharp`, `MpvPlayer` |
+| Url Player | ComboBox | `Url` | `CefSharp` | `WebView`, `CefSharp` |
+| Web Player | ComboBox | `Web` | `CefSharp` | `WebView`, `CefSharp` |
+| YouTube Player | ComboBox | `YouTube` | `CefSharp` | `WebView`, `CefSharp` |
+| Application Player | ComboBox | `Application` | `Aurora` | `Aurora` |
 
 > If you select an engine whose runtime is not yet installed (for example WebView2 for the WebView engine), Sucrose prompts to auto-download the missing runtime before switching. See [Runtime-Dependencies](Runtime-Dependencies).
 

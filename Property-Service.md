@@ -61,7 +61,7 @@ For the engine-specific case, the file is read from:
 %AppData%\Sucrose\Cache\<MpvPlayer | CefSharp | WebView2>\SucroseProperties
 ```
 
-The subfolder matches the configured engine — `Engine.Gif` / `Engine.Video` / `Engine.YouTube` being `MpvPlayerLive`, `CefSharpLive`, or `WebViewLive` respectively. This is why the same wallpaper can expose different controls depending on the engine you assigned to its type. See [Choosing Engines](Choosing-Engines) and [Engines Overview](Engines-Overview).
+The subfolder matches the configured engine: `Engine.Gif` / `Engine.Video` may each be `MpvPlayerLive`, `CefSharpLive`, or `WebViewLive`, while `Engine.YouTube` resolves only to `CefSharpLive` or `WebViewLive` (MpvPlayer is not a valid YouTube engine). This is why the same wallpaper can expose different controls depending on the engine you assigned to its type. See [Choosing Engines](Choosing-Engines) and [Engines Overview](Engines-Overview).
 
 ## Working copy and live re-apply
 
@@ -73,7 +73,7 @@ To edit safely without corrupting the source, the process copies the resolved pr
 
 (`PropertiesFile`). It then:
 
-1. Attaches a `FileSystemWatcher` (`WatcherFile`) to that working file.
+1. Records the engine drop-path glob (`WatcherFile`, `*.<Selected><PropertiesType>` in the same `Cache\Properties` folder). The Property process does not watch any file itself; the running engine's `FileSystemWatcher` (in `Sucrose.Shared.Engine.Helper.Properties`) monitors that folder, and each control change drops a GUID-named file matching this glob to trigger live re-apply.
 2. Reads the JSON (`Theme.Helper.Properties.ReadJson`).
 3. Shows `MainWindow` with one control per property.
 

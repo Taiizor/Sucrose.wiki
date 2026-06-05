@@ -32,11 +32,11 @@ Instance.Basic(name, application):
 
 ## The `Instance.Single` alternative
 
-An alternate helper, `Instance.Single(name, application)`, defers to `Skylark.Wing.Utility.SingleInstance.IsAppMutexRunning`. `Instance.Basic` is the one used by the startup gates documented below.
+An alternate helper, `Instance.Single(name, application)`, returns `Skylark.Wing.Utility.SingleInstance.IsAppMutexRunning(name) && WorkCount(application) <= 1` — i.e. it pairs the Skylark.Wing mutex check with the same process-count safeguard used by `Instance.Basic`. `Instance.Basic` is the one used by the startup gates documented below.
 
 ## Mutex names
 
-Mutex names are global and brace-wrapped, defined in `src/Library/Sucrose.Memory/Manage/Readonly/Mutex.cs`.
+Mutex names are well-known, brace-wrapped constants (session-local — no `Global\` prefix, so each is created in the per-session namespace), defined in `src/Library/Sucrose.Memory/Manage/Readonly/Mutex.cs`.
 
 | Process | Mutex name |
 |---|---|
@@ -58,13 +58,14 @@ Processes that gate on single-instance via `Instance.Basic` in their `OnStartup`
 |---|---|
 | **Launcher** | Yes |
 | **Portal** | Yes |
+| **Update** | Yes |
 | **Property** | Yes |
 | **Backgroundog** | Yes |
 | **Reportdog** | Yes |
 | Commandog | **No** — intentionally re-runnable short-lived broker |
 | Watchdog | **No** — intentionally re-runnable short-lived crash handler |
 | Undo | **No** |
-| Live engines | Not the same way — single-instancing is handled via the shared `{Sucrose-Wallpaper-Engine-Live}` mutex inside the engine code |
+| Live engines | Yes — each engine calls `Instance.Basic(SMMRM.Live, SMMRA.<engine>Live)` (the shared `{Sucrose-Wallpaper-Engine-Live}` mutex) ANDed with an extra `SSEHR.Check()` engine-readiness check, so only one render engine may be alive at a time |
 
 Commandog and Watchdog must be re-runnable: many actions and many crashes can occur in quick succession, and each spawns a fresh short-lived broker/handler. Do **not** describe them as resident services.
 
@@ -74,7 +75,7 @@ If `Instance.Basic` returns `false` (an instance already exists), the process do
 
 - **Launcher** — redirects: it calls `SSLCI.Command()` (open the Portal via `✔Interface✖<Portal>`) and then `Close()`s itself.
 - **Portal** — simply `Close()`s (no second window).
-- **Property / Backgroundog / Reportdog** — exit without starting a second copy.
+- **Property / Backgroundog / Reportdog / Update** — exit without starting a second copy (via `Close()`).
 
 ## Double-launch behavior
 
