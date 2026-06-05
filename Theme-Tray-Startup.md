@@ -22,7 +22,7 @@ Sucrose's Portal can run in light or dark mode:
 
 Toggling applies the new theme immediately to the window. If the **Window Backdrop** is set to `Auto`, the Portal forces its theme to match the live Windows theme on startup.
 
-> 📷 **Screenshot needed:** Portal top toolbar with the light/dark theme toggle button highlighted.
+![Portal top toolbar with the light/dark theme toggle button highlighted](.images/Theme-Tray-Startup-1.png)
 
 ## Window backdrop (Mica / Acrylic) and background image
 
@@ -49,7 +49,7 @@ The actual tray icon is created and owned by the **Launcher** process (`Sucrose.
 
 The tray icon's context menu routes user actions (Open, Customize, Reload, Update, Exit/Close, etc.) to the rest of the app through the **Commandog** dispatcher. When Backgroundog has paused or closed the engine, the tray icon reflects that state.
 
-> 📷 **Screenshot needed:** The Sucrose system-tray icon with its context menu expanded.
+![The Sucrose system-tray icon with its context menu expanded](.images/Theme-Tray-Startup-2.png)
 
 ## First-run tray hint
 
@@ -92,7 +92,7 @@ All four modes are implemented by issuing commands to the **Commandog** dispatch
 
 When Sucrose launches at startup, the Launcher **auto-restores your last wallpaper** automatically — you do not have to re-apply it each boot.
 
-> 📷 **Screenshot needed:** Portal → Settings → General page showing the Application Startup, Notify Icon visibility, and Notify → Exit on close controls.
+![Portal Settings General page showing the Application Startup, Notify Icon visibility, and Notify Exit on close controls](.images/Theme-Tray-Startup-3.png)
 
 ## See also
 

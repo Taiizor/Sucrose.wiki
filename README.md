@@ -79,11 +79,11 @@ To tweak a diagram, just edit its ```mermaid block in the page.
 
 ## Screenshot checklist (the only assets still needed)
 
-**35 screenshot placeholders** remain across 29 pages, each marked with a
+**32 screenshot placeholders** remain across 28 pages, each marked with a
 `> 📷 **Screenshot needed:**` blockquote. Capture each one, add the image to the wiki,
 and replace the placeholder blockquote with the image. Grouped by page:
 
-> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, the Undo-Internals and Uninstalling-Sucrose screenshots, and both Discord-Rich-Presence screenshots.
+> ✅ **Added so far:** the 6 Settings pages (General, Personal, Performance, Wallpaper, System, Other), the Setting-folder screenshot on Settings-Overview, the Undo-Internals and Uninstalling-Sucrose screenshots, both Discord-Rich-Presence screenshots, and all 3 Theme-Tray-Startup screenshots.
 
 ### Automation-Examples.md
 - [ ] `Sucrose.Commandog.exe` console output after running `✔Test✖true✖42✖hello`, showing the `Test Values:` line and the three parsed values.
@@ -150,11 +150,6 @@ and replace the placeholder blockquote with the image. Grouped by page:
 
 ### Quick-Start.md
 - [ ] The Portal main window on the Library page right after first launch, showing the auto-imported Showcase wallpapers.
-
-### Theme-Tray-Startup.md
-- [ ] Portal top toolbar with the light/dark theme toggle button highlighted.
-- [ ] The Sucrose system-tray icon with its context menu expanded.
-- [ ] Portal → Settings → General page showing the Application Startup, Notify Icon visibility, and Notify → Exit on close controls.
 
 ### Troubleshooting-Common.md
 - [ ] Portal → Settings → Wallpaper page showing the per-type engine selectors (used to switch engines while troubleshooting).
