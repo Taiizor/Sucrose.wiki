@@ -79,7 +79,7 @@ To tweak a diagram, just edit its ```mermaid block in the page.
 
 ## Screenshot checklist (the only assets still needed)
 
-**46 screenshot placeholders** remain across 38 pages, each marked with a
+**46 screenshot placeholders** remain across 39 pages, each marked with a
 `> 📷 **Screenshot needed:**` blockquote. Capture each one, add the image to the wiki,
 and replace the placeholder blockquote with the image. Grouped by page:
 
@@ -94,6 +94,9 @@ and replace the placeholder blockquote with the image. Grouped by page:
 
 ### Choosing-Engines.md
 - [ ] Portal → Settings → Wallpaper page showing the per-type engine selector ComboBoxes (Gif/Video/Url/Web/YouTube/Application Player).
+
+### Crash-Reporting.md
+- [ ] The Watchdog crash dialog (dark theme) showing the exception message and the log/source/help fields.
 
 ### Create-Customization-Controls.md
 - [ ] The Portal "Customize" panel for a Web wallpaper showing a slider, a dropdown, a color picker, and a checkbox grouped under section labels.
