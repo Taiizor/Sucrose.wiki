@@ -19,7 +19,7 @@ Sucrose ships almost everything it needs, but a few wallpaper engines depend on 
 
 | Dependency | Needed by | Minimum version | Bundled / auto-install | Link |
 |------------|-----------|-----------------|------------------------|------|
-| .NET 10 runtime | The whole app (all engines/services) | `10.0.108` (trimmed private runtime) | **Bundled** as `Sucrose.Runtime` — no system install needed | — |
+| .NET 10 runtime | The whole app (all engines/services) | `10.0.9` (trimmed private runtime) | **Bundled** as `Sucrose.Runtime` — no system install needed | — |
 | .NET Framework 4.8 | The Bundle installer `.exe` only | `4.8.0.20220524` (Chocolatey dep) | Required to run the installer | https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48 |
 | Edge WebView2 runtime | `Sucrose.Live.WebView` engine | `131.0.2903.70` | **Auto-download offered** | https://go.microsoft.com/fwlink/p/?LinkId=2124703 |
 | Visual C++ Redistributable | `Sucrose.Live.CefSharp` engine | `14.40.33816.0` | **Auto-download offered** | https://aka.ms/vc14/vc_redist.&lt;arch&gt;.exe |
@@ -30,7 +30,7 @@ Sucrose ships almost everything it needs, but a few wallpaper engines depend on 
 
 ## .NET runtime (bundled)
 
-The Sucrose application targets **.NET 10.0-windows**, but you do **not** need a system-wide .NET install. The default publish is framework-dependent yet ships a **trimmed private runtime** in a `Sucrose.Runtime` folder next to the app, and every executable is configured to probe it (`AppHostDotnetRoot=..\Sucrose.Runtime`). The publish pipeline installs runtime version **`10.0.108`** and trims it down to the `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App` shared frameworks the WPF apps need.
+The Sucrose application targets **.NET 10.0-windows**, but you do **not** need a system-wide .NET install. The default publish is framework-dependent yet ships a **trimmed private runtime** in a `Sucrose.Runtime` folder next to the app, and every executable is configured to probe it (`AppHostDotnetRoot=..\Sucrose.Runtime`). The publish pipeline installs runtime version **`10.0.109`** and trims it down to the `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App` shared frameworks the WPF apps need.
 
 This means:
 
