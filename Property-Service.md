@@ -47,7 +47,7 @@ The Property editor only opens for wallpaper types that have an editable propert
 Where the `SucroseProperties.json` source lives depends on the wallpaper type and the engine configured for it. The `PropertiesType` enum (`src/Shared/Sucrose.Shared.Dependency/Enum/PropertiesType.cs`) selects the location:
 
 ```
-Base, WebView, CefSharp, MpvPlayer
+Base, WebView, CefSharp, MpvPlayer, VlcPlayer
 ```
 
 | Wallpaper type | Source resolution |
@@ -61,7 +61,7 @@ For the engine-specific case, the file is read from:
 %AppData%\Sucrose\Cache\<MpvPlayer | CefSharp | WebView2>\SucroseProperties
 ```
 
-The subfolder matches the configured engine: `Engine.Gif` / `Engine.Video` may each be `MpvPlayerLive`, `CefSharpLive`, or `WebViewLive`, while `Engine.YouTube` resolves only to `CefSharpLive` or `WebViewLive` (MpvPlayer is not a valid YouTube engine). This is why the same wallpaper can expose different controls depending on the engine you assigned to its type. See [Choosing Engines](Choosing-Engines) and [Engines Overview](Engines-Overview).
+The subfolder matches the configured engine: `Engine.Gif` / `Engine.Video` may each be `MpvPlayerLive`, `VlcPlayerLive`, `CefSharpLive`, or `WebViewLive`, while `Engine.YouTube` resolves only to `CefSharpLive` or `WebViewLive` (MpvPlayer is not a valid YouTube engine). This is why the same wallpaper can expose different controls depending on the engine you assigned to its type. See [Choosing Engines](Choosing-Engines) and [Engines Overview](Engines-Overview).
 
 ## Working copy and live re-apply
 

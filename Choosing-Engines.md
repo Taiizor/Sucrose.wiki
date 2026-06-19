@@ -1,6 +1,6 @@
 # Choosing Engines
 
-Sucrose renders each wallpaper through one of **seven separate rendering engines**, and you decide which engine handles each wallpaper *type* on the **Settings → Wallpaper** page. This page is the task-oriented guide to picking an engine per type and to the cross-engine global toggles (Hardware Acceleration, Stay Awake, Stretch, Loop, Shuffle, Background Image, Input) that live on the same page. For the deep technical breakdown of every engine, see [Engines Overview](Engines-Overview); for the per-setting reference table, see [Settings Wallpaper](Settings-Wallpaper).
+Sucrose renders each wallpaper through one of **eight separate rendering engines**, and you decide which engine handles each wallpaper *type* on the **Settings → Wallpaper** page. This page is the task-oriented guide to picking an engine per type and to the cross-engine global toggles (Hardware Acceleration, Stay Awake, Stretch, Loop, Shuffle, Background Image, Input) that live on the same page. For the deep technical breakdown of every engine, see [Engines Overview](Engines-Overview); for the per-setting reference table, see [Settings Wallpaper](Settings-Wallpaper).
 
 ## Contents
 
@@ -30,14 +30,14 @@ Each type only offers the engines that can render it. The Portal UI only lists c
 
 | Type | Selectable engines | Default engine |
 |------|--------------------|----------------|
-| **Gif** | Vexana, Xavier, WebView, CefSharp, MpvPlayer | **MpvPlayer** |
-| **Video** | Nebula, WebView, CefSharp, MpvPlayer | **MpvPlayer** |
+| **Gif** | Vexana, Xavier, WebView, CefSharp, MpvPlayer, VlcPlayer | **MpvPlayer** |
+| **Video** | Nebula, WebView, CefSharp, MpvPlayer, VlcPlayer | **MpvPlayer** |
 | **Url** | WebView, CefSharp | **CefSharp** |
 | **Web** | WebView, CefSharp | **CefSharp** |
 | **YouTube** | WebView, CefSharp | **CefSharp** |
 | **Application** | Aurora (only) | **Aurora** |
 
-The underlying `EngineType` enum order is `AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive`. Per-type sub-enums restrict which engines a given type may use.
+The underlying `EngineType` enum order is `AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive, VlcPlayerLive`. Per-type sub-enums restrict which engines a given type may use.
 
 ```mermaid
 flowchart LR
@@ -51,6 +51,7 @@ flowchart LR
     end
     subgraph Engines
       Mpv["MpvPlayer"]
+      Vlc["VlcPlayer"]
       Neb["Nebula"]
       Vex["Vexana"]
       Xav["Xavier"]
@@ -67,6 +68,8 @@ flowchart LR
     V --> Neb
     V --> WV
     V --> Cef
+    G --> Vlc
+    V --> Vlc
     U -->|default| Cef
     U --> WV
     W -->|default| Cef
@@ -119,7 +122,7 @@ The same **Settings → Wallpaper** page also exposes cross-engine options that 
 | **Screen Layout** | `ScreenType` | `DisplayBound` | How the wallpaper maps to the display(s). |
 | **Crash Mode** | `CrashExplorer` | `false` | Restart Explorer if the engine crashes. |
 
-> **Input matters for interactivity.** Mouse/keyboard input is only forwarded by the browser engines (WebView, CefSharp) and by Aurora — the GIF and pure-video engines (MpvPlayer for media playback, Nebula, Vexana, Xavier) are non-interactive renderers.
+> **Input matters for interactivity.** Mouse/keyboard input is only forwarded by the browser engines (WebView, CefSharp) and by Aurora — the GIF and pure-video engines (MpvPlayer for media playback, VlcPlayer, Nebula, Vexana, Xavier) are non-interactive renderers.
 
 For the complete annotated table of every Wallpaper-page setting, see [Settings Wallpaper](Settings-Wallpaper).
 
@@ -137,6 +140,7 @@ See [Runtime Dependencies](Runtime-Dependencies) for the full list and download 
 
 - **Most GIFs/videos:** keep the default **MpvPlayer** — it is the most format-robust and ships its own codec stack.
 - **A video format MpvPlayer struggles with, or you want a lighter player:** try **Nebula** (WPF `MediaElement`, uses OS codecs) — note it can only play formats Windows already supports.
+- **A self-contained video/GIF engine as an alternative to libmpv:** try **VlcPlayer** (bundles libVLC; same role as MpvPlayer, handy if a format misbehaves under one of them).
 - **Pure WPF GIF playback without Chromium/libmpv:** **Vexana** (in-house frame parser) or **Xavier** (XamlAnimatedGif, can also stream remote GIFs).
 - **Interactive / audio-reactive / system-data web wallpapers:** these must be the **Web** type rendered by **WebView** or **CefSharp** — no other engine injects live data into content.
 - **WebView vs CefSharp:** WebView is the everything-capable browser (Gif/Url/Web/Video/YouTube via `file:///` serving and the evergreen Edge runtime); CefSharp is the default for Url/Web/YouTube and serves via a local HTTP server. Choose WebView if you would rather not install the VC++ redistributable; choose CefSharp if WebView2 is unavailable on your machine.

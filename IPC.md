@@ -41,7 +41,7 @@ flowchart LR
 
 The three live-data transports are **functionally interchangeable** and carry the **same payload object**. The active transport is chosen by the `CommunicationType` setting. Both `CommunicationType` and `CommandType` enums are `internal`.
 
-> The Backgroundog **data channel is web-engine-only** — it is compiled under `#if LIVE_WEBVIEW || LIVE_CEFSHARP`. MpvPlayer, Aurora, Nebula, Vexana, and Xavier do not consume this data channel.
+> The Backgroundog **data channel is web-engine-only** — it is compiled under `#if LIVE_WEBVIEW || LIVE_CEFSHARP`. MpvPlayer, VlcPlayer, Aurora, Nebula, Vexana, and Xavier do not consume this data channel.
 
 Source libraries: `Sucrose.Pipe`, `Sucrose.Signal`, `Sucrose.Transmission` (under `src/Library/`); the decoding handler services live in `Sucrose.Shared.Pipe`, `Sucrose.Shared.Signal`, `Sucrose.Shared.Transmission` (under `src/Shared/`).
 

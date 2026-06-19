@@ -10,6 +10,7 @@ Sucrose ships almost everything it needs, but a few wallpaper engines depend on 
 - [Microsoft Edge WebView2 runtime](#microsoft-edge-webview2-runtime)
 - [Visual C++ Redistributable](#visual-c-redistributable)
 - [Windows 10 1607 (MpvPlayer)](#windows-10-1607-mpvplayer)
+- [libVLC (VlcPlayer)](#libvlc-vlcplayer)
 - [OS media codecs (Nebula)](#os-media-codecs-nebula)
 - [Auto-download prompts](#auto-download-prompts)
 
@@ -24,13 +25,14 @@ Sucrose ships almost everything it needs, but a few wallpaper engines depend on 
 | Edge WebView2 runtime | `Sucrose.Live.WebView` engine | `131.0.2903.70` | **Auto-download offered** | https://go.microsoft.com/fwlink/p/?LinkId=2124703 |
 | Visual C++ Redistributable | `Sucrose.Live.CefSharp` engine | `14.40.33816.0` | **Auto-download offered** | https://aka.ms/vc14/vc_redist.&lt;arch&gt;.exe |
 | Windows 10 1607 (Redstone 1) | `Sucrose.Live.MpvPlayer` engine | Windows 10 build 1607 | OS update | Windows Update |
+| libVLC (bundled) | `Sucrose.Live.VlcPlayer` engine | (bundled libVLC) | **Bundled** per architecture — no system install needed | — |
 | OS media codecs | `Sucrose.Live.Nebula` engine | Whatever your format needs | Already part of Windows / user-installed | — |
 
 ---
 
 ## .NET runtime (bundled)
 
-The Sucrose application targets **.NET 10.0-windows**, but you do **not** need a system-wide .NET install. The default publish is framework-dependent yet ships a **trimmed private runtime** in a `Sucrose.Runtime` folder next to the app, and every executable is configured to probe it (`AppHostDotnetRoot=..\Sucrose.Runtime`). The publish pipeline installs runtime version **`10.0.109`** and trims it down to the `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App` shared frameworks the WPF apps need.
+The Sucrose application targets **.NET 10.0-windows**, but you do **not** need a system-wide .NET install. The default publish is framework-dependent yet ships a **trimmed private runtime** in a `Sucrose.Runtime` folder next to the app, and every executable is configured to probe it (`AppHostDotnetRoot=..\Sucrose.Runtime`). The publish pipeline installs the **.NET SDK `10.0.109`** and trims it down to the `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App` shared frameworks (the .NET runtime, version `10.0.9`) the WPF apps need.
 
 This means:
 
@@ -81,6 +83,12 @@ If you're on an older build and can't update Windows, switch the Gif/Video engin
 
 ---
 
+## libVLC (VlcPlayer)
+
+The **VlcPlayer** engine (`Sucrose.Live.VlcPlayer`) is built on **libVLC** via LibVLCSharp and bundles its own native libVLC binaries (`VideoLAN.LibVLC.Windows`), one per architecture (x86/x64/ARM64). Like MpvPlayer's bundled libmpv, this means **no external install** — and unlike MpvPlayer there is **no minimum-Windows-version check** and **no auto-download prompt**. See [Engine-VlcPlayer](Engine-VlcPlayer).
+
+---
+
 ## OS media codecs (Nebula)
 
 The **Nebula** engine (`Sucrose.Live.Nebula`) uses the WPF `MediaElement`, which relies on the Windows media stack (Media Foundation / DirectShow) and the codecs installed on your system. Formats Windows can't decode won't play under Nebula. The **MpvPlayer** engine, which ships libmpv, is far more format-robust — use it if a video format won't play in Nebula. See [Engine-Nebula](Engine-Nebula) and [Type-Video](Type-Video).
@@ -98,7 +106,7 @@ When an engine detects a missing or outdated dependency it can resolve, it shows
 | **Remember** | Snooze the prompt (WebView snoozes one day) |
 | **Close** | Close the engine without rendering |
 
-These prompts come only from the **WebView** and **CefSharp** engines (for WebView2 and VC++ respectively). The **MpvPlayer** OS check shows a warning box with no auto-fix (you must update Windows). Other engines (Nebula, Vexana, Xavier, Aurora) are pure managed/WPF and have no external runtime prompt. See [Engines-Overview](Engines-Overview) and [Troubleshooting-Common](Troubleshooting-Common).
+These prompts come only from the **WebView** and **CefSharp** engines (for WebView2 and VC++ respectively). The **MpvPlayer** OS check shows a warning box with no auto-fix (you must update Windows); the **VlcPlayer** engine bundles libVLC and shows neither a prompt nor an OS check. Other engines (Nebula, Vexana, Xavier, Aurora) are pure managed/WPF and have no external runtime prompt. See [Engines-Overview](Engines-Overview) and [Troubleshooting-Common](Troubleshooting-Common).
 
 ---
 

@@ -13,7 +13,7 @@ Sucrose is completely free: no feature is paywalled. You can build media-respons
 ## Feature Highlights
 
 - **Six wallpaper types** — GIF, Video, Web (HTML/JS), URL, YouTube, and Application, each backed by one or more render engines.
-- **Seven render engines** — MpvPlayer, WebView, CefSharp, Nebula, Vexana, Xavier, and Aurora, selectable per wallpaper type.
+- **Eight render engines** — MpvPlayer, WebView, CefSharp, Nebula, Vexana, Xavier, Aurora, and VlcPlayer, selectable per wallpaper type.
 - **Sucrose Audio API** — drive visuals from a live 128-band WASAPI loopback FFT spectrum plus now-playing metadata.
 - **Sucrose System API** — read processor, graphics, memory, network, battery, storage, motherboard, BIOS, and date data inside web wallpapers.
 - **Built-in Store** — browse, search, and install community wallpapers directly from the Portal.

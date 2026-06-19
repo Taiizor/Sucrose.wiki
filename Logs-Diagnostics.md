@@ -27,7 +27,7 @@ Logging is handled by `Sucrose.Manager.LogManager`, which writes through the sam
 
 Each process writes its own file, named `<Process>-yy.MM.dd.log` (the date stamp `yy.MM.dd` comes from `Sucrose.Memory.Manage.Valuable.Log.FileNameDate`, so logs rotate per day). The processes that write logs are:
 
-`Undo`, `Portal`, `Update`, `Launcher`, `Property`, `Watchdog`, `Commandog`, `Reportdog`, `Backgroundog`, `AuroraLive`, `NebulaLive`, `VexanaLive`, `XavierLive`, `WebViewLive`, `CefSharpLive`, `MpvPlayerLive`.
+`Undo`, `Portal`, `Update`, `Launcher`, `Property`, `Watchdog`, `Commandog`, `Reportdog`, `Backgroundog`, `AuroraLive`, `NebulaLive`, `VexanaLive`, `XavierLive`, `WebViewLive`, `CefSharpLive`, `MpvPlayerLive`, `VlcPlayerLive`.
 
 Example file names:
 
@@ -47,6 +47,7 @@ Use this table to decide which file to open:
 | Wallpaper won't start / wrong engine | `Launcher-*.log`, `Commandog-*.log`, and the matching `<Engine>Live-*.log` |
 | Audio not reacting / system data missing | `Backgroundog-*.log` |
 | MPV (GIF/Video) issues | `MpvPlayerLive-*.log` |
+| VLC (GIF/Video) issues | `VlcPlayerLive-*.log` |
 | Browser wallpaper issues | `WebViewLive-*.log` / `CefSharpLive-*.log` (+ `CefSharpNative-*.log`) |
 | Update failures | `Update-*.log` |
 | Crash dialog appeared | `Watchdog-*.log`, `Reportdog-*.log` (and the crash report — see below) |

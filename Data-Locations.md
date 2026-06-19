@@ -43,6 +43,7 @@ The app name segment `Sucrose` comes from the constant `Sucrose.Memory.Manage.Re
     ├── Properties\                  per-wallpaper saved property values
     ├── Gif\                         Vexana GIF engine cache
     ├── MpvPlayer\                   MpvPlayer engine profile/data + SucroseProperties.json
+    ├── VlcPlayer\                   VlcPlayer engine working data + SucroseProperties.json
     ├── CefSharp\                    CefSharp engine cache + SucroseProperties.json
     └── WebView2\                    WebView2 user-data folder + SucroseProperties.json
 ```
@@ -98,7 +99,7 @@ For the full key/default/range tables see [Settings-All-Keys](Settings-All-Keys)
 
 ## Log files
 
-Logs live under `%AppData%\Sucrose\Log\`, one file per process per day, named `<Process>-yy.MM.dd.log`. The process names are: `Undo`, `Portal`, `Update`, `Launcher`, `Property`, `Watchdog`, `Commandog`, `Reportdog`, `Backgroundog`, `AuroraLive`, `NebulaLive`, `VexanaLive`, `XavierLive`, `WebViewLive`, `CefSharpLive`, `MpvPlayerLive`. The CefSharp engine additionally writes a native log named `CefSharpNative-<date>-<guid>.log`. See [Logs-Diagnostics](Logs-Diagnostics) for the line format and how to bundle logs for a bug report.
+Logs live under `%AppData%\Sucrose\Log\`, one file per process per day, named `<Process>-yy.MM.dd.log`. The process names are: `Undo`, `Portal`, `Update`, `Launcher`, `Property`, `Watchdog`, `Commandog`, `Reportdog`, `Backgroundog`, `AuroraLive`, `NebulaLive`, `VexanaLive`, `XavierLive`, `WebViewLive`, `CefSharpLive`, `MpvPlayerLive`, `VlcPlayerLive`. The CefSharp engine additionally writes a native log named `CefSharpNative-<date>-<guid>.log`. See [Logs-Diagnostics](Logs-Diagnostics) for the line format and how to bundle logs for a bug report.
 
 ## Important file names
 
@@ -119,7 +120,7 @@ These canonical file names (from `Sucrose.Memory.Manage.Readonly.Content`) appea
 
 From `Sucrose.Memory.Manage.Readonly.App`:
 
-`Sucrose.Launcher.exe`, `Sucrose.Portal.exe`, `Sucrose.Update.exe`, `Sucrose.Property.exe`, `Sucrose.Watchdog.exe`, `Sucrose.Commandog.exe`, `Sucrose.Reportdog.exe`, `Sucrose.Backgroundog.exe`, `Sucrose.Undo.exe`, and the engines `Sucrose.Live.Aurora.exe`, `Sucrose.Live.Nebula.exe`, `Sucrose.Live.Vexana.exe`, `Sucrose.Live.Xavier.exe`, `Sucrose.Live.WebView.exe`, `Sucrose.Live.CefSharp.exe`, `Sucrose.Live.MpvPlayer.exe`.
+`Sucrose.Launcher.exe`, `Sucrose.Portal.exe`, `Sucrose.Update.exe`, `Sucrose.Property.exe`, `Sucrose.Watchdog.exe`, `Sucrose.Commandog.exe`, `Sucrose.Reportdog.exe`, `Sucrose.Backgroundog.exe`, `Sucrose.Undo.exe`, and the engines `Sucrose.Live.Aurora.exe`, `Sucrose.Live.Nebula.exe`, `Sucrose.Live.Vexana.exe`, `Sucrose.Live.Xavier.exe`, `Sucrose.Live.WebView.exe`, `Sucrose.Live.CefSharp.exe`, `Sucrose.Live.MpvPlayer.exe`, `Sucrose.Live.VlcPlayer.exe`.
 
 See [Architecture-Overview](Architecture-Overview) for what each process does.
 

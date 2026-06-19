@@ -17,7 +17,7 @@ The physical folder names under `src/` deliberately do **not** match the logical
 flowchart LR
     src["src/"] --> Launcher["Launcher/ → Launcher app"]
     src --> Portal["Portal/ → Portal UI"]
-    src --> Live["Live/ → 7 render engines"]
+    src --> Live["Live/ → 8 render engines"]
     src --> Project["Project/ → Services (Backgroundog, Commandog, Watchdog, Reportdog, Property, Undo)"]
     src --> Library["Library/ → class libraries (.csproj DLLs)"]
     src --> Shared["Shared/ → Shared Item Projects (.shproj)"]
@@ -32,7 +32,7 @@ flowchart LR
 |-----------------|--------------------------|
 | `src/Launcher/` | `Sucrose.Launcher` — entry point, instance check, Discord Rich Presence |
 | `src/Portal/` | `Sucrose.Portal` — the main WPF-UI settings/management UI |
-| `src/Live/` | Live rendering engines: `Sucrose.Live.{WebView, CefSharp, MpvPlayer, Aurora, Nebula, Vexana, Xavier}` |
+| `src/Live/` | Live rendering engines: `Sucrose.Live.{WebView, CefSharp, MpvPlayer, VlcPlayer, Aurora, Nebula, Vexana, Xavier}` |
 | `src/Project/` | The **Services**: `Sucrose.Backgroundog`, `.Commandog`, `.Watchdog`, `.Reportdog`, `.Property`, `.Undo` |
 | `src/Library/` | Shared **class libraries** (`.csproj`, real DLLs): `Manager`, `Memory`, `Mpv.NET`, `Pipe`, `Resources`, `Signal`, `Transmission`, `XamlAnimatedGif` |
 | `src/Shared/` | **Shared Item Projects** (`.shproj` + `.projitems`); engine-specific ones under `src/Shared/Engine/` |

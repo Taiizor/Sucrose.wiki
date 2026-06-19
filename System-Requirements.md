@@ -40,7 +40,7 @@ Pick the build that matches your Windows installation. See [Choosing an architec
 ## Application runtime (.NET 10)
 
 - The app targets **.NET 10.0-windows**.
-- You do **not** need to install .NET 10 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs runtime version `10.0.109` into this folder.
+- You do **not** need to install .NET 10 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs the .NET SDK `10.0.109` (which provides the .NET runtime `10.0.9`) into this folder.
 - Net effect: a clean Windows install with no .NET present can still run Sucrose out of the box.
 
 > Building from source is different — that requires a .NET 11 preview SDK. See [Building From Source](Building-From-Source).
@@ -66,8 +66,9 @@ These are required only when you use the corresponding [wallpaper types](Wallpap
 | **Microsoft Edge WebView2 runtime** | Web / Url / YouTube wallpapers on the **WebView** engine | The WebView engine can auto-download the runtime if it is missing. Reference: `https://go.microsoft.com/fwlink/p/?LinkId=2124703`. |
 | **Visual C++ redistributable** | **CefSharp** engine (Chromium Embedded) | Reference: `https://aka.ms/vc14/vc_redist.{0}.exe` (architecture-specific). If WPF UI initialization fails, Sucrose's native error fallback hints at a missing VC++ redistributable or .NET Desktop runtime. |
 | **libmpv (bundled)** | **MpvPlayer** engine | Shipped with the app (`libmpv-{arch}.dll`); no separate download. Requires Windows 10 1607+. |
+| **libVLC (bundled)** | **VlcPlayer** engine | Shipped with the app (`VideoLAN.LibVLC.Windows`, one arch per build); no separate download and no minimum-Windows-version requirement. |
 
-See [Runtime Dependencies](Runtime-Dependencies) and the per-engine pages ([Engine-WebView](Engine-WebView), [Engine-CefSharp](Engine-CefSharp), [Engine-MpvPlayer](Engine-MpvPlayer)) for details.
+See [Runtime Dependencies](Runtime-Dependencies) and the per-engine pages ([Engine-WebView](Engine-WebView), [Engine-CefSharp](Engine-CefSharp), [Engine-MpvPlayer](Engine-MpvPlayer), [Engine-VlcPlayer](Engine-VlcPlayer)) for details.
 
 ---
 
@@ -82,6 +83,7 @@ See [Runtime Dependencies](Runtime-Dependencies) and the per-engine pages ([Engi
 | WebView2 runtime | WebView engine (Web/Url/YouTube) | No (auto-download) |
 | VC++ redistributable | CefSharp engine | No |
 | libmpv | MpvPlayer engine; Win10 1607+ | **Yes** |
+| libVLC | VlcPlayer engine | **Yes** |
 
 ---
 

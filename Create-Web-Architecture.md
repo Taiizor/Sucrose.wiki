@@ -27,7 +27,7 @@ A running Web wallpaper spans several separate Windows processes that coordinate
 | **Sucrose.Commandog** | Launches the engine process (via its `Live` command) when you apply a wallpaper. The type → engine mapping itself is resolved upstream by the shared `Sucrose.Shared.Live.Helper.Run.Start()` launch logic (which reads `SucroseInfo.json`'s `Type` and looks up the configured engine) before the `Live` command is dispatched to Commandog. |
 | **Sucrose.Launcher / Sucrose.Portal** | UI and tray; trigger apply/restart and push customization changes. |
 
-> Only **WebView** and **CefSharp** participate in this data channel. The Backgroundog data pump is web-engine-only — MpvPlayer, Aurora, Nebula, Vexana, and Xavier do not receive the audio/system bundle. See [Choosing Engines](Choosing-Engines).
+> Only **WebView** and **CefSharp** participate in this data channel. The Backgroundog data pump is web-engine-only — MpvPlayer, VlcPlayer, Aurora, Nebula, Vexana, and Xavier do not receive the audio/system bundle. See [Choosing Engines](Choosing-Engines).
 
 ## Step 1: Engine launch and the local HTTP server
 

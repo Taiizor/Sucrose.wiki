@@ -47,9 +47,9 @@ Each component runs as its own `.exe`. Executable names come from `src/Library/S
 | `Sucrose.Property.exe` | `src/Project/Sucrose.Property` | WPF | Wallpaper "Customize" UI — edits the live wallpaper's user properties. |
 | `Sucrose.Update.exe` | `src/Update/Sucrose.Update` | WPF | Auto-update checker / downloader / installer launcher. |
 | `Sucrose.Undo.exe` | `src/Project/Sucrose.Undo` | WPF | Uninstall / rollback: terminates Sucrose processes, deletes install + data folders, removes shortcuts and the registry key, then self-deletes. |
-| **Live engines (7)** | `src/Live/*` | WPF render hosts | The wallpaper rendering backends (see below). |
+| **Live engines (8)** | `src/Live/*` | WPF render hosts | The wallpaper rendering backends (see below). |
 
-The seven live rendering engines and their executables:
+The eight live rendering engines and their executables:
 
 | EngineType | Executable | Used for |
 |---|---|---|
@@ -60,6 +60,7 @@ The seven live rendering engines and their executables:
 | `WebViewLive` | `Sucrose.Live.WebView.exe` | Url / Web / Video / YouTube / Gif (WebView2 backend) |
 | `CefSharpLive` | `Sucrose.Live.CefSharp.exe` | Url / Web / Video / YouTube / Gif (CEF backend) |
 | `MpvPlayerLive` | `Sucrose.Live.MpvPlayer.exe` | Gif / Video (libmpv backend) |
+| `VlcPlayerLive` | `Sucrose.Live.VlcPlayer.exe` | Gif / Video (libVLC via LibVLCSharp.WPF) |
 
 See [Engines Overview](Engines-Overview) for the per-type allowed-engine matrix.
 
@@ -67,7 +68,7 @@ See [Engines Overview](Engines-Overview) for the per-type allowed-engine matrix.
 
 - **Fault isolation.** A renderer crash, a hung browser child process, or an exception in a service does not crash the tray or the settings window. A central crash handler (`Sucrose.Watchdog.exe`) catches failures from every process and a reporter (`Sucrose.Reportdog.exe`) uploads them.
 - **Independent lifecycles.** The wallpaper engine keeps running while the Portal UI is closed; the Launcher tray persists across UI sessions; short-lived workers (Commandog, Watchdog) start, do one job, and exit.
-- **Backend swapping.** Seven interchangeable render engines run as distinct executables, so the user can switch the engine per wallpaper type without affecting the rest of the stack.
+- **Backend swapping.** Eight interchangeable render engines run as distinct executables, so the user can switch the engine per wallpaper type without affecting the rest of the stack.
 - **Privilege & resource separation.** Heavy work (audio FFT, perf counters, WMI queries) lives in `Backgroundog`; the UI stays light.
 
 ## The three coupling mechanisms
@@ -84,7 +85,7 @@ The **physical `src/` folder names do not match the logical layer names** — th
 |---|---|
 | `src/Launcher/` | `Sucrose.Launcher` |
 | `src/Portal/` | `Sucrose.Portal` |
-| `src/Live/` | The 7 live rendering engines |
+| `src/Live/` | The 8 live rendering engines |
 | `src/Project/` | The **Services**: `Backgroundog`, `Commandog`, `Watchdog`, `Reportdog`, `Property`, `Undo` |
 | `src/Library/` | Shared class libraries (`Manager`, `Memory`, `Mpv.NET`, `Pipe`, `Resources`, `Signal`, `Transmission`, `XamlAnimatedGif`) |
 | `src/Shared/` | Shared Item Projects (`.shproj`), with engine-specific ones under `src/Shared/Engine/` |
@@ -123,7 +124,7 @@ Plus: thread culture is set from the `Culture` setting; WPF apps set `ShutdownMo
 Every executable defines a project-specific symbol so that the shared `.shproj` code can vary behavior with `#if`. See [Preprocessor Symbols](Preprocessor-Symbols) for the full reference.
 
 - **App symbols:** `LAUNCHER`, `PORTAL`, `BACKGROUNDOG`, `COMMANDOG`, `WATCHDOG`, `REPORTDOG`, `PROPERTY`, `UNDO`, `UPDATE`.
-- **Engine symbols:** `ENGINE` plus one of `LIVE_WEBVIEW`, `LIVE_CEFSHARP`, `LIVE_MPVPLAYER`, `LIVE_AURORA`, `LIVE_NEBULA`, `LIVE_VEXANA`, `LIVE_XAVIER`.
+- **Engine symbols:** `ENGINE` plus one of `LIVE_WEBVIEW`, `LIVE_CEFSHARP`, `LIVE_MPVPLAYER`, `LIVE_VLCPLAYER`, `LIVE_AURORA`, `LIVE_NEBULA`, `LIVE_VEXANA`, `LIVE_XAVIER`.
 - **Platform symbols** (from `Directory.Build.targets`, keyed off `PlatformTarget`): `X86`, `X64`, `ARM64` — each also sets the matching `RuntimeIdentifier` (`win-x86` / `win-x64` / `win-arm64`).
 - `RELEASE` gates the private-runtime env-var setup in `Runtime.Configure()`.
 
@@ -133,6 +134,6 @@ Every executable defines a project-specific symbol so that the shared `.shproj` 
 - [Commandog Dispatcher](Commandog-Dispatcher) — the short-lived command broker.
 - [IPC](IPC) — pipe / signal / transmission channels and the command bus.
 - [Single Instance Mutexes](Single-Instance-Mutexes) — which processes gate and how.
-- [Engines Overview](Engines-Overview) — the seven render engines.
+- [Engines Overview](Engines-Overview) — the eight render engines.
 - [Repository Layout](Repository-Layout) — folder-to-layer mapping.
 - [Preprocessor Symbols](Preprocessor-Symbols) — per-app / engine / platform `#if` symbols.

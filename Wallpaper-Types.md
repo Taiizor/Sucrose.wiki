@@ -1,6 +1,6 @@
 # Wallpaper Types
 
-Sucrose can turn almost any kind of moving (or interactive) content into your desktop background. It does this by supporting **six wallpaper types** — GIF, URL, Web, Video, YouTube, and Application — and by mapping each type to one of **seven render engines** that actually draws the content behind your desktop icons. This page is the hub for that system: it explains what each type is, which engine renders it by default, which engines you may switch to, and how the types compare on interactivity, audio/system-data support, and performance. Each type also has its own dedicated page for deeper detail.
+Sucrose can turn almost any kind of moving (or interactive) content into your desktop background. It does this by supporting **six wallpaper types** — GIF, URL, Web, Video, YouTube, and Application — and by mapping each type to one of **eight render engines** that actually draws the content behind your desktop icons. This page is the hub for that system: it explains what each type is, which engine renders it by default, which engines you may switch to, and how the types compare on interactivity, audio/system-data support, and performance. Each type also has its own dedicated page for deeper detail.
 
 ## Contents
 
@@ -36,6 +36,8 @@ flowchart LR
     Video --> Neb["Nebula"]
     Video --> WV
     Video --> Cef
+    Gif --> Vlc["VlcPlayer"]
+    Video --> Vlc
     Url["Url (1)"] --> WV
     Url --> Cef
     Web["Web (2)"] --> WV
@@ -64,10 +66,10 @@ Each type ships with a **default engine** and a fixed set of **allowed engines**
 
 | Type | Default engine | Allowed engines |
 |------|----------------|-----------------|
-| **Gif** | **MpvPlayer** | Vexana, Xavier, WebView, CefSharp, MpvPlayer |
+| **Gif** | **MpvPlayer** | Vexana, Xavier, WebView, CefSharp, MpvPlayer, VlcPlayer |
 | **Url** | **CefSharp** | WebView, CefSharp |
 | **Web** | **CefSharp** | WebView, CefSharp |
-| **Video** | **MpvPlayer** | Nebula, WebView, CefSharp, MpvPlayer |
+| **Video** | **MpvPlayer** | Nebula, WebView, CefSharp, MpvPlayer, VlcPlayer |
 | **YouTube** | **CefSharp** | WebView, CefSharp |
 | **Application** | **Aurora** | Aurora (only) |
 
@@ -91,7 +93,7 @@ Not every type is interactive, and only one type can receive Sucrose's live audi
 Key facts that drive this table:
 
 - **Only the Web type, rendered by a browser engine (WebView or CefSharp), receives Sucrose's live data.** The audio-reactive callback `SucroseAudioData` and the system-status callbacks (`SucroseProcessorData`, `SucroseMemoryData`, etc.) are injected only into web content. See [Audio API](Create-Audio-API), [System API](Create-System-API), and [Web Architecture](Create-Web-Architecture).
-- **Mouse/keyboard input** is forwarded only by the engines that reference the raw-input library (WebView, CefSharp, Aurora). The pure-media GIF/Video engines (MpvPlayer, Nebula, Vexana, Xavier) are non-interactive renderers.
+- **Mouse/keyboard input** is forwarded only by the engines that reference the raw-input library (WebView, CefSharp, Aurora). The pure-media GIF/Video engines (MpvPlayer, VlcPlayer, Nebula, Vexana, Xavier) are non-interactive renderers.
 - **Hardware acceleration**, the **stretch mode** (default `UniformToFill`), looping, shuffling, and the static background-image fallback apply across engines — see [Performance Rules](Performance-Rules) and [Customizing Wallpaper](Customizing-Wallpaper).
 
 ## Which type should I use?
@@ -114,7 +116,7 @@ The type lives in the wallpaper's `SucroseInfo.json` manifest as the `Type` inte
 ## See also
 
 - [Choosing Engines](Choosing-Engines) — change the engine used for each type
-- [Engines Overview](Engines-Overview) — the seven render engines explained
+- [Engines Overview](Engines-Overview) — the eight render engines explained
 - [Create Overview](Create-Overview) — author your own wallpapers
 - [Managing Library](Managing-Library) — import, apply, and organize wallpapers
 - [Customizing Wallpaper](Customizing-Wallpaper) — per-engine adjustment panels

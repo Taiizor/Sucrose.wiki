@@ -36,6 +36,7 @@ Note that actual playability also depends on the engine. **MpvPlayer** (the defa
 | Engine | Tech | Notes |
 |--------|------|-------|
 | **MpvPlayer** *(default)* | libmpv | Most format-robust; hardware-accelerated; ships its own `libmpv-{arch}.dll`. Requires Windows 10 1607+. |
+| **VlcPlayer** | libVLC (LibVLCSharp.WPF) | Self-contained like MpvPlayer; bundles libVLC, no install or OS-version check. |
 | **Nebula** | WPF `MediaElement` (Media Foundation / DirectShow) | Lightweight; uses **OS-installed codecs**; good when libmpv is undesirable. |
 | **WebView** | Microsoft Edge WebView2 | Plays via `VideoContent.html`; heavier (Chromium). |
 | **CefSharp** | Chromium Embedded Framework | Plays via `VideoContent.html`; heavier (Chromium). |
@@ -56,6 +57,7 @@ Hardware acceleration is a global wallpaper toggle (**Settings → Wallpaper →
 | Engine | HardwareAcceleration ON | HardwareAcceleration OFF |
 |--------|-------------------------|--------------------------|
 | **MpvPlayer** | `hwdec=auto-safe` | `hwdec=no` |
+| **VlcPlayer** | `EnableHardwareDecoding = true` | `EnableHardwareDecoding = false` (color filters skipped) |
 | **WebView** | `--enable-gpu` + `--enable-gpu-vsync` | `--disable-gpu` + `--disable-gpu-vsync` |
 | **CefSharp** | `enable-gpu=1` + `enable-gpu-vsync=1` | `disable-gpu=1` + `disable-gpu-vsync=1` |
 | **Nebula** | n/a (WPF handles it) | n/a |
@@ -71,6 +73,7 @@ A video's audio track is governed by the global **WallpaperVolume** (0–100) se
 The Customize panel depends on the engine:
 
 - **MpvPlayer**: video-zoom (−5..5), saturation, hue, sharpen, brightness, contrast, scale-blur, gamma, speed (0.25–2.5), mute, subtitle (`sid`) toggle.
+- **VlcPlayer**: saturation, hue, brightness, contrast, gamma (currently non-functional), speed, mute — color filters apply only when Hardware Acceleration is on.
 - **WebView / CefSharp**: scale (zoom), saturate, hue-rotate, brightness, contrast, blur, grayscale, sepia, invert, mirror, animation effect (Flat/Flip/Pulse/Shake/Bounce/Wiggle), playbackRate, muted, caption.
 
 Changes re-apply live. See [Customizing Wallpaper](Customizing-Wallpaper).
@@ -94,5 +97,6 @@ Changes re-apply live. See [Customizing Wallpaper](Customizing-Wallpaper).
 - [Wallpaper Types](Wallpaper-Types) — all six types and the engine mapping
 - [Engine-MpvPlayer](Engine-MpvPlayer) — the default video engine
 - [Engine-Nebula](Engine-Nebula) — the lightweight WPF video engine
+- [Engine-VlcPlayer](Engine-VlcPlayer) — the libVLC video/GIF engine
 - [Type-Gif](Type-Gif) — animated GIFs (consider converting to video)
 - [Performance Rules](Performance-Rules) — automatic pause/close behavior

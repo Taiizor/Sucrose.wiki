@@ -66,8 +66,8 @@ Each of the six wallpaper types has its own engine selector. The list of choices
 
 | Setting | Control | Key | Default | Allowed engines |
 |---------|---------|-----|---------|-----------------|
-| Gif Player | ComboBox | `Gif` | `MpvPlayer` | `Vexana`, `Xavier`, `WebView`, `CefSharp`, `MpvPlayer` |
-| Video Player | ComboBox | `Video` | `MpvPlayer` | `Nebula`, `WebView`, `CefSharp`, `MpvPlayer` |
+| Gif Player | ComboBox | `Gif` | `MpvPlayer` | `Vexana`, `Xavier`, `WebView`, `CefSharp`, `MpvPlayer`, `VlcPlayer` |
+| Video Player | ComboBox | `Video` | `MpvPlayer` | `Nebula`, `WebView`, `CefSharp`, `MpvPlayer`, `VlcPlayer` |
 | Url Player | ComboBox | `Url` | `CefSharp` | `WebView`, `CefSharp` |
 | Web Player | ComboBox | `Web` | `CefSharp` | `WebView`, `CefSharp` |
 | YouTube Player | ComboBox | `YouTube` | `CefSharp` | `WebView`, `CefSharp` |
@@ -90,6 +90,7 @@ The engine selectors map to members of `Sucrose.Shared.Dependency.Enum.EngineTyp
 | `WebViewLive` | [Engine-WebView](Engine-WebView) |
 | `CefSharpLive` | [Engine-CefSharp](Engine-CefSharp) |
 | `MpvPlayerLive` | [Engine-MpvPlayer](Engine-MpvPlayer) |
+| `VlcPlayerLive` | [Engine-VlcPlayer](Engine-VlcPlayer) |
 
 ## How changes are applied
 
@@ -101,7 +102,7 @@ Settings keys for this page are defined as constants in `Sucrose.Memory.Manage.C
 
 - [Settings-Overview](Settings-Overview) — how all settings pages and JSON files fit together
 - [Choosing-Engines](Choosing-Engines) — task-oriented guide to per-type engine selection
-- [Engines-Overview](Engines-Overview) — the seven render engines and what each supports
+- [Engines-Overview](Engines-Overview) — the eight render engines and what each supports
 - [Multi-Monitor](Multi-Monitor) — per-display placement and `ScreenIndex`
 - [Performance-Rules](Performance-Rules) — automatic Close/Pause/Resume behavior
 - [Settings-All-Keys](Settings-All-Keys) — every setting key, file, default, and range

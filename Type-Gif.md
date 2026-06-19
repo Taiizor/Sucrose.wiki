@@ -1,6 +1,6 @@
 # GIF Wallpapers
 
-A **GIF wallpaper** (type value `0`, `Gif`) turns an animated `.gif` file into your desktop background. It is the simplest type to create — drop in a GIF and you are done — and it is also the most flexible when it comes to engine choice: five of Sucrose's seven engines can render a GIF, so you can trade quality, memory, and feature set to suit your machine. This page covers what a GIF wallpaper is, the engines that render it, how to apply and tune one, and its limits.
+A **GIF wallpaper** (type value `0`, `Gif`) turns an animated `.gif` file into your desktop background. It is the simplest type to create — drop in a GIF and you are done — and it is also the most flexible when it comes to engine choice: six of Sucrose's eight engines can render a GIF, so you can trade quality, memory, and feature set to suit your machine. This page covers what a GIF wallpaper is, the engines that render it, how to apply and tune one, and its limits.
 
 ![GIF wallpaper example](.images/Gif.gif)
 
@@ -30,6 +30,7 @@ GIF is the type with the widest engine support. The default and the full allowed
 | Engine | Tech | Notes |
 |--------|------|-------|
 | **MpvPlayer** *(default)* | libmpv | Hardware-accelerated playback; ships its own `libmpv-{arch}.dll`. Requires Windows 10 1607+. |
+| **VlcPlayer** | libVLC (LibVLCSharp.WPF) | Bundled libVLC per architecture; no install or OS-version check. GIF is software-decoded and can stutter at the loop boundary. |
 | **Vexana** | In-house GIF frame parser + WPF `Image` timer | Pure managed; manual frame ticker. Local GIFs. |
 | **Xavier** | `Sucrose.XamlAnimatedGif` attached behavior | Pure managed; frame caching off; **can stream remote GIFs over HTTP**. |
 | **WebView** | Microsoft Edge WebView2 (Chromium) | Renders via `GifContent.html`; gains filter/animation properties. |
@@ -55,6 +56,7 @@ Quick guidance:
 GIF wallpapers expose an adjustment panel that depends on the rendering engine:
 
 - **MpvPlayer** (`PropertiesType.MpvPlayer`): video-zoom (−5..5), saturation, hue, sharpen, brightness, contrast, scale-blur, gamma, speed (0.25–2.5), mute, subtitle toggle.
+- **VlcPlayer** (`PropertiesType.VlcPlayer`): saturation, hue, brightness, contrast, gamma (currently non-functional), speed, mute — the color filters apply only when Hardware Acceleration is on.
 - **WebView / CefSharp** (`PropertiesType.WebView` / `PropertiesType.CefSharp`): CSS-style filters — scale (zoom), saturate, hue-rotate, brightness, contrast, blur, grayscale, sepia, invert, mirror, an animation effect (Flat/Flip/Pulse/Shake/Bounce/Wiggle), playbackRate, and muted.
 
 Open the panel from the Library card's **Customize** entry. Changes re-apply live without restarting the wallpaper. See [Customizing Wallpaper](Customizing-Wallpaper) and [Create Property Listener & Filters](Create-Property-Listener-Filters).
@@ -79,4 +81,5 @@ Open the panel from the Library card's **Customize** entry. Changes re-apply liv
 - [Type-Video](Type-Video) — a lighter-weight alternative for long animations
 - [Engine-MpvPlayer](Engine-MpvPlayer) — the default GIF engine
 - [Engine-Vexana](Engine-Vexana) and [Engine-Xavier](Engine-Xavier) — the pure-WPF GIF engines
+- [Engine-VlcPlayer](Engine-VlcPlayer) — the libVLC GIF/Video engine
 - [Create Step By Step](Create-Step-By-Step) — author a GIF wallpaper

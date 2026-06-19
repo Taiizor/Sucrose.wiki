@@ -73,6 +73,7 @@ Otherwise, the default **MpvPlayer** is recommended for video because of its bro
 ## See also
 
 - [Engine MpvPlayer](Engine-MpvPlayer)
+- [Engine VlcPlayer](Engine-VlcPlayer)
 - [Engines Overview](Engines-Overview)
 - [Engine Comparison](Engine-Comparison)
 - [Type Video](Type-Video)

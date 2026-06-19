@@ -26,7 +26,7 @@ A reference of the terms, process names, file names, and identifiers used throug
 | **Store** | The in-app catalog of community wallpapers, served from a GitHub or Soferity backend. See [Using-Store](Using-Store). |
 | **Showcase** | The sample wallpapers shipped with the install, copied into the Library on first run (tracked in `Warehouse.json`). See [Create-Example-Wallpapers](Create-Example-Wallpapers). |
 | **Type** | The kind of a wallpaper — one of Gif, Url, Web, Video, YouTube, Application — which determines what engine renders it. See [Wallpaper-Types](Wallpaper-Types). |
-| **Engine** | One of seven renderer processes that draws a wallpaper. Each type maps to a configurable engine. See [Engines-Overview](Engines-Overview). |
+| **Engine** | One of eight renderer processes that draws a wallpaper. Each type maps to a configurable engine. See [Engines-Overview](Engines-Overview). |
 | **Customize / Properties** | Per-wallpaper tweakable controls (sliders, color pickers, etc.) defined in `SucroseProperties.json` and edited via the Property tool. See [Customizing-Wallpaper](Customizing-Wallpaper). |
 | **Wallpaper Cycling** | Automatic rotation through multiple wallpapers on a timer (`Random`/`Sequential`). See [Wallpaper-Cycling](Wallpaper-Cycling). |
 | **Performance rules** | Conditions (lock, sleep, fullscreen, battery, CPU/GPU/RAM thresholds, etc.) that automatically Close, Pause, or Resume the wallpaper. See [Performance-Rules](Performance-Rules). |
@@ -52,11 +52,12 @@ The `WallpaperType` enum is `Gif, Url, Web, Video, YouTube, Application`.
 
 ## Render engines
 
-The `EngineType` enum order is `AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive`.
+The `EngineType` enum order is `AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive, VlcPlayerLive`.
 
 | Engine | Definition |
 |--------|------------|
 | **MpvPlayer** | libmpv-based engine (via `Sucrose.Mpv.NET`, bundled `libmpv-<arch>.dll`); default for Gif and Video; needs Windows 10 1607+. See [Engine-MpvPlayer](Engine-MpvPlayer). |
+| **VlcPlayer** | libVLC (LibVLCSharp.WPF) engine, native libVLC bundled per architecture; renders Gif and Video; no install or OS-version check. See [Engine-VlcPlayer](Engine-VlcPlayer). |
 | **WebView** | Microsoft Edge WebView2 (Chromium) engine; renders Gif/Url/Web/Video/YouTube; needs WebView2 runtime ≥ 131.0.2903.70. See [Engine-WebView](Engine-WebView). |
 | **CefSharp** | Chromium Embedded Framework engine (offscreen rendering, local Watson.Lite HTTP server); default for Url/Web/YouTube; needs VC++ redist ≥ 14.40.33816.0. See [Engine-CefSharp](Engine-CefSharp). |
 | **Nebula** | WPF `MediaElement` video engine using OS codecs; renders Video. (Branded codename, not third-party tech.) See [Engine-Nebula](Engine-Nebula). |
@@ -81,7 +82,7 @@ Each Sucrose component is a separate Windows executable.
 | **Property** | `Sucrose.Property.exe` | Per-wallpaper settings/customization editor. See [Property-Service](Property-Service). |
 | **Update** | `Sucrose.Update.exe` | Auto-updater. See [Update-Internals](Update-Internals). |
 | **Undo** | `Sucrose.Undo.exe` | The uninstaller / full-removal tool. See [Undo-Internals](Undo-Internals). |
-| **Live engines** | `Sucrose.Live.{Aurora,Nebula,Vexana,Xavier,WebView,CefSharp,MpvPlayer}.exe` | The seven renderer processes. See [Engines-Overview](Engines-Overview). |
+| **Live engines** | `Sucrose.Live.{Aurora,Nebula,Vexana,Xavier,WebView,CefSharp,MpvPlayer,VlcPlayer}.exe` | The eight renderer processes. See [Engines-Overview](Engines-Overview). |
 
 ---
 

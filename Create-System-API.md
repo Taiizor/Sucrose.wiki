@@ -29,7 +29,7 @@ The bundle carries ten sub-objects: `Bios`, `Date`, `Audio`, `Memory`, `Battery`
 
 The engine only invokes a callback if you declared its template in `SucroseCompatible.json`. If you do not request an object, Sucrose never pushes it and your callback is never called — so request only what you use.
 
-> Only the **browser-style engines** (WebView and CefSharp) deliver this API. The data channel is web-engine-only. MpvPlayer, Aurora, Nebula, Vexana, and Xavier do not push the System API. See [Choosing Engines](Choosing-Engines).
+> Only the **browser-style engines** (WebView and CefSharp) deliver this API. The data channel is web-engine-only. MpvPlayer, VlcPlayer, Aurora, Nebula, Vexana, and Xavier do not push the System API. See [Choosing Engines](Choosing-Engines).
 
 ## Opting in (SucroseCompatible.json)
 

@@ -36,6 +36,7 @@ Everything under `Cache\` is regenerable — Sucrose recreates whatever it needs
 ├── Content\         engine local HTTP server content for web wallpapers (WebView/CefSharp)
 ├── Gif\             Vexana GIF engine cache
 ├── MpvPlayer\       MpvPlayer engine profile/data + SucroseProperties.json
+├── VlcPlayer\       VlcPlayer engine working data + SucroseProperties.json
 ├── CefSharp\        CefSharp engine cache + SucroseProperties.json
 └── WebView2\        WebView2 user-data folder + SucroseProperties.json
 ```
@@ -53,6 +54,7 @@ Everything under `Cache\` is regenerable — Sucrose recreates whatever it needs
 | `Content\` | WebView / CefSharp engines | Files served by the engine's local HTTP server | Local content for web wallpapers; recreated automatically. |
 | `Gif\` | Vexana engine | GIF frame cache | See [Engine-Vexana](Engine-Vexana). |
 | `MpvPlayer\` | MpvPlayer engine | mpv profile/data + `SucroseProperties.json` | See [Engine-MpvPlayer](Engine-MpvPlayer). |
+| `VlcPlayer\` | VlcPlayer engine | libVLC working data + `SucroseProperties.json` | See [Engine-VlcPlayer](Engine-VlcPlayer). |
 | `CefSharp\` | CefSharp engine | CEF browser cache + `SucroseProperties.json` | See [Engine-CefSharp](Engine-CefSharp). |
 | `WebView2\` | WebView engine | WebView2 user-data folder + `SucroseProperties.json` | See [Engine-WebView](Engine-WebView). |
 
@@ -68,7 +70,7 @@ This means a remote GIF wallpaper does not re-download on every restart; it is s
 
 ## Engine working folders
 
-Each browser/video engine keeps its own working folder under `Cache\` (`CefSharp\`, `WebView2\`, `MpvPlayer\`, `Gif\`). These hold the engine's browser/user-data cache plus, for the customizable engines, a `SucroseProperties.json` capturing the currently applied filter values. They are recreated automatically; clearing them resets the engine's cache (a browser wallpaper may reload more slowly the first time afterward). See [Engines-Overview](Engines-Overview).
+Each browser/video engine keeps its own working folder under `Cache\` (`CefSharp\`, `WebView2\`, `MpvPlayer\`, `VlcPlayer\`, `Gif\`). These hold the engine's browser/user-data cache plus, for the customizable engines, a `SucroseProperties.json` capturing the currently applied filter values. They are recreated automatically; clearing them resets the engine's cache (a browser wallpaper may reload more slowly the first time afterward). See [Engines-Overview](Engines-Overview).
 
 ## Clearing the cache
 
@@ -94,7 +96,7 @@ See [Settings-System](Settings-System) and [Backup-Restore-Reset](Backup-Restore
 | `Cache\Report\` | Yes | Old crash reports removed |
 | `Cache\Properties\` | Yes | Wallpapers revert to default customization values |
 | `Cache\SignalT\`, `Cache\Content\` | Yes | Both are regenerated at runtime; clear only while wallpapers are stopped |
-| `Cache\Gif\`, `Cache\MpvPlayer\`, `Cache\CefSharp\`, `Cache\WebView2\` | Yes | Engine caches rebuild on next use |
+| `Cache\Gif\`, `Cache\MpvPlayer\`, `Cache\VlcPlayer\`, `Cache\CefSharp\`, `Cache\WebView2\` | Yes | Engine caches rebuild on next use |
 | `Setting\` | **No** (this is your config) | Use [Backup-Restore-Reset](Backup-Restore-Reset) instead |
 | `Library\` | **No** (your installed wallpapers) | Wallpapers would be lost |
 

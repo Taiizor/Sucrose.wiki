@@ -48,7 +48,7 @@ Mutex names are well-known, brace-wrapped constants (session-local — no `Globa
 | Reportdog | `{Sucrose-Wallpaper-Engine-Reportdog}` |
 | Backgroundog | `{Sucrose-Wallpaper-Engine-Backgroundog}` |
 
-All seven live engines share the single `{Sucrose-Wallpaper-Engine-Live}` mutex concept — only one wallpaper render engine may be alive at a time.
+All eight live engines share the single `{Sucrose-Wallpaper-Engine-Live}` mutex concept — only one wallpaper render engine may be alive at a time.
 
 ## Which processes gate
 

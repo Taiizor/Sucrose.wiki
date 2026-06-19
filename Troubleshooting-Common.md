@@ -31,10 +31,10 @@ Things to check, in order:
 2. **Try a different engine for the type.** Go to Settings → Wallpaper and pick another engine for that type. Defaults are MpvPlayer (Gif/Video), CefSharp (Url/Web/YouTube), Aurora (Application). The allowed engines per type are:
    | Type | Allowed engines |
    |------|-----------------|
-   | Gif | Vexana, Xavier, WebView, CefSharp, MpvPlayer |
+   | Gif | Vexana, Xavier, WebView, CefSharp, MpvPlayer, VlcPlayer |
    | Url | WebView, CefSharp |
    | Web | WebView, CefSharp |
-   | Video | Nebula, WebView, CefSharp, MpvPlayer |
+   | Video | Nebula, WebView, CefSharp, MpvPlayer, VlcPlayer |
    | YouTube | WebView, CefSharp |
    | Application | Aurora |
    See [Choosing-Engines](Choosing-Engines) and [Engines-Overview](Engines-Overview).

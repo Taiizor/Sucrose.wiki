@@ -57,8 +57,8 @@ Three files are treated specially by GitHub Wikis — keep their exact names:
 All other `*.md` files become pages named after the file (e.g. `Type-Web.md` → the **Type-Web** page).
 Internal links use the page name without the extension, e.g. `[Type-Web](Type-Web)`.
 
-> **Counts.** This folder contains 91 `.md` files. Excluding this `README.md`, **90 files publish**:
-> the 3 GitHub-wiki special files (`Home.md`, `_Sidebar.md`, `_Footer.md`) plus **87 content pages**.
+> **Counts.** This folder contains 92 `.md` files. Excluding this `README.md`, **91 files publish**:
+> the 3 GitHub-wiki special files (`Home.md`, `_Sidebar.md`, `_Footer.md`) plus **88 content pages**.
 
 ---
 

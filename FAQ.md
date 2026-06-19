@@ -17,7 +17,7 @@ This page answers the questions people ask most often about Sucrose — installi
 ## Installation & updates
 
 ### What is Sucrose?
-Sucrose is a free, open-source (GPL-3.0) live wallpaper engine for Windows. It can render six wallpaper types — GIF, URL, Web, Video, YouTube, and Application — through seven rendering engines, and it exposes an audio-reactive and system-status JavaScript API for web wallpapers. See [Home](Home) and the [Glossary](Glossary) for the big picture.
+Sucrose is a free, open-source (GPL-3.0) live wallpaper engine for Windows. It can render six wallpaper types — GIF, URL, Web, Video, YouTube, and Application — through eight rendering engines, and it exposes an audio-reactive and system-status JavaScript API for web wallpapers. See [Home](Home) and the [Glossary](Glossary) for the big picture.
 
 ### Is it really free?
 Yes. Sucrose is open-source under the GNU GPL-3.0 license and is distributed for free through every channel listed in [Installation](Installation).
@@ -79,7 +79,7 @@ Yes. Enable **Discord Hook** in the Other settings; it requires Discord (or PTB)
 Six: `Gif`, `Url`, `Web`, `Video`, `YouTube`, and `Application`. See [Wallpaper-Types](Wallpaper-Types).
 
 ### What is an "engine"?
-An engine is one of seven separate renderer processes that draws a wallpaper: `MpvPlayer`, `WebView`, `CefSharp`, `Nebula`, `Vexana`, `Xavier`, and `Aurora`. Each wallpaper type maps to a configurable engine. See [Engines-Overview](Engines-Overview) and [Engine-Comparison](Engine-Comparison).
+An engine is one of eight separate renderer processes that draws a wallpaper: `MpvPlayer`, `VlcPlayer`, `WebView`, `CefSharp`, `Nebula`, `Vexana`, `Xavier`, and `Aurora`. Each wallpaper type maps to a configurable engine. See [Engines-Overview](Engines-Overview) and [Engine-Comparison](Engine-Comparison).
 
 ### Which engine does each type use by default?
 Gif and Video default to **MpvPlayer**; Url, Web, and YouTube default to **CefSharp**; Application uses **Aurora**. You can change the per-type engine on the Wallpaper settings page. See [Choosing-Engines](Choosing-Engines) and [Settings-Wallpaper](Settings-Wallpaper).

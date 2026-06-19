@@ -1,10 +1,10 @@
 # Engines Overview
 
-Sucrose renders every wallpaper through one of **seven separate rendering executables** ("Live engines"), each a standalone WPF process living under `src/Live/`. A wallpaper has a **type** (one of six), and Sucrose maps each type to a configurable engine. When you apply a wallpaper, the resolved engine `.exe` is launched as a child process and draws into the desktop behind your icons. This page explains the engine roster, the `EngineType` enum, the per-type allowed-engine rules, the default mappings, how an engine is selected and launched, and how it attaches to the desktop.
+Sucrose renders every wallpaper through one of **eight separate rendering executables** ("Live engines"), each a standalone WPF process living under `src/Live/`. A wallpaper has a **type** (one of six), and Sucrose maps each type to a configurable engine. When you apply a wallpaper, the resolved engine `.exe` is launched as a child process and draws into the desktop behind your icons. This page explains the engine roster, the `EngineType` enum, the per-type allowed-engine rules, the default mappings, how an engine is selected and launched, and how it attaches to the desktop.
 
 ## Table of contents
 
-- [The seven engines](#the-seven-engines)
+- [The eight engines](#the-eight-engines)
 - [Wallpaper types](#wallpaper-types)
 - [The `EngineType` enum](#the-enginetype-enum)
 - [Per-type allowed engines and defaults](#per-type-allowed-engines-and-defaults)
@@ -16,13 +16,14 @@ Sucrose renders every wallpaper through one of **seven separate rendering execut
 - [Audio-reactive and system-status wallpapers](#audio-reactive-and-system-status-wallpapers)
 - [See also](#see-also)
 
-## The seven engines
+## The eight engines
 
-Each engine is a distinct process under `src/Live/`. They are branded with internal codenames (Aurora, Nebula, Vexana, Xavier) or named after their underlying tech (WebView, CefSharp, MpvPlayer).
+Each engine is a distinct process under `src/Live/`. They are branded with internal codenames (Aurora, Nebula, Vexana, Xavier) or named after their underlying tech (WebView, CefSharp, MpvPlayer, VlcPlayer).
 
 | Engine project | Assembly | Underlying tech | Renders these wallpaper types |
 |---|---|---|---|
 | `Sucrose.Live.MpvPlayer` | `Sucrose.Live.MpvPlayer.exe` | libmpv (native, via `Sucrose.Mpv.NET`) | Gif, Video |
+| `Sucrose.Live.VlcPlayer` | `Sucrose.Live.VlcPlayer.exe` | libVLC (native, via LibVLCSharp.WPF) | Gif, Video |
 | `Sucrose.Live.WebView` | `Sucrose.Live.WebView.exe` | Microsoft Edge WebView2 (Chromium) | Gif, Url, Web, Video, YouTube |
 | `Sucrose.Live.CefSharp` | `Sucrose.Live.CefSharp.exe` | CEF / CefSharp (Chromium Embedded Framework, windowed HwndHost) | Gif, Url, Web, Video, YouTube |
 | `Sucrose.Live.Nebula` | `Sucrose.Live.Nebula.exe` | WPF `MediaElement` (Windows Media / DirectShow) | Video |
@@ -30,7 +31,7 @@ Each engine is a distinct process under `src/Live/`. They are branded with inter
 | `Sucrose.Live.Xavier` | `Sucrose.Live.Xavier.exe` | `Sucrose.XamlAnimatedGif` (XAML attached behavior) | Gif |
 | `Sucrose.Live.Aurora` | `Sucrose.Live.Aurora.exe` | External process embedding (reparents a real app/game per monitor) | Application |
 
-Each engine project defines the `ENGINE` preprocessor symbol plus an engine-specific symbol (`LIVE_MPVPLAYER`, `LIVE_WEBVIEW`, `LIVE_CEFSHARP`, `LIVE_NEBULA`, `LIVE_VEXANA`, `LIVE_XAVIER`, `LIVE_AURORA`). Shared rendering logic lives in `src/Shared/Engine/Sucrose.Shared.Engine.*` shared-item projects, imported into the matching engine `.csproj`; the common base is `Sucrose.Shared.Engine`.
+Each engine project defines the `ENGINE` preprocessor symbol plus an engine-specific symbol (`LIVE_MPVPLAYER`, `LIVE_VLCPLAYER`, `LIVE_WEBVIEW`, `LIVE_CEFSHARP`, `LIVE_NEBULA`, `LIVE_VEXANA`, `LIVE_XAVIER`, `LIVE_AURORA`). Shared rendering logic lives in `src/Shared/Engine/Sucrose.Shared.Engine.*` shared-item projects, imported into the matching engine `.csproj`; the common base is `Sucrose.Shared.Engine`.
 
 ```mermaid
 flowchart LR
@@ -65,7 +66,7 @@ See [Wallpaper Types](Wallpaper-Types) for the user-facing description of each.
 `src/Shared/Sucrose.Shared.Dependency/Enum/EngineType.cs` lists every engine. The **order matters** because the values are used as integer indices (for example, into the `EngineLive` path dictionary):
 
 ```csharp
-internal enum EngineType { AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive }
+internal enum EngineType { AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive, VlcPlayerLive }
 ```
 
 | Index | Member | Engine |
@@ -77,6 +78,7 @@ internal enum EngineType { AuroraLive, NebulaLive, VexanaLive, XavierLive, WebVi
 | 4 | `WebViewLive` | WebView |
 | 5 | `CefSharpLive` | CefSharp |
 | 6 | `MpvPlayerLive` | MpvPlayer |
+| 7 | `VlcPlayerLive` | VlcPlayer |
 
 ## Per-type allowed engines and defaults
 
@@ -84,10 +86,10 @@ Each type has a sub-enum (`GifEngineType`, `UrlEngineType`, etc.) whose members 
 
 | Type | Allowed engines (enum) | Default |
 |---|---|---|
-| `GifEngineType` | Vexana, Xavier, WebView, CefSharp, MpvPlayer | **MpvPlayer** |
+| `GifEngineType` | Vexana, Xavier, WebView, CefSharp, MpvPlayer, VlcPlayer | **MpvPlayer** |
 | `UrlEngineType` | WebView, CefSharp | **CefSharp** |
 | `WebEngineType` | WebView, CefSharp | **CefSharp** |
-| `VideoEngineType` | Nebula, WebView, CefSharp, MpvPlayer | **MpvPlayer** |
+| `VideoEngineType` | Nebula, WebView, CefSharp, MpvPlayer, VlcPlayer | **MpvPlayer** |
 | `YouTubeEngineType` | WebView, CefSharp | **CefSharp** |
 | `ApplicationEngineType` | Aurora (only) | **Aurora** |
 
@@ -168,13 +170,14 @@ Every engine imports the base `Sucrose.Shared.Engine` shared-item project, which
 
 All engines share the same `App.xaml.cs` skeleton: wire up the exception handlers (Thread, FirstChance, Unhandled, UnobservedTask, Dispatcher) routed to `Sucrose.Shared.Watchdog`; on startup run the single-instance mutex check (`SMMRM.Live`), apply security, then `Checker()`/`Configure()`; `Configure()` loads the `SucroseInfo` JSON, verifies `Info.AppVersion <= app version`, resolves `Source`, then switches on `Info.Type` and shows the matching window. By default the `Backgroundog` flags `PipeRequired`, `AudioRequired`, `SignalRequired`, `PausePerformance`, and `TransmissionRequired` are off; Web wallpapers turn the audio/IPC flags back on.
 
-The `PropertiesType` enum (`Shared.Dependency/Enum/PropertiesType.cs`) — `Base, WebView, CefSharp, MpvPlayer` — determines which property-panel JSON a wallpaper exposes in the Portal. See [Customizing Wallpaper](Customizing-Wallpaper) and [Property Service](Property-Service).
+The `PropertiesType` enum (`Shared.Dependency/Enum/PropertiesType.cs`) — `Base, WebView, CefSharp, MpvPlayer, VlcPlayer` — determines which property-panel JSON a wallpaper exposes in the Portal. See [Customizing Wallpaper](Customizing-Wallpaper) and [Property Service](Property-Service).
 
 ## Platform support
 
 All engines target `.NET 10.0-windows` (WPF + WinForms interop) and build for **x86, x64, ARM64**, each with separate output folders. Engine-specific notes:
 
 - **MpvPlayer** ships its own `libmpv-{arch}.dll`; needs Windows 10 1607+ (Redstone 1).
+- **VlcPlayer** ships its own bundled libVLC (`VideoLAN.LibVLC.Windows`, one architecture per build); no OS-version check and no runtime download.
 - **WebView** needs the Edge WebView2 runtime ≥ `131.0.2903.70` (auto-download offered).
 - **CefSharp** needs the VC++ Redistributable ≥ `14.40.33816.0` (auto-download offered); CEF native binaries ship with the engine.
 - **Nebula** depends on OS media codecs.
@@ -190,6 +193,7 @@ Only the **browser engines** (WebView and CefSharp) rendering the **Web** type s
 
 - [Engine Comparison](Engine-Comparison)
 - [Engine MpvPlayer](Engine-MpvPlayer)
+- [Engine VlcPlayer](Engine-VlcPlayer)
 - [Engine WebView](Engine-WebView)
 - [Engine CefSharp](Engine-CefSharp)
 - [Engine Nebula](Engine-Nebula)

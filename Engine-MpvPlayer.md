@@ -146,6 +146,7 @@ For reference, the `Sucrose.Mpv.NET` player exposes (`Player/IMpvPlayer.cs`):
 - [Engines Overview](Engines-Overview)
 - [Engine Comparison](Engine-Comparison)
 - [Engine Nebula](Engine-Nebula)
+- [Engine VlcPlayer](Engine-VlcPlayer)
 - [Type Video](Type-Video)
 - [Type Gif](Type-Gif)
 - [Customizing Wallpaper](Customizing-Wallpaper)

@@ -61,6 +61,7 @@
 
 - [Engines Overview](Engines-Overview)
 - [Engine: MpvPlayer](Engine-MpvPlayer)
+- [Engine: VlcPlayer](Engine-VlcPlayer)
 - [Engine: WebView](Engine-WebView)
 - [Engine: CefSharp](Engine-CefSharp)
 - [Engine: Nebula](Engine-Nebula)

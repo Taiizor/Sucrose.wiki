@@ -81,7 +81,7 @@ flowchart LR
 
 ## Recipe 2 — Add a new live engine
 
-A live engine is a standalone WPF executable (`Sucrose.Live.<Name>.exe`) that renders one or more [wallpaper types](Wallpaper-Types). Adding one touches the project file, the preprocessor symbols, a new engine-specific shared project, the cross-process enums, and the solution. The existing seven engines (`WebView, CefSharp, MpvPlayer, Aurora, Nebula, Vexana, Xavier`) are your templates — see [Engines Overview](Engines-Overview).
+A live engine is a standalone WPF executable (`Sucrose.Live.<Name>.exe`) that renders one or more [wallpaper types](Wallpaper-Types). Adding one touches the project file, the preprocessor symbols, a new engine-specific shared project, the cross-process enums, and the solution. The existing eight engines (`WebView, CefSharp, MpvPlayer, VlcPlayer, Aurora, Nebula, Vexana, Xavier`) are your templates — see [Engines Overview](Engines-Overview).
 
 ### 1. Create the executable project
 
@@ -99,7 +99,7 @@ Every engine defines `ENGINE` plus exactly one `LIVE_<NAME>` symbol so shared co
 <DefineConstants>$(DefineConstants);ENGINE;LIVE_<NAME></DefineConstants>
 ```
 
-The existing engine symbols are `LIVE_WEBVIEW`, `LIVE_CEFSHARP`, `LIVE_MPVPLAYER`, `LIVE_AURORA`, `LIVE_NEBULA`, `LIVE_VEXANA`, `LIVE_XAVIER` (full list in [Preprocessor Symbols](Preprocessor-Symbols)). Add your new `LIVE_<NAME>` to that set.
+The existing engine symbols are `LIVE_WEBVIEW`, `LIVE_CEFSHARP`, `LIVE_MPVPLAYER`, `LIVE_VLCPLAYER`, `LIVE_AURORA`, `LIVE_NEBULA`, `LIVE_VEXANA`, `LIVE_XAVIER` (full list in [Preprocessor Symbols](Preprocessor-Symbols)). Add your new `LIVE_<NAME>` to that set.
 
 ### 3. Set per-platform output paths
 
@@ -138,7 +138,7 @@ Add both the new `.csproj` and the new `.shproj` to `src/Sucrose.slnx`, each wit
 
 ### 8. Include it in the publish pipeline
 
-The publish script `.build/Sucrose.ps1` enumerates a fixed list of **17 projects** (`$script:Projects`). To ship the engine, add it there so it is published into the app payload. See [Publish Pipeline](Publish-Pipeline).
+The publish script `.build/Sucrose.ps1` enumerates a fixed list of **18 projects** (`$script:Projects`). To ship the engine, add it there so it is published into the app payload. See [Publish Pipeline](Publish-Pipeline).
 
 ---
 

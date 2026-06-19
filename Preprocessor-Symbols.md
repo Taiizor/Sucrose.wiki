@@ -53,6 +53,7 @@ Every live engine defines the shared `ENGINE` symbol **plus** exactly one `LIVE_
 | `ENGINE` + `LIVE_WEBVIEW` | `Sucrose.Live.WebView` |
 | `ENGINE` + `LIVE_CEFSHARP` | `Sucrose.Live.CefSharp` |
 | `ENGINE` + `LIVE_MPVPLAYER` | `Sucrose.Live.MpvPlayer` |
+| `ENGINE` + `LIVE_VLCPLAYER` | `Sucrose.Live.VlcPlayer` |
 | `ENGINE` + `LIVE_AURORA` | `Sucrose.Live.Aurora` |
 | `ENGINE` + `LIVE_NEBULA` | `Sucrose.Live.Nebula` |
 | `ENGINE` + `LIVE_VEXANA` | `Sucrose.Live.Vexana` |

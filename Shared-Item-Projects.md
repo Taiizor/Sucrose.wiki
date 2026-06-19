@@ -92,15 +92,15 @@ The `.shproj` files **do appear in the solution** (`src/Sucrose.slnx`, under the
 
 ## The full list of shared projects
 
-There are **22 shared projects total: 14 core + 8 engine.**
+There are **23 shared projects total: 14 core + 9 engine.**
 
 **Core shared (`src/Shared/`) — 14:**
 
 `Sucrose.Shared.Core`, `Sucrose.Shared.Dependency`, `Sucrose.Shared.Discord`, `Sucrose.Shared.Launcher`, `Sucrose.Shared.Live`, `Sucrose.Shared.Pipe`, `Sucrose.Shared.Signal`, `Sucrose.Shared.Space`, `Sucrose.Shared.Store`, `Sucrose.Shared.Theme`, `Sucrose.Shared.Transmission`, `Sucrose.Shared.Watchdog`, `Sucrose.Shared.Zip`, `Sucrose.Shared.SevenZip`.
 
-**Engine-specific shared (`src/Shared/Engine/`) — 8:**
+**Engine-specific shared (`src/Shared/Engine/`) — 9:**
 
-base `Sucrose.Shared.Engine`, plus `Sucrose.Shared.Engine.Aurora`, `Sucrose.Shared.Engine.CefSharp`, `Sucrose.Shared.Engine.MpvPlayer`, `Sucrose.Shared.Engine.Nebula`, `Sucrose.Shared.Engine.Vexana`, `Sucrose.Shared.Engine.WebView`, `Sucrose.Shared.Engine.Xavier`.
+base `Sucrose.Shared.Engine`, plus `Sucrose.Shared.Engine.Aurora`, `Sucrose.Shared.Engine.CefSharp`, `Sucrose.Shared.Engine.MpvPlayer`, `Sucrose.Shared.Engine.VlcPlayer`, `Sucrose.Shared.Engine.Nebula`, `Sucrose.Shared.Engine.Vexana`, `Sucrose.Shared.Engine.WebView`, `Sucrose.Shared.Engine.Xavier`.
 
 A central contract surface lives in `Sucrose.Shared.Dependency.Enum.*` — the cross-process enums (`CommandType`, `WallpaperType`, `EngineType`, `ReportType`, and so on) that every process must agree on.
 

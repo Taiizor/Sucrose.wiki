@@ -1,12 +1,12 @@
 # Engine Comparison
 
-This page is a side-by-side matrix of Sucrose's **seven render engines** — their underlying technology, the wallpaper types each can render, runtime requirements, interactivity, and support for the audio-reactive / system-status JavaScript APIs. Use it to decide which engine to assign per type on the **Settings → Wallpaper** page. Each wallpaper has a **type** (Gif, Url, Web, Video, YouTube, Application), and Sucrose maps that type to a configurable engine, launching the chosen `.exe` as a child process behind the desktop icons.
+This page is a side-by-side matrix of Sucrose's **eight render engines** — their underlying technology, the wallpaper types each can render, runtime requirements, interactivity, and support for the audio-reactive / system-status JavaScript APIs. Use it to decide which engine to assign per type on the **Settings → Wallpaper** page. Each wallpaper has a **type** (Gif, Url, Web, Video, YouTube, Application), and Sucrose maps that type to a configurable engine, launching the chosen `.exe` as a child process behind the desktop icons.
 
 > **Audience:** users and developers. For the conceptual overview and launch mechanics, see [Engines-Overview](Engines-Overview).
 
 ## Contents
 
-- [The seven engines](#the-seven-engines)
+- [The eight engines](#the-eight-engines)
 - [Engine enum order](#engine-enum-order)
 - [Type → allowed engines](#type--allowed-engines)
 - [Full capability matrix](#full-capability-matrix)
@@ -16,11 +16,12 @@ This page is a side-by-side matrix of Sucrose's **seven render engines** — the
 - [Choosing an engine](#choosing-an-engine)
 - [See also](#see-also)
 
-## The seven engines
+## The eight engines
 
 | Engine | Assembly | Underlying tech | Renders |
 |---|---|---|---|
 | [MpvPlayer](Engine-MpvPlayer) | `Sucrose.Live.MpvPlayer.exe` | **libmpv** (native, via `Sucrose.Mpv.NET`) | Gif, Video |
+| [VlcPlayer](Engine-VlcPlayer) | `Sucrose.Live.VlcPlayer.exe` | **libVLC** (native, via LibVLCSharp.WPF) | Gif, Video |
 | [WebView](Engine-WebView) | `Sucrose.Live.WebView.exe` | **Microsoft Edge WebView2** (Chromium) | Gif, Url, Web, Video, YouTube |
 | [CefSharp](Engine-CefSharp) | `Sucrose.Live.CefSharp.exe` | **CEF / CefSharp** (Chromium Embedded, offscreen) | Gif, Url, Web, Video, YouTube |
 | [Nebula](Engine-Nebula) | `Sucrose.Live.Nebula.exe` | **WPF `MediaElement`** (Windows Media / DirectShow) | Video |
@@ -31,6 +32,7 @@ This page is a side-by-side matrix of Sucrose's **seven render engines** — the
 ```mermaid
 flowchart LR
     Mpv["MpvPlayer"] --> Gif & Video
+    Vlc["VlcPlayer"] --> Gif & Video
     WV["WebView"] --> Gif & Url & Web & Video & YouTube
     Cef["CefSharp"] --> Gif & Url & Web & Video & YouTube
     Neb["Nebula"] --> Video
@@ -46,7 +48,7 @@ flowchart LR
 The internal `EngineType` enum (`src/Shared/Sucrose.Shared.Dependency/Enum/EngineType.cs`) defines the canonical engine order, which is used as integer indices:
 
 ```csharp
-internal enum EngineType { AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive }
+internal enum EngineType { AuroraLive, NebulaLive, VexanaLive, XavierLive, WebViewLive, CefSharpLive, MpvPlayerLive, VlcPlayerLive }
 ```
 
 The six wallpaper types are defined in `WallpaperType.cs`:
@@ -61,10 +63,10 @@ Per-type allowed engines are sub-enums whose values alias back to `EngineType`. 
 
 | Type | Allowed engines | Default |
 |---|---|---|
-| Gif (`GifEngineType`) | Vexana, Xavier, WebView, CefSharp, MpvPlayer | **MpvPlayer** |
+| Gif (`GifEngineType`) | Vexana, Xavier, WebView, CefSharp, MpvPlayer, VlcPlayer | **MpvPlayer** |
 | Url (`UrlEngineType`) | WebView, CefSharp | **CefSharp** |
 | Web (`WebEngineType`) | WebView, CefSharp | **CefSharp** |
-| Video (`VideoEngineType`) | Nebula, WebView, CefSharp, MpvPlayer | **MpvPlayer** |
+| Video (`VideoEngineType`) | Nebula, WebView, CefSharp, MpvPlayer, VlcPlayer | **MpvPlayer** |
 | YouTube (`YouTubeEngineType`) | WebView, CefSharp | **CefSharp** |
 | Application (`ApplicationEngineType`) | Aurora (only) | **Aurora** |
 
@@ -86,6 +88,7 @@ You change these in Portal → **Settings → Wallpaper** (see [Choosing-Engines
 | Engine | Tech | Gif | Url | Web | Video | YouTube | Application | Interactive | Audio/System data |
 |---|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **MpvPlayer** | libmpv | ✔ (default) | – | – | ✔ (default) | – | – | No | No |
+| **VlcPlayer** | libVLC | ✔ | – | – | ✔ | – | – | No | No |
 | **WebView** | Edge WebView2 | ✔ | ✔ | ✔ | ✔ | ✔ | – | Yes | Yes (Web only) |
 | **CefSharp** | CEF / CefSharp | ✔ | ✔ (default) | ✔ (default) | ✔ | ✔ (default) | – | Yes | Yes (Web only) |
 | **Nebula** | WPF MediaElement | – | – | – | ✔ | – | – | No | No |
@@ -97,13 +100,14 @@ Notes:
 
 - "Audio/System data" means the JavaScript audio-reactive and system-status APIs (`SucroseAudioData`, `SucroseProcessorData`, etc.). These are delivered **only for the Web type on WebView or CefSharp**. See [Create-Audio-API](Create-Audio-API) and [Create-System-API](Create-System-API).
 - MpvPlayer intentionally does **not** serve the YouTube type even though libmpv could — YouTube is routed only to the browser engines.
-- "Interactive" reflects which engines forward input: WebView, CefSharp, and Aurora reference `RawInput.Sharp`; MpvPlayer, Nebula, Vexana, and Xavier are non-interactive renderers.
+- "Interactive" reflects which engines forward input: WebView, CefSharp, and Aurora reference `RawInput.Sharp`; MpvPlayer, VlcPlayer, Nebula, Vexana, and Xavier are non-interactive renderers.
 
 ## Runtime requirement matrix
 
 | Engine | Extra runtime requirement | Auto-download offered? | Min OS / version |
 |---|---|---|---|
 | **MpvPlayer** | Ships its own `libmpv-{x86,x64,ARM64}.dll` (no external install) | n/a (bundled) | Windows 10 1607 (Redstone 1) via `IsRedstone1` check |
+| **VlcPlayer** | Ships its own bundled libVLC (`VideoLAN.LibVLC.Windows`, one arch per build); no external install | n/a (bundled) | — |
 | **WebView** | Edge **WebView2 runtime ≥ 131.0.2903.70** | Yes (Continue / Download / Remember / Close) | — |
 | **CefSharp** | **VC++ Redistributable ≥ 14.40.33816.0**; CEF native binaries shipped with engine | Yes (Continue / Download / Remember / Close) | — |
 | **Nebula** | OS media codecs (Media Foundation / DirectShow) | n/a | — |
@@ -120,6 +124,7 @@ The **HardwareAcceleration** toggle (Settings → Wallpaper) maps to engine-spec
 | Engine | HardwareAcceleration ON | HardwareAcceleration OFF |
 |---|---|---|
 | MpvPlayer | `hwdec=auto-safe` | `hwdec=no` |
+| VlcPlayer | `EnableHardwareDecoding=true` (color filters active) | `EnableHardwareDecoding=false` (color filters skipped) |
 | WebView | `--enable-gpu` + `--enable-gpu-vsync` | `--disable-gpu` + `--disable-gpu-vsync` |
 | CefSharp | `enable-gpu=1` + `enable-gpu-vsync=1` | `disable-gpu=1` + `disable-gpu-vsync=1` (skipped on Germanium) |
 | Nebula / Vexana / Xavier / Aurora | n/a (WPF/native handles it) | n/a |
@@ -129,7 +134,7 @@ The **HardwareAcceleration** toggle (Settings → Wallpaper) maps to engine-spec
 ## Interactivity and data-API support
 
 - **Interactive engines:** WebView, CefSharp, Aurora (reference `RawInput.Sharp`; forward mouse/keyboard).
-- **Non-interactive renderers:** MpvPlayer, Nebula, Vexana, Xavier.
+- **Non-interactive renderers:** MpvPlayer, VlcPlayer, Nebula, Vexana, Xavier.
 - **Audio-reactive + system-status JS APIs:** Only the **Web** type on **WebView** or **CefSharp**. The engine flips `Backgroundog`'s `AudioRequired = true`, opens a communication channel (`CommunicationType`: Pipe / Signal / Transmission), receives data from `Backgroundog`, and calls `ExecuteScriptAsync` with the theme's JS callbacks. Video/Gif/Application engines inject no system data (Aurora apps get volume only). See [Create-Web-Architecture](Create-Web-Architecture) and [IPC](IPC).
 
 ## Choosing an engine
@@ -137,6 +142,7 @@ The **HardwareAcceleration** toggle (Settings → Wallpaper) maps to engine-spec
 | If you want… | Use |
 |---|---|
 | The most format-robust video/GIF playback | [MpvPlayer](Engine-MpvPlayer) (default for Gif & Video) |
+| A self-contained video/GIF player as a libVLC-based alternative to libmpv | [VlcPlayer](Engine-VlcPlayer) |
 | Audio-reactive / system-data web wallpapers | [CefSharp](Engine-CefSharp) (default for Web) or [WebView](Engine-WebView) |
 | The most versatile browser engine across all browser types | [WebView](Engine-WebView) |
 | A lightweight video player without libmpv | [Nebula](Engine-Nebula) (relies on OS codecs) |

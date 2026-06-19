@@ -1,13 +1,13 @@
 # Publish Pipeline
 
-The production publish/packaging script is `.build/Sucrose.ps1`. It publishes ~17 projects, optionally installs and trims a private .NET runtime, optionally compresses the result into `Sucrose-<arch>.7z`, and produces exactly the archive that the [Bundle Installer Internals](Bundle-Installer-Internals) embeds. This page documents the script's parameters and defaults, the projects it publishes, the per-project publish command, the CefSharp special-casing, the trimmed private runtime, the 7-Zip compression, and the order in which everything must run. The script requires **PowerShell 7+**; its own docs live at `.build/README.md`.
+The production publish/packaging script is `.build/Sucrose.ps1`. It publishes ~18 projects, optionally installs and trims a private .NET runtime, optionally compresses the result into `Sucrose-<arch>.7z`, and produces exactly the archive that the [Bundle Installer Internals](Bundle-Installer-Internals) embeds. This page documents the script's parameters and defaults, the projects it publishes, the per-project publish command, the CefSharp special-casing, the trimmed private runtime, the 7-Zip compression, and the order in which everything must run. The script requires **PowerShell 7+**; its own docs live at `.build/README.md`.
 
 ## Contents
 
 - [Where this fits in the build](#where-this-fits-in-the-build)
 - [Parameters and defaults](#parameters-and-defaults)
 - [Usage examples](#usage-examples)
-- [Projects published (17)](#projects-published-17)
+- [Projects published (18)](#projects-published-18)
 - [Per-project publish](#per-project-publish)
 - [CefSharp subprocess special-casing](#cefsharp-subprocess-special-casing)
 - [The trimmed private runtime](#the-trimmed-private-runtime)
@@ -20,7 +20,7 @@ The production publish/packaging script is `.build/Sucrose.ps1`. It publishes ~1
 
 ```mermaid
 flowchart LR
-    Script[".build/Sucrose.ps1"] --> Pub["publish 17 projects<br/>dotnet publish per project"]
+    Script[".build/Sucrose.ps1"] --> Pub["publish 18 projects<br/>dotnet publish per project"]
     Pub --> RT["install + trim<br/>Sucrose.Runtime"]
     RT --> Zip["compress to Sucrose-&lt;arch&gt;.7z<br/>(7-Zip lzma2)"]
     Zip --> Bundle["Sucrose.Bundle build<br/>(Costura embeds the .7z)"]
@@ -45,7 +45,7 @@ flowchart LR
 | `RetryDelay` | 1–60 | `2` | seconds (README table says 2; the `.DESCRIPTION`/help text says 3 — actual default in code is **2**) |
 | `InstallRuntime` | true / false | `true` | bundle the trimmed private .NET runtime |
 | `CompressPackage` | true / false | `true` | produce the `.7z` |
-| `DotNetVersion` | string | `10.0.109` | runtime version to install |
+| `DotNetVersion` | string | `10.0.109` | .NET SDK version to install (provides the .NET runtime `10.0.9`) |
 
 ## Usage examples
 
@@ -56,12 +56,12 @@ powershell -File .build/Sucrose.ps1 -SelfContained "true" -CompressPackage "fals
 .\.build\Sucrose.ps1 -PlatformTarget ARM64 -SelfContained true   # self-contained ARM64
 ```
 
-## Projects published (17)
+## Projects published (18)
 
-The script publishes these 17 projects (in `$script:Projects`):
+The script publishes these 18 projects (in `$script:Projects`):
 
 - `Sucrose.Launcher`
-- Live engines: `Aurora`, `CefSharp`, `MpvPlayer`, `Nebula`, `Vexana`, `WebView`, `Xavier`
+- Live engines: `Aurora`, `CefSharp`, `MpvPlayer`, `VlcPlayer`, `Nebula`, `Vexana`, `WebView`, `Xavier`
 - `Sucrose.Localizer`
 - `Sucrose.Portal`
 - Services: `Backgroundog`, `Commandog`, `Property`, `Reportdog`, `Undo`, `Watchdog`
