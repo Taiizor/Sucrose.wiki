@@ -79,7 +79,7 @@ If you can't install the VC++ runtime, switch the Url/Web/YouTube engine to **We
 
 The **MpvPlayer** engine (`Sucrose.Live.MpvPlayer`) — the default engine for Gif and Video — bundles its own `libmpv-<arch>.dll`, so it needs **no external media install**. However, it runs a pre-launch OS check (`IsRedstone1`) requiring **Windows 10 Anniversary Update (version 1607 / Redstone 1) or newer**. On older Windows it shows a warning and closes.
 
-If you're on an older build and can't update Windows, switch the Gif/Video engine to a non-mpv option (Vexana/Xavier/WebView/CefSharp for GIF; Nebula/WebView/CefSharp for video). See [Engine-MpvPlayer](Engine-MpvPlayer).
+If you're on an older build and can't update Windows, switch the Gif/Video engine to a non-mpv option (Vexana/Xavier/WebView/CefSharp/VlcPlayer for GIF; Nebula/WebView/CefSharp/VlcPlayer for video). See [Engine-MpvPlayer](Engine-MpvPlayer).
 
 ---
 

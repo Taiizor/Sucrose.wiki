@@ -60,7 +60,7 @@ Each wallpaper is rendered as a `LibraryCard`. Right-click (or open the card men
 | Command | Localization key | What it does |
 |---|---|---|
 | **Use** | `MenuUse` | Sets this wallpaper as the active one (`Selected` in `Library.json`) and restarts the live engine. Disabled if it is already the selected, running wallpaper, or if it is **Incompatible** (requires a newer app version). |
-| **Customize** | `MenuCustomize` | Opens the wallpaper's property UI through the **Property** service (Commandog `PropertyA`, i.e. `Sucrose.Property`). Enabled only for **Web** wallpapers that declare properties, or for **Gif/Video/YouTube** whose selected engine supports a property panel (MpvPlayer / CefSharp / WebView per type). See [Customizing a Wallpaper](Customizing-Wallpaper). |
+| **Customize** | `MenuCustomize` | Opens the wallpaper's property UI through the **Property** service (Commandog `PropertyA`, i.e. `Sucrose.Property`). Enabled only for **Web** wallpapers that declare properties, or for **Gif/Video/YouTube** whose selected engine supports a property panel (MpvPlayer / VlcPlayer / CefSharp / WebView per type). See [Customizing a Wallpaper](Customizing-Wallpaper). |
 | **Find** | `MenuFind` | Opens the wallpaper's folder in File Explorer. |
 | **Edit** | `MenuEdit` | Re-opens the package metadata for editing. |
 | **Share** | `MenuShare` | Exports the wallpaper to a `.zip` or publishes it to the Store. See [Create: Sharing & Publishing](Create-Sharing-Publishing). |

@@ -58,7 +58,7 @@ Base, WebView, CefSharp, MpvPlayer, VlcPlayer
 For the engine-specific case, the file is read from:
 
 ```
-%AppData%\Sucrose\Cache\<MpvPlayer | CefSharp | WebView2>\SucroseProperties
+%AppData%\Sucrose\Cache\<MpvPlayer | VlcPlayer | CefSharp | WebView2>\SucroseProperties
 ```
 
 The subfolder matches the configured engine: `Engine.Gif` / `Engine.Video` may each be `MpvPlayerLive`, `VlcPlayerLive`, `CefSharpLive`, or `WebViewLive`, while `Engine.YouTube` resolves only to `CefSharpLive` or `WebViewLive` (MpvPlayer is not a valid YouTube engine). This is why the same wallpaper can expose different controls depending on the engine you assigned to its type. See [Choosing Engines](Choosing-Engines) and [Engines Overview](Engines-Overview).

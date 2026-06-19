@@ -20,7 +20,7 @@ In the manifest, a GIF wallpaper has `"Type": 0` and a `Source` field that names
 
 GIFs are rendered through one of two routes depending on the engine:
 
-- **Direct decode** (Vexana, Xavier, MpvPlayer) — the engine decodes and plays the GIF natively.
+- **Direct decode** (Vexana, Xavier, MpvPlayer, VlcPlayer) — the engine decodes and plays the GIF natively.
 - **HTML wrapper** (WebView, CefSharp) — Sucrose wraps the GIF in a built-in `GifContent.html` page (a custom JavaScript GIF decoder) so the GIF gains play/pause and CSS-style filter properties.
 
 ## Engines for GIF

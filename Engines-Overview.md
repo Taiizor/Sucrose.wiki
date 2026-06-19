@@ -138,10 +138,10 @@ The decision tree, in words:
 ```
 Wallpaper applied
   → Run.Start() reads SucroseInfo.Type
-     ├ Gif         → engine = setting "Gif"         (default MpvPlayer; or Vexana/Xavier/WebView/CefSharp)
+     ├ Gif         → engine = setting "Gif"         (default MpvPlayer; or Vexana/Xavier/WebView/CefSharp/VlcPlayer)
      ├ Url         → engine = setting "Url"         (default CefSharp; or WebView)
      ├ Web         → engine = setting "Web"         (default CefSharp; or WebView)
-     ├ Video       → engine = setting "Video"       (default MpvPlayer; or Nebula/WebView/CefSharp)
+     ├ Video       → engine = setting "Video"       (default MpvPlayer; or Nebula/WebView/CefSharp/VlcPlayer)
      ├ YouTube     → engine = setting "YouTube"     (default CefSharp; or WebView)
      └ Application → engine = setting "Application"  (Aurora only)
   → Commandog launches the engine .exe

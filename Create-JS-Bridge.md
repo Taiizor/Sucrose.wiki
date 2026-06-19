@@ -16,7 +16,7 @@
 
 The JavaScript bridge is delivered **only by the browser‑style engines**: **WebView** (Microsoft Edge WebView2) and **CefSharp** (Chromium Embedded Framework). It is therefore available to the **`Web`** wallpaper type (and to the built‑in HTML wrappers used for Gif/Video/YouTube). It is **not** available to:
 
-- the **MpvPlayer**, **Nebula**, **Vexana**, or **Xavier** engines (pure media playback), or
+- the **MpvPlayer**, **VlcPlayer**, **Nebula**, **Vexana**, or **Xavier** engines (pure media playback), or
 - the **Aurora** engine (native `Application` embedding — apps receive volume only).
 
 So **audio‑reactive** and **system‑status** wallpapers must be the **`Web`** type rendered by **WebView** or **CefSharp**. See [Engine Comparison](Engine-Comparison) and [Engines Overview](Engines-Overview).

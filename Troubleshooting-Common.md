@@ -66,7 +66,7 @@ Audio-reactive and system-status data is **only** injected into:
 - the **Web** wallpaper type,
 - rendered by **WebView** or **CefSharp** (the browser engines).
 
-Video, GIF, and Application engines never receive system data (Aurora apps get volume only; MpvPlayer/Nebula are pure media playback). See [Create-Audio-API](Create-Audio-API) and [Engine-Comparison](Engine-Comparison).
+Video, GIF, and Application engines never receive system data (Aurora apps get volume only; MpvPlayer/VlcPlayer/Nebula are pure media playback). See [Create-Audio-API](Create-Audio-API) and [Engine-Comparison](Engine-Comparison).
 
 Checklist:
 

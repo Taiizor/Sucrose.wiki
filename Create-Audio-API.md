@@ -131,7 +131,7 @@ render();
 
 ## Notes and gotchas
 
-- The audio feed only reaches **`Web`** wallpapers on **WebView**/**CefSharp** — no audio data for MpvPlayer/Nebula/Vexana/Xavier/Aurora.
+- The audio feed only reaches **`Web`** wallpapers on **WebView**/**CefSharp** — no audio data for MpvPlayer/VlcPlayer/Nebula/Vexana/Xavier/Aurora.
 - `obj.Data` length is **128**; `obj.Data[0]` ≈ bass; **all‑zero means silence**.
 - Audio is captured from **WASAPI loopback** — it reflects what is actually playing on the system's default output, not microphone input.
 - Read `obj.State` to confirm the now‑playing metadata is valid before displaying it.

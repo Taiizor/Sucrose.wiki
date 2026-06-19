@@ -89,8 +89,8 @@ This is the **master reference** for every persisted Sucrose setting: the on-dis
 | `BackgroundImage` | bool | `false` | also set static desktop wallpaper | [Settings-Wallpaper](Settings-Wallpaper) |
 | `BackgroundImagePath` | string | empty | path to static desktop image | [Settings-Wallpaper](Settings-Wallpaper) |
 | `HardwareAcceleration` | bool | `true` | GPU-accelerated rendering | [Settings-Wallpaper](Settings-Wallpaper) |
-| `Gif` | `EngineType` | platform default (`GifEngine`) | Vexana / Xavier / WebView / CefSharp / MpvPlayer | [Settings-Wallpaper](Settings-Wallpaper) |
-| `Video` | `EngineType` | platform default | Nebula / WebView / CefSharp / MpvPlayer | [Settings-Wallpaper](Settings-Wallpaper) |
+| `Gif` | `EngineType` | platform default (`GifEngine`) | Vexana / Xavier / WebView / CefSharp / MpvPlayer / VlcPlayer | [Settings-Wallpaper](Settings-Wallpaper) |
+| `Video` | `EngineType` | platform default | Nebula / WebView / CefSharp / MpvPlayer / VlcPlayer | [Settings-Wallpaper](Settings-Wallpaper) |
 | `Url` | `EngineType` | platform default | WebView / CefSharp | [Settings-Wallpaper](Settings-Wallpaper) |
 | `Web` | `EngineType` | platform default | WebView / CefSharp | [Settings-Wallpaper](Settings-Wallpaper) |
 | `YouTube` | `EngineType` | platform default | WebView / CefSharp | [Settings-Wallpaper](Settings-Wallpaper) |
