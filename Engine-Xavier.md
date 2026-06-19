@@ -2,7 +2,7 @@
 
 **Xavier** (`Sucrose.Live.Xavier`, assembly `Sucrose.Live.Xavier.exe`) is one of Sucrose's three GIF rendering engines. It animates GIFs through the bundled **`Sucrose.XamlAnimatedGif`** library, using its `AnimationBehavior` attached behavior on a WPF `Image`. Unlike [Vexana](Engine-Vexana), Xavier can **stream GIFs from remote URLs** because it is configured with an HTTP client and a client user-agent. Xavier renders **only the Gif type** and, like Vexana, is pure managed WPF with no Chromium or libmpv dependency.
 
-> **Audience:** developers and advanced users. For the user-facing GIF wallpaper guide, see [Type-Gif](Type-Gif).
+> **Audience:** developers and advanced users. For the user-facing Gif wallpaper guide, see [Type-Gif](Type-Gif).
 
 ## Contents
 
@@ -134,5 +134,5 @@ Choose Xavier when you need to stream a GIF from a URL; choose [Vexana](Engine-V
 - [Engine-Vexana](Engine-Vexana) — the other lightweight GIF engine (local parser)
 - [Engine-MpvPlayer](Engine-MpvPlayer) — the default Gif engine
 - [Engine-Comparison](Engine-Comparison) — full engine matrix
-- [Type-Gif](Type-Gif) — using GIF wallpapers
+- [Type-Gif](Type-Gif) — using Gif wallpapers
 - [Choosing-Engines](Choosing-Engines) — changing the engine per type

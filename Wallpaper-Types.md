@@ -1,6 +1,6 @@
 # Wallpaper Types
 
-Sucrose can turn almost any kind of moving (or interactive) content into your desktop background. It does this by supporting **six wallpaper types** — GIF, URL, Web, Video, YouTube, and Application — and by mapping each type to one of **eight render engines** that actually draws the content behind your desktop icons. This page is the hub for that system: it explains what each type is, which engine renders it by default, which engines you may switch to, and how the types compare on interactivity, audio/system-data support, and performance. Each type also has its own dedicated page for deeper detail.
+Sucrose can turn almost any kind of moving (or interactive) content into your desktop background. It does this by supporting **six wallpaper types** — Gif, Url, Web, Video, YouTube, and Application — and by mapping each type to one of **eight render engines** that actually draws the content behind your desktop icons. This page is the hub for that system: it explains what each type is, which engine renders it by default, which engines you may switch to, and how the types compare on interactivity, audio/system-data support, and performance. Each type also has its own dedicated page for deeper detail.
 
 ## Contents
 
@@ -18,8 +18,8 @@ The type of a wallpaper is fixed in its manifest (`SucroseInfo.json`) as an inte
 
 | Value | Type | What it is | `Source` field means | Page |
 |-------|------|-----------|----------------------|------|
-| `0` | **Gif** | An animated GIF file | local `.gif` file name inside the folder | [GIF Wallpapers](Type-Gif) |
-| `1` | **Url** | A remote web address shown as a single page | a remote `http`/`https` URL | [URL Wallpapers](Type-Url) |
+| `0` | **Gif** | An animated GIF file | local `.gif` file name inside the folder | [Gif Wallpapers](Type-Gif) |
+| `1` | **Url** | A remote web address shown as a single page | a remote `http`/`https` URL | [Url Wallpapers](Type-Url) |
 | `2` | **Web** | An interactive local HTML/CSS/JS theme | local entry HTML/web file name inside the folder | [Web Wallpapers](Type-Web) |
 | `3` | **Video** | A local video file | local video file name inside the folder | [Video Wallpapers](Type-Video) |
 | `4` | **YouTube** | A YouTube video or playlist | a YouTube video or playlist URL | [YouTube Wallpapers](Type-YouTube) |

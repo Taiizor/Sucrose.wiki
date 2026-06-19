@@ -2,7 +2,7 @@
 
 **Vexana** (`Sucrose.Live.Vexana`, assembly `Sucrose.Live.Vexana.exe`) is one of Sucrose's three GIF rendering engines. It is a lightweight, fully managed WPF engine that decodes animated GIFs **in-house**, frame by frame, and drives a WPF `Image` with its own frame timer. Vexana renders **only the Gif type** and has no Chromium or libmpv dependency, making it one of the lightest ways to display an animated GIF as a live wallpaper.
 
-> **Audience:** developers and advanced users. For the user-facing GIF wallpaper guide, see [Type-Gif](Type-Gif).
+> **Audience:** developers and advanced users. For the user-facing Gif wallpaper guide, see [Type-Gif](Type-Gif).
 
 ## Contents
 
@@ -128,5 +128,5 @@ Both Vexana and Xavier are pure-WPF with no Chromium/libmpv. The key practical d
 - [Engine-Xavier](Engine-Xavier) — the other lightweight GIF engine (remote-capable)
 - [Engine-MpvPlayer](Engine-MpvPlayer) — the default Gif engine
 - [Engine-Comparison](Engine-Comparison) — full engine matrix
-- [Type-Gif](Type-Gif) — using GIF wallpapers
+- [Type-Gif](Type-Gif) — using Gif wallpapers
 - [Choosing-Engines](Choosing-Engines) — changing the engine per type

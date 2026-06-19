@@ -17,7 +17,7 @@ This page answers the questions people ask most often about Sucrose — installi
 ## Installation & updates
 
 ### What is Sucrose?
-Sucrose is a free, open-source (GPL-3.0) live wallpaper engine for Windows. It can render six wallpaper types — GIF, URL, Web, Video, YouTube, and Application — through eight rendering engines, and it exposes an audio-reactive and system-status JavaScript API for web wallpapers. See [Home](Home) and the [Glossary](Glossary) for the big picture.
+Sucrose is a free, open-source (GPL-3.0) live wallpaper engine for Windows. It can render six wallpaper types — Gif, Url, Web, Video, YouTube, and Application — through eight rendering engines, and it exposes an audio-reactive and system-status JavaScript API for web wallpapers. See [Home](Home) and the [Glossary](Glossary) for the big picture.
 
 ### Is it really free?
 Yes. Sucrose is open-source under the GNU GPL-3.0 license and is distributed for free through every channel listed in [Installation](Installation).

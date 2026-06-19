@@ -87,7 +87,7 @@ This is a subset of the [MpvPlayer](Engine-MpvPlayer) panel, which additionally 
 
 ## GIF handling
 
-libVLC's native image demuxer would open an animated GIF as a single still frame (freezing it on the first frame), so for GIF wallpapers VlcPlayer:
+libVLC's native image demuxer would open an animated GIF as a single still frame (freezing it on the first frame), so for Gif wallpapers VlcPlayer:
 
 - forces the FFmpeg/avformat demuxer (`:demux=avformat`) so every frame is decoded; and
 - forces software decoding (`:avcodec-hw=none`), because GIF is a software-only codec and hardware decoding offers nothing and can produce corrupt frames.

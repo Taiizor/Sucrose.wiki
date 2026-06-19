@@ -1,14 +1,14 @@
-# GIF Wallpapers
+# Gif Wallpapers
 
-A **GIF wallpaper** (type value `0`, `Gif`) turns an animated `.gif` file into your desktop background. It is the simplest type to create — drop in a GIF and you are done — and it is also the most flexible when it comes to engine choice: six of Sucrose's eight engines can render a GIF, so you can trade quality, memory, and feature set to suit your machine. This page covers what a GIF wallpaper is, the engines that render it, how to apply and tune one, and its limits.
+A **Gif wallpaper** (type value `0`, `Gif`) turns an animated `.gif` file into your desktop background. It is the simplest type to create — drop in a GIF and you are done — and it is also the most flexible when it comes to engine choice: six of Sucrose's eight engines can render a GIF, so you can trade quality, memory, and feature set to suit your machine. This page covers what a Gif wallpaper is, the engines that render it, how to apply and tune one, and its limits.
 
-![GIF wallpaper example](.images/Gif.gif)
+![Gif wallpaper example](.images/Gif.gif)
 
 ## Contents
 
 - [What it is](#what-it-is)
 - [Engines for GIF](#engines-for-gif)
-- [How to apply a GIF wallpaper](#how-to-apply-a-gif-wallpaper)
+- [How to apply a Gif wallpaper](#how-to-apply-a-gif-wallpaper)
 - [Customization](#customization)
 - [Interactivity and performance](#interactivity-and-performance)
 - [Tips](#tips)
@@ -16,7 +16,7 @@ A **GIF wallpaper** (type value `0`, `Gif`) turns an animated `.gif` file into y
 
 ## What it is
 
-In the manifest, a GIF wallpaper has `"Type": 0` and a `Source` field that names the local `.gif` file inside the wallpaper folder. When you create one through the Portal, the source GIF is copied into the theme folder with an `s_` prefix (for example `s_loop.gif`).
+In the manifest, a Gif wallpaper has `"Type": 0` and a `Source` field that names the local `.gif` file inside the wallpaper folder. When you create one through the Portal, the source GIF is copied into the theme folder with an `s_` prefix (for example `s_loop.gif`).
 
 GIFs are rendered through one of two routes depending on the engine:
 
@@ -25,7 +25,7 @@ GIFs are rendered through one of two routes depending on the engine:
 
 ## Engines for GIF
 
-GIF is the type with the widest engine support. The default and the full allowed list:
+Gif is the type with the widest engine support. The default and the full allowed list:
 
 | Engine | Tech | Notes |
 |--------|------|-------|
@@ -44,16 +44,16 @@ Quick guidance:
 - Want a lightweight pure-WPF player with no native runtime? Use **Vexana** (local) or **Xavier** (local or remote).
 - Want CSS filters (blur, hue, sepia, etc.) and animation effects on the GIF? Use **WebView** or **CefSharp**.
 
-## How to apply a GIF wallpaper
+## How to apply a Gif wallpaper
 
 1. Open the Portal and go to **Library**.
-2. Import or select a GIF wallpaper (drag a `.gif` onto the Library, or use the [Create](Create-Step-By-Step) dialog). See [Managing Library](Managing-Library).
+2. Import or select a Gif wallpaper (drag a `.gif` onto the Library, or use the [Create](Create-Step-By-Step) dialog). See [Managing Library](Managing-Library).
 3. Right-click the card and choose **Use**. The selected GIF engine launches and the GIF appears behind your icons.
 4. (Optional) Switch the engine first in **Settings → Wallpaper** if you want a different renderer.
 
 ## Customization
 
-GIF wallpapers expose an adjustment panel that depends on the rendering engine:
+Gif wallpapers expose an adjustment panel that depends on the rendering engine:
 
 - **MpvPlayer** (`PropertiesType.MpvPlayer`): video-zoom (−5..5), saturation, hue, sharpen, brightness, contrast, scale-blur, gamma, speed (0.25–2.5), mute, subtitle toggle.
 - **VlcPlayer** (`PropertiesType.VlcPlayer`): saturation, hue, brightness, contrast, gamma (currently non-functional), speed, mute — the color filters apply only when Hardware Acceleration is on.
@@ -61,11 +61,11 @@ GIF wallpapers expose an adjustment panel that depends on the rendering engine:
 
 Open the panel from the Library card's **Customize** entry. Changes re-apply live without restarting the wallpaper. See [Customizing Wallpaper](Customizing-Wallpaper) and [Create Property Listener & Filters](Create-Property-Listener-Filters).
 
-![The Customize panel for a GIF wallpaper showing the MpvPlayer property sliders](.images/Type-Gif-1.png)
+![The Customize panel for a Gif wallpaper showing the MpvPlayer property sliders](.images/Type-Gif-1.png)
 
 ## Interactivity and performance
 
-- **Not interactive.** GIF wallpapers do not receive mouse or keyboard input.
+- **Not interactive.** Gif wallpapers do not receive mouse or keyboard input.
 - **No live data.** GIFs do not receive Sucrose's audio-reactive or system-status JavaScript callbacks — those are exclusive to the [Web](Type-Web) type. If you want an animation that reacts to sound, build a Web wallpaper instead.
 - **Resource cost** is low to medium. Hardware-accelerated MpvPlayer is the most efficient; the browser engines cost more because they spin up a Chromium process. Pause/Close behavior on lock, fullscreen, battery, etc. is governed by [Performance Rules](Performance-Rules).
 
@@ -82,4 +82,4 @@ Open the panel from the Library card's **Customize** entry. Changes re-apply liv
 - [Engine-MpvPlayer](Engine-MpvPlayer) — the default GIF engine
 - [Engine-Vexana](Engine-Vexana) and [Engine-Xavier](Engine-Xavier) — the pure-WPF GIF engines
 - [Engine-VlcPlayer](Engine-VlcPlayer) — the libVLC GIF/Video engine
-- [Create Step By Step](Create-Step-By-Step) — author a GIF wallpaper
+- [Create Step By Step](Create-Step-By-Step) — author a Gif wallpaper

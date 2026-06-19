@@ -1,14 +1,14 @@
-# URL Wallpapers
+# Url Wallpapers
 
-A **URL wallpaper** (type value `1`, `Url`) displays a remote web page — any `http`/`https` address — live on your desktop. Unlike a [Web](Type-Web) wallpaper (which is a local, self-contained HTML/JS theme you author), a URL wallpaper simply points a browser engine at an external website. It is the quickest way to put a live web page, a shader playground, an online clock, or your own hosted page behind your icons. This page explains what a URL wallpaper is, its engines, how to apply one, and its important caveats.
+A **Url wallpaper** (type value `1`, `Url`) displays a remote web page — any `http`/`https` address — live on your desktop. Unlike a [Web](Type-Web) wallpaper (which is a local, self-contained HTML/JS theme you author), a Url wallpaper simply points a browser engine at an external website. It is the quickest way to put a live web page, a shader playground, an online clock, or your own hosted page behind your icons. This page explains what a Url wallpaper is, its engines, how to apply one, and its important caveats.
 
-![URL wallpaper example](.images/Url.gif)
+![Url wallpaper example](.images/Url.gif)
 
 ## Contents
 
 - [What it is](#what-it-is)
 - [Engines for URL](#engines-for-url)
-- [How to apply a URL wallpaper](#how-to-apply-a-url-wallpaper)
+- [How to apply a Url wallpaper](#how-to-apply-a-url-wallpaper)
 - [Interactivity](#interactivity)
 - [Caveats](#caveats)
 - [Customization](#customization)
@@ -17,11 +17,11 @@ A **URL wallpaper** (type value `1`, `Url`) displays a remote web page — any `
 
 ## What it is
 
-In the manifest, a URL wallpaper has `"Type": 1` and a `Source` that is the **remote URL itself** (validated as a proper URL when you create it). Nothing is downloaded into a folder — the engine navigates a browser to that address each time the wallpaper runs.
+In the manifest, a Url wallpaper has `"Type": 1` and a `Source` that is the **remote URL itself** (validated as a proper URL when you create it). Nothing is downloaded into a folder — the engine navigates a browser to that address each time the wallpaper runs.
 
 ## Engines for URL
 
-URL wallpapers are served by a browser engine:
+Url wallpapers are served by a browser engine:
 
 | Engine | Tech | Notes |
 |--------|------|-------|
@@ -30,20 +30,20 @@ URL wallpapers are served by a browser engine:
 
 Change the engine in **Settings → Wallpaper** (the **UrlPlayer** selector in the Engines area). See [Choosing Engines](Choosing-Engines), [Engine-CefSharp](Engine-CefSharp), and [Engine-WebView](Engine-WebView).
 
-## How to apply a URL wallpaper
+## How to apply a Url wallpaper
 
 1. Open the Portal → **Library**.
-2. Create a URL wallpaper: in the [Create](Create-Step-By-Step) dialog choose the URL type and paste a valid `http`/`https` address. (You can also drop a `.url` shortcut into the Library — see [Managing Library](Managing-Library).)
+2. Create a Url wallpaper: in the [Create](Create-Step-By-Step) dialog choose the Url type and paste a valid `http`/`https` address. (You can also drop a `.url` shortcut into the Library — see [Managing Library](Managing-Library).)
 3. Right-click the card → **Use**.
 4. (Optional) Switch the engine first in **Settings → Wallpaper**.
 
 ## Interactivity
 
-Because URL wallpapers run inside a browser engine, mouse and keyboard input are forwarded into the page when the desktop is focused. Whether the page actually *responds* depends on the site — a static page just sits there; an interactive site (a game, a shader toy) can react to the cursor.
+Because Url wallpapers run inside a browser engine, mouse and keyboard input are forwarded into the page when the desktop is focused. Whether the page actually *responds* depends on the site — a static page just sits there; an interactive site (a game, a shader toy) can react to the cursor.
 
 ## Caveats
 
-URL wallpapers are convenient but come with real trade-offs:
+Url wallpapers are convenient but come with real trade-offs:
 
 - **No Sucrose live data.** Sucrose's audio-reactive and system-status callbacks are injected only into the local [Web](Type-Web) type. An external URL does **not** receive `SucroseAudioData` or the `Sucrose*Data` system objects. If you need audio reactivity or system stats, host your page as a Web wallpaper instead.
 - **Requires a network connection.** The page loads from the internet every time. If you are offline, or the site is down, the wallpaper will not display its content.
@@ -53,9 +53,9 @@ URL wallpapers are convenient but come with real trade-offs:
 
 ## Customization
 
-URL wallpapers use the browser engine, so the engine's Customize panel applies where relevant (the same CSS-style filter set as other browser-served types: scale/zoom, saturate, hue-rotate, brightness, contrast, blur, grayscale, sepia, invert, mirror, animation). Because the page is external, filters style the *rendered* page; you cannot inject custom controls into a site you don't own. See [Customizing Wallpaper](Customizing-Wallpaper).
+Url wallpapers use the browser engine, so the engine's Customize panel applies where relevant (the same CSS-style filter set as other browser-served types: scale/zoom, saturate, hue-rotate, brightness, contrast, blur, grayscale, sepia, invert, mirror, animation). Because the page is external, filters style the *rendered* page; you cannot inject custom controls into a site you don't own. See [Customizing Wallpaper](Customizing-Wallpaper).
 
-![A URL wallpaper showing a live external page on the desktop](.images/Type-Url-1.png)
+![A Url wallpaper showing a live external page on the desktop](.images/Type-Url-1.png)
 
 ## Tips
 
@@ -68,6 +68,6 @@ URL wallpapers use the browser engine, so the engine's Customize panel applies w
 
 - [Wallpaper Types](Wallpaper-Types) — all six types and the engine mapping
 - [Type-Web](Type-Web) — local interactive themes with live data
-- [Type-YouTube](Type-YouTube) — a specialized URL type for YouTube
+- [Type-YouTube](Type-YouTube) — a specialized Url type for YouTube
 - [Engine-CefSharp](Engine-CefSharp) and [Engine-WebView](Engine-WebView) — the browser engines
 - [Performance Rules](Performance-Rules) — automatic pause/close behavior

@@ -1,6 +1,6 @@
 # Welcome to the Sucrose Wiki
 
-**Sucrose** is a versatile, fully open-source wallpaper engine for Windows. It brings a wide range of interactive wallpapers to life on your desktop — GIF, Video, Web, URL, YouTube, and Application types — with light and dark themes, multi-monitor and all-resolution support, and a built-in Store for discovering community creations.
+**Sucrose** is a versatile, fully open-source wallpaper engine for Windows. It brings a wide range of interactive wallpapers to life on your desktop — Gif, Video, Web, Url, YouTube, and Application types — with light and dark themes, multi-monitor and all-resolution support, and a built-in Store for discovering community creations.
 
 Sucrose is completely free: no feature is paywalled. You can build media-responsive wallpapers with the **Sucrose Audio API**, surface live system status with the **Sucrose System API**, and turn any website into a wallpaper using the **CefSharp** and **WebView** engines. Create your own wallpapers simply or in detail, then share them with friends or publish them to the **Sucrose Store**. Under the hood, Sucrose optimizes CPU and GPU usage, auto-pauses wallpapers when fullscreen apps or games are running, and includes a power-saving mode for laptops on battery.
 
@@ -12,7 +12,7 @@ Sucrose is completely free: no feature is paywalled. You can build media-respons
 
 ## Feature Highlights
 
-- **Six wallpaper types** — GIF, Video, Web (HTML/JS), URL, YouTube, and Application, each backed by one or more render engines.
+- **Six wallpaper types** — Gif, Video, Web (HTML/JS), Url, YouTube, and Application, each backed by one or more render engines.
 - **Eight render engines** — MpvPlayer, WebView, CefSharp, Nebula, Vexana, Xavier, Aurora, and VlcPlayer, selectable per wallpaper type.
 - **Sucrose Audio API** — drive visuals from a live 128-band WASAPI loopback FFT spectrum plus now-playing metadata.
 - **Sucrose System API** — read processor, graphics, memory, network, battery, storage, motherboard, BIOS, and date data inside web wallpapers.
