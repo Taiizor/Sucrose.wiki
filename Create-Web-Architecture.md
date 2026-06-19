@@ -37,7 +37,7 @@ When you apply a Web wallpaper:
 2. The Live engine starts and, for a Web type, sets its source to your entry file (`Source` from the manifest, for example `Matrix.html`).
 3. Local web content is served by an internal **HTTP server** (`LocalHttpServer`) on `http://localhost:{port}/` and `http://127.0.0.1:{port}/`, where `{port}` is a free loopback port chosen automatically at startup. **Content is served over HTTP, not `file://`** — this matters because some browser security restrictions (modules, fetch, WebGL texture loads) behave differently under `file://`.
 
-GIF, Video, and YouTube types are loaded through generated HTML wrappers (`GifContent.html`, `VideoContent.html`, `YouTubeContent.html`); the `Url` type points the engine straight at the remote URL.
+Gif, Video, and YouTube types are loaded through generated HTML wrappers (`GifContent.html`, `VideoContent.html`, `YouTubeContent.html`); the `Url` type points the engine straight at the remote URL.
 
 ## Step 2: Properties applied on init
 

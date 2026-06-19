@@ -60,13 +60,13 @@ Everything under `Cache\` is regenerable — Sucrose recreates whatever it needs
 
 ## The GIF / web download cache
 
-GIF wallpapers loaded from a URL are cached by the `Sucrose.XamlAnimatedGif` library (`UriLoader`):
+Gif wallpapers loaded from a URL are cached by the `Sucrose.XamlAnimatedGif` library (`UriLoader`):
 
 - The library's **default** download cache location is `Path.GetTempPath()`, but the Portal **repoints it** to `%AppData%\Sucrose\Cache\Store\Temporary`.
 - **Cache file names are SHA1 hashes of the source URL** (so the same URL maps to the same cache file).
 - The default **cache expiry is 30 days** — entries older than that are re-downloaded.
 
-This means a remote GIF wallpaper does not re-download on every restart; it is served from the SHA1-named cache file until it expires. Clearing `Store\Temporary\` forces a fresh download on next use.
+This means a remote Gif wallpaper does not re-download on every restart; it is served from the SHA1-named cache file until it expires. Clearing `Store\Temporary\` forces a fresh download on next use.
 
 ## Engine working folders
 

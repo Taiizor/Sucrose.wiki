@@ -78,7 +78,7 @@ Because `val` is the whole control model, the useful fields depend on the contro
 
 ## Built-in visual filter keys
 
-Sucrose ships generated HTML wrappers for GIF, Video, and YouTube wallpapers (`GifContent.html`, `VideoContent.html`, `YouTubeContent.html`). Their built-in `SucrosePropertyListener` already recognizes a standard set of visual filter keys. If you author your own Web wallpaper, you can **reuse these same key names** so your customization controls feel consistent with the built-in types — and so the values map cleanly onto CSS filters.
+Sucrose ships generated HTML wrappers for Gif, Video, and YouTube wallpapers (`GifContent.html`, `VideoContent.html`, `YouTubeContent.html`). Their built-in `SucrosePropertyListener` already recognizes a standard set of visual filter keys. If you author your own Web wallpaper, you can **reuse these same key names** so your customization controls feel consistent with the built-in types — and so the values map cleanly onto CSS filters.
 
 Recognized built-in filter keys:
 
@@ -180,7 +180,7 @@ function SucrosePropertyListener(name, val) {
 - **`mirror` and `animation` are dropdowns whose `val.value` is a numeric 0-based index** into the member list, not a string — index into the same member arrays the built-in wrappers use (mirror: `Flat`/`Vertical`/`Horizontal`/`VerticalHorizontal`; animation: `Flat`/`Flip`/`Pulse`/`Shake`/`Bounce`/`Wiggle`). The member name is also available as `val.valuetext`.
 - **Match the StretchMode mapping** so the Portal's stretch control works as users expect.
 - **Your handler is called repeatedly** (on load and on every change, including live re-application) — keep it fast and side-effect-safe.
-- **Properties are delivered by browser engines only.** GIF/Video/YouTube get them through the built-in wrappers; native Application wallpapers do not receive the JS bridge. See [Choosing Engines](Choosing-Engines).
+- **Properties are delivered by browser engines only.** Gif/Video/YouTube get them through the built-in wrappers; native Application wallpapers do not receive the JS bridge. See [Choosing Engines](Choosing-Engines).
 
 ## See also
 

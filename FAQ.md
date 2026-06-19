@@ -85,7 +85,7 @@ An engine is one of eight separate renderer processes that draws a wallpaper: `M
 Gif and Video default to **MpvPlayer**; Url, Web, and YouTube default to **CefSharp**; Application uses **Aurora**. You can change the per-type engine on the Wallpaper settings page. See [Choosing-Engines](Choosing-Engines) and [Settings-Wallpaper](Settings-Wallpaper).
 
 ### Why is my web wallpaper not reacting to audio?
-Audio-reactive and system-status data is only injected into **Web**-type wallpapers rendered by **WebView** or **CefSharp**. Video, GIF, and Application engines do not receive system data. The wallpaper must also declare the hook (e.g. `SystemAudio`) in its `SucroseCompatible.json`. See [Create-Audio-API](Create-Audio-API) and [Troubleshooting-Common](Troubleshooting-Common).
+Audio-reactive and system-status data is only injected into **Web**-type wallpapers rendered by **WebView** or **CefSharp**. Video, Gif, and Application engines do not receive system data. The wallpaper must also declare the hook (e.g. `SystemAudio`) in its `SucroseCompatible.json`. See [Create-Audio-API](Create-Audio-API) and [Troubleshooting-Common](Troubleshooting-Common).
 
 ### Can I run a game or external app as my wallpaper?
 Yes, with the **Application** type and the **Aurora** engine, which embeds one instance of the program per monitor. It accepts `Arguments` but rejects URLs. See [Type-Application](Type-Application) and [Engine-Aurora](Engine-Aurora).
