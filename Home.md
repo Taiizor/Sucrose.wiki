@@ -55,4 +55,4 @@ This wiki is organized into 11 sections. Start with the one that matches what yo
 - **Discussions** — <https://github.com/Taiizor/Sucrose/discussions>
 - **Discord** — <https://discord.gg/nxG977byXb>
 - **Store** — <https://github.com/Taiizor/Store>
-- **Website** — <https://sucrose.soferity.com>
+- **Website** — <https://taiizor.github.io/Sucrose>

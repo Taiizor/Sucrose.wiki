@@ -133,7 +133,7 @@ If GitHub is blocked or slow, the same per-architecture installer is mirrored at
 | Mirror | URL pattern |
 |--------|-------------|
 | **SourceForge** | `https://sourceforge.net/projects/sucrose/files/v<version>/Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe/download?use_mirror=autoselect` |
-| **Official Website (Soferity)** | `https://sucrose.soferity.com/Release/v<version>/Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe` |
+| **Soferity (official download server)** | `https://sucrose.soferity.com/Release/v<version>/Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe` |
 | **GitHub Pages site** | `https://taiizor.github.io/Sucrose` |
 
 ---

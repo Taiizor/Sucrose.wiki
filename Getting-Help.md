@@ -21,7 +21,7 @@ If the wiki didn't answer your question, here is where to ask, and how to ask so
 | **GitHub Discussions** | Questions, ideas, "how do I…", general help | `https://github.com/Taiizor/Sucrose/discussions` |
 | **Discord** | Real-time community chat and support | Linked from the project README / `_Footer` |
 | **The Store** | Finding and reporting community wallpapers | In-app Store (see [Using-Store](Using-Store)) |
-| **Official website** | Downloads, news, mirrors | `https://sucrose.soferity.com` and `https://taiizor.github.io/Sucrose` |
+| **Official website** | News, downloads, mirrors | `https://taiizor.github.io/Sucrose` (Soferity download/API backend: `https://sucrose.soferity.com`) |
 
 Notes:
 
