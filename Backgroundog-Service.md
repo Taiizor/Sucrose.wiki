@@ -102,14 +102,14 @@ Perfomance-counter collection is gated by the `PerformanceCounter` setting (defa
 The audio spectrum is produced by `Extension/AudioVisualizer.cs` and only runs when `AudioRequired` is on.
 
 - **Capture:** `NAudio.Wave.WasapiLoopbackCapture` records the system output ("what you hear"). The class implements `IMMNotificationClient` and recreates the capture when the default render device changes (`OnDefaultDeviceChanged` for `DataFlow.Render`).
-- **Pipeline** per `DataAvailable` buffer:
-  1. Wrap in a `WaveBuffer`, taking length `FloatBuffer.Length / 8`.
-  2. Build a `Complex[]` and run an **FFT** via `MathNet.Numerics.IntegralTransforms.Fourier.Forward` (`FourierOptions.Default`).
-  3. Keep the last `VerticalSmoothness = 2` FFT frames; produce `MaxSample = 128` output bins.
-  4. Smooth with `HorizontalSmoothness = 1` plus a multi-frame average → a `double[128]` magnitude array.
-  5. Fire `AudioDataAvailable`, storing the array into `AudioData.Data`.
+- **Pipeline** (the ring buffer is fed on every `DataAvailable` callback; the FFT + emit are throttled to ~60 Hz, i.e. once every `EmitIntervalMs = 16` ms):
+  1. De-interleave the captured samples into per-channel **left/right ring buffers** of fixed size `FftSize = 4096`, decoupled from the WASAPI callback buffer size so the bin→frequency mapping stays deterministic. Sample reads are format-robust (float32 / PCM16 / PCM32).
+  2. Apply a **Hann window** and run **two FFTs** (left and right) via `MathNet.Numerics.IntegralTransforms.Fourier.Forward` with `FourierOptions.NoScaling` (keeps the magnitude scale deterministic for the full-scale reference).
+  3. Collapse each FFT into **`MaxSample = 128` logarithmic frequency bands** spanning **20 Hz – 16 kHz** (peak magnitude per band), computed for mono, left, and right. Mono = `|(L + R) / 2|`.
+  4. In `Finalize`: normalise each band to **`[0, 1]`** (linear magnitude × high-frequency tilt ÷ full-scale reference × `LinearGain = 2.5`, minus `NoiseFloor = 0.01`, then clamped), apply **asymmetric attack/decay smoothing** (`AttackSpeed = 0.35` fast rise, `ReleaseSpeed = 0.06` slow fall) per bin, then **neighbour-bin smoothing** (`HorizontalSmoothness = 1`) → a `double[128]` array per channel.
+  5. Fire `AudioDataAvailable`, storing the three arrays into `AudioData.Data` (mono), `AudioData.DataLeft`, and `AudioData.DataRight`.
 
-The result is the 128-sample spectrum exposed to web wallpapers as `Audio.Data` — `Data[0]` is approximately the bass band, and an all-zero array means silence. Libraries: **NAudio**, **MathNet.Numerics**. See [Audio API](Create-Audio-API) for the JavaScript side.
+The result is the 128-sample mono spectrum exposed to web wallpapers as `Audio.Data`, with the per-channel `Audio.DataLeft` / `Audio.DataRight` alongside it. All three are 128 bins logarithmically mapped across 20 Hz – 16 kHz, each normalised to `[0, 1]`; `Data[0]` is the lowest (bass) band and an all-zero array means silence. A high-frequency tilt (+2 dB/octave) keeps treble content visible against music's natural roll-off. Libraries: **NAudio**, **MathNet.Numerics**. See [Audio API](Create-Audio-API) for the JavaScript side.
 
 ## Now-playing metadata
 
@@ -155,7 +155,7 @@ The 10 JObjects (`Pipe.Interface.Backgroundog`) are: `Bios, Date, Audio, Memory,
 |---|---|
 | **Bios** | `Name, State, Caption, Version, Description, ReleaseDate, Manufacturer, SerialNumber, CurrentLanguage` |
 | **Date** | `Day, Hour, Year, Month, State, Minute, Second, Kind, DayOfYear, Millisecond, DayOfWeek` |
-| **Audio** | `State, Title, Artist, Subtitle, AlbumTitle, Data, AlbumArtist, SourceAppId, TrackNumber, MediaType, PlaybackRate, PropsValid, RepeatMode, ShuffleEnabled, PlaybackMode, AlbumTrackCount, ThumbnailString, PlaybackState, EndTime, Position, StartTime, LastPlayingFileTime, PositionSetFileTime, MaxSeekTime, MinSeekTime` |
+| **Audio** | `State, Title, Artist, Subtitle, AlbumTitle, Data, DataLeft, DataRight, AlbumArtist, SourceAppId, TrackNumber, MediaType, PlaybackRate, PropsValid, RepeatMode, ShuffleEnabled, PlaybackMode, AlbumTrackCount, ThumbnailString, PlaybackState, EndTime, Position, StartTime, LastPlayingFileTime, PositionSetFileTime, MaxSeekTime, MinSeekTime` |
 | **Memory** | `Name, State, MemoryLoad, MemoryUsed, VirtualName, MemoryAvailable, VirtualMemoryLoad, VirtualMemoryUsed, VirtualMemoryAvailable` |
 | **Battery** | `Name, State, Status, Chemistry, SavingMode, BatteryFlag, Description, LifePercent, SaverStatus, FullLifetime, ACPowerStatus, DesignVoltage, LifeRemaining, ChargeStatus, BatteryLifeTime, PowerPlanType, EstimatedRunTime, EnergySaverType, PowerLineStatus, BatteryLifePercent, BatteryFullLifeTime, EstimatedChargeRemaining` |
 | **Graphic** | `Max, Min, Now, Name, State, Manufacturer` |
@@ -164,7 +164,7 @@ The 10 JObjects (`Pipe.Interface.Backgroundog`) are: `Bios, Date, Audio, Memory,
 | **Processor** | `Max, Min, Now, Core, Name, Type, Cores, State, Thread, CoresMax, CoresMin, CoresNow, ProcessorCount` |
 | **Motherboard** | `Name, State, Product, Version, Manufacturer` |
 
-Every object carries a `State` boolean indicating whether its data is valid for the current tick. The `Audio.Data` field is the 128-sample FFT spectrum described above. For the JavaScript-side shape of these objects, see [System API](Create-System-API) and [Audio API](Create-Audio-API).
+Every object carries a `State` boolean indicating whether its data is valid for the current tick. The `Audio.Data` field is the 128-sample mono FFT spectrum described above; `Audio.DataLeft` / `Audio.DataRight` are the per-channel spectra (same 128-value `[0, 1]` shape). For the JavaScript-side shape of these objects, see [System API](Create-System-API) and [Audio API](Create-Audio-API).
 
 ## Settings
 

@@ -53,7 +53,7 @@ Independently of properties, the **Backgroundog** service runs a periodic timer.
 2. Builds a single `Backgroundog` payload object (ten nullable JSON sub-objects) and serializes it to JSON.
 3. Sends it to the engine over the active transport — exactly one of **Pipe**, **Signal**, or **Transmission** (see below). The producer (Backgroundog) is the client; the engine is the server.
 
-Audio specifically comes from WASAPI loopback capture run through an FFT, producing the `Data` magnitude spectrum (`MaxSample = 128` samples) used by visualizers — see [Create Audio API](Create-Audio-API). Hardware and media-session info is polled by the same service — see [Backgroundog Service](Backgroundog-Service).
+Audio specifically comes from WASAPI loopback capture run through an FFT, producing the mono `Data` magnitude spectrum plus the per-channel `DataLeft` / `DataRight` — each `MaxSample = 128` samples normalised to `[0, 1]` (log-spaced 20 Hz–16 kHz) and used by visualizers — see [Create Audio API](Create-Audio-API). Hardware and media-session info is polled by the same service — see [Backgroundog Service](Backgroundog-Service).
 
 ## Step 4: ExecuteScriptAsync into the page
 
@@ -61,8 +61,8 @@ On the engine side, the transport's handler receives the JSON, deserializes it b
 
 ```js
 // You declared: "SystemAudio": "SucroseAudioData({0});"
-// The engine runs: SucroseAudioData({ "Data":[...], "Title":"...", ... });
-window.SucroseAudioData = function (obj) { spectrum = obj.Data; };
+// The engine runs: SucroseAudioData({ "Data":[...], "DataLeft":[...], "DataRight":[...], "Title":"...", ... });
+window.SucroseAudioData = function (obj) { spectrum = obj.Data; /* obj.DataLeft / obj.DataRight = per-channel */ };
 ```
 
 If a hook string is empty (or you never declared it), the engine does not fire it — so you only pay for the data categories you request.

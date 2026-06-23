@@ -71,7 +71,7 @@ Web wallpapers are interactive. The browser engines (WebView and CefSharp) refer
 
 This is the defining capability of the Web type. A web wallpaper declares which live-data hooks it wants in a `SucroseCompatible.json` file — a flat map of JS-call templates. When a hook is present, Sucrose pushes that data into your page:
 
-- **Audio** — `SucroseAudioData(obj)`. `obj.Data` is the FFT magnitude spectrum (128 samples from WASAPI loopback capture); `obj.Data[0]` is the lowest band (bass), and an all-zero array means silence. The same object also carries now-playing media-session metadata (title, artist, playback state, etc.). See [Create Audio API](Create-Audio-API).
+- **Audio** — `SucroseAudioData(obj)`. `obj.Data` is the mono FFT magnitude spectrum — 128 samples, each normalised to `[0, 1]`, mapped logarithmically from ~20 Hz to ~16 kHz, captured from WASAPI loopback. `obj.DataLeft` and `obj.DataRight` carry the per-channel left/right spectra (same shape). `obj.Data[0]` is the lowest band (bass), and an all-zero array means silence. The same object also carries now-playing media-session metadata (title, artist, playback state, etc.). See [Create Audio API](Create-Audio-API).
 - **System status** — `SucroseProcessorData`, `SucroseGraphicData`, `SucroseMemoryData`, `SucroseNetworkData`, `SucroseBatteryData`, `SucroseStorageData`, `SucroseMotherboardData`, `SucroseBiosData`, and `SucroseDateData`. Each object carries a `State` validity boolean and the relevant readings. See [Create System API](Create-System-API).
 
 Minimal example (feature-detecting Wallpaper Engine / Lively first, then Sucrose):

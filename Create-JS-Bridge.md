@@ -77,7 +77,7 @@ All keys are optional strings; include only the ones you need.
 | `ShuffleMode` | shuffle state | `SucroseShuffleMode({0});` |
 | `StretchMode` | `None`/`Fill`/`Uniform`/`UniformToFill` | `SucroseStretchMode({0});` |
 | `VolumeLevel` | volume level | `SucroseVolumeLevel({0});` |
-| `SystemAudio` | Audio object (incl. FFT `Data` array) | `SucroseAudioData({0});` |
+| `SystemAudio` | Audio object (incl. FFT `Data`, `DataLeft`, `DataRight` spectra) | `SucroseAudioData({0});` |
 | `SystemBios` | Bios object | `SucroseBiosData({0});` |
 | `SystemDate` | Date object | `SucroseDateData({0});` |
 | `SystemMemory` | Memory object | `SucroseMemoryData({0});` |

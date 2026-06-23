@@ -35,7 +35,7 @@ The UA string is overridable by the user via the `UserAgent` general setting, bu
 
 ## Audio compatibility
 
-Wallpaper Engine and Lively expose `window.wallpaperRegisterAudioListener(callback)`, which calls your callback with an audio array. Sucrose instead calls a function you define — conventionally `SucroseAudioData(obj)` — where `obj.Data` is the FFT magnitude spectrum (128 samples; `Data[0]` ≈ bass; an all-zero array means silence). The portable pattern (taken from the Neo Matrix Showcase wallpaper) is:
+Wallpaper Engine and Lively expose `window.wallpaperRegisterAudioListener(callback)`, which calls your callback with an audio array. Sucrose instead calls a function you define — conventionally `SucroseAudioData(obj)` — where `obj.Data` is the mono FFT magnitude spectrum (128 samples normalised to `[0, 1]`; `Data[0]` ≈ bass; an all-zero array means silence), with `obj.DataLeft` / `obj.DataRight` carrying the per-channel spectra. The portable pattern (taken from the Neo Matrix Showcase wallpaper) is:
 
 ```js
 let frequencyArray = [];
@@ -55,7 +55,7 @@ After this, the rest of your visualizer reads `frequencyArray` and does not care
 { "SystemAudio": "SucroseAudioData({0});" }
 ```
 
-Note one difference to handle: Wallpaper Engine's audio array and Sucrose's `obj.Data` may differ in length and scaling, so normalize before visualizing. See [Create Audio API](Create-Audio-API) for the full `SucroseAudioData` payload (the `obj` also carries now-playing metadata beyond `Data`).
+Note one difference to handle: Wallpaper Engine's audio array may differ in length and scaling from Sucrose's. Sucrose already normalises `obj.Data`, `obj.DataLeft`, and `obj.DataRight` to `[0, 1]`, so rescale only if your visualizer expects a different range. See [Create Audio API](Create-Audio-API) for the full `SucroseAudioData` payload (the `obj` also carries now-playing metadata beyond `Data`).
 
 ## Property compatibility
 
@@ -125,7 +125,7 @@ This page runs unchanged in Wallpaper Engine, Lively, and Sucrose.
 2. **Add a `SucroseCompatible.json`** declaring the hooks you need (`SystemAudio`, the `System*` keys you read). Without it, Sucrose pushes no live data. See [Create JS Bridge](Create-JS-Bridge).
 3. **Keep the Wallpaper Engine hooks** and add the Sucrose fallbacks as shown above. Do not remove the originals — feature detection means the same file still works elsewhere.
 4. **Translate your property schema** into `SucroseProperties.json`. Where possible, reuse the built-in filter key names (`blur`, `saturate`, `brightness`, …) so behavior matches Sucrose's built-in wrappers. See [Create Property Listener Filters](Create-Property-Listener-Filters).
-5. **Normalize audio data** — Sucrose's `obj.Data` is 128 FFT samples and may scale differently than Wallpaper Engine's array.
+5. **Normalize audio data** — Sucrose's `obj.Data` is 128 FFT samples already normalised to `[0, 1]` (stereo also available via `obj.DataLeft` / `obj.DataRight`); Wallpaper Engine's array may scale differently, so adapt accordingly.
 6. **Serve-over-HTTP** — Sucrose serves your page from `http://localhost:{port}/`, not `file://`; verify relative paths, modules, and WebGL texture loads work. See [Create Web Architecture](Create-Web-Architecture).
 7. **Test on a browser engine** — only WebView/CefSharp deliver the JS bridge. See [Choosing Engines](Choosing-Engines).
 

@@ -7,6 +7,7 @@
 - [Enabling the audio feed](#enabling-the-audio-feed)
 - [Subscribing in JavaScript](#subscribing-in-javascript)
 - [The FFT spectrum (`obj.Data`)](#the-fft-spectrum-objdata)
+- [Stereo channels (`obj.DataLeft` / `obj.DataRight`)](#stereo-channels-objdataleft--objdataright)
 - [Now‑playing metadata fields](#now-playing-metadata-fields)
 - [Timing fields](#timing-fields)
 - [Visualizer example](#visualizer-example)
@@ -30,7 +31,8 @@ Define a global function whose name matches the template you put in `SucroseComp
 ```js
 if (navigator.userAgent.startsWith("Sucrose")) {
   window.SucroseAudioData = function (obj) {
-    // obj.Data is the FFT magnitude spectrum
+    // obj.Data is the mono FFT spectrum, normalised to [0, 1] (mono = average of left/right)
+    // obj.DataLeft / obj.DataRight are the per-channel spectra (each 128 values in [0, 1])
     // obj also carries now-playing metadata (Title, Artist, ...)
     visualize(obj.Data);
   };
@@ -43,9 +45,9 @@ For a Lively / Wallpaper Engine fallback, feature‑detect `window.wallpaperRegi
 
 The most important field is `obj.Data`:
 
-- It is a **number array — the FFT magnitude spectrum** — and it is the field used for visualization.
+- It is a **number array of the FFT magnitude spectrum, normalised to `[0, 1]`** — linear magnitudes (not logarithmic dB), clamped to that range — and it is the field used for visualization.
 - Its length is governed by `MaxSample = 128`, so expect **128 samples**.
-- `obj.Data[0]` is the **lowest band / bass**; higher indices are higher frequencies.
+- `obj.Data[0]` is the **lowest band (bass, ~20 Hz)**; higher indices are higher frequencies up to **~16 kHz** (the full audible range). The 128 bins use a **logarithmic (perceptual) scale**, not linear — so the same frequency span is spread across all bins.
 - **Silence** produces all‑zero (or near‑zero) values. Showcase wallpapers commonly treat `obj.Data[0] === 0` as silence and skip animation.
 
 A simple bass reading sums the low bins:
@@ -57,6 +59,18 @@ function bassLevel(data) {
   return sum;
 }
 ```
+
+## Stereo channels (`obj.DataLeft` / `obj.DataRight`)
+
+Alongside the mono spectrum, the audio object carries the two **per‑channel** spectra:
+
+| Field | Meaning |
+|-------|---------|
+| `obj.Data` | **Mono** spectrum — the average of the two channels, `(L + R) / 2`. Use this for a single visualizer. |
+| `obj.DataLeft` | **Left**-channel spectrum. |
+| `obj.DataRight` | **Right**-channel spectrum. |
+
+All three share the same shape — **128 values in `[0, 1]`**, on the same logarithmic 20 Hz–16 kHz scale. `obj.DataLeft` / `obj.DataRight` let you build stereo visualizers (for example, mirrored left/right bars); on mono sources both channels carry the same data.
 
 ## Now‑playing metadata fields
 

@@ -122,7 +122,7 @@ The callbacks the engine invokes inside a Web wallpaper (WebView/CefSharp only).
 
 | Callback / token | Definition |
 |------------------|------------|
-| **`SucroseAudioData(obj)`** | Audio callback: `obj.Data` is a 128-sample FFT spectrum (WASAPI loopback; `Data[0]`≈bass; all-zero = silence) plus now-playing metadata. See [Create-Audio-API](Create-Audio-API). |
+| **`SucroseAudioData(obj)`** | Audio callback: `obj.Data` is the mono 128-sample spectrum, normalised to `[0, 1]` and mapped logarithmically over 20 Hz–16 kHz (WASAPI loopback; `Data[0]`≈bass; all-zero = silence); `obj.DataLeft` / `obj.DataRight` are the per-channel spectra. Plus now-playing metadata. See [Create-Audio-API](Create-Audio-API). |
 | **`SucroseProcessorData` / `SucroseGraphicData` / `SucroseMemoryData` / `SucroseNetworkData` / `SucroseBatteryData` / `SucroseStorageData` / `SucroseMotherboardData` / `SucroseBiosData` / `SucroseDateData`** | System-status callbacks; each payload includes a `State` validity boolean. See [Create-System-API](Create-System-API). |
 | **`SucrosePropertyListener(name, value)`** | Called when a customization control changes, to live-update the wallpaper. See [Create-Property-Listener-Filters](Create-Property-Listener-Filters). |
 | **Playback wrappers** | `SucrosePlay`, `SucrosePause`, `SucrosePlayPause`, `SucroseLoopMode`, `SucroseShuffleMode`, `SucroseStretchMode`, `SucroseSpeedRate`. See [Create-Property-Listener-Filters](Create-Property-Listener-Filters). |
