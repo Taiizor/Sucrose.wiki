@@ -109,7 +109,8 @@ A wallpaper is a folder containing these canonical files.
 | **`SucroseInfo.json`** | The required descriptor (Title, Author, Type, Source, Tags, etc.). See [Create-Package-Format](Create-Package-Format). |
 | **`SucroseProperties.json`** | Optional customization-control definitions (sliders, checkboxes, color pickers, …). See [Create-Customization-Controls](Create-Customization-Controls). |
 | **`SucroseCompatible.json`** | Optional JS-bridge hook declaration (which data callbacks the wallpaper wants). See [Create-JS-Bridge](Create-JS-Bridge). |
-| **`SucroseStore.json`** | Optional Store-related metadata. See [Create-Overview](Create-Overview). |
+| **`SucroseStore.json`** | Empty marker written into a wallpaper installed from the in-app Store; blocks re-publishing. See [Create-Overview](Create-Overview). |
+| **`SucrosePremium.json`** | Present in a wallpaper purchased from the Premium (paid) Store; blocks re-publishing **and** exporting. Unlike `SucroseStore.json`, it is not empty. See [Create-Sharing-Publishing](Create-Sharing-Publishing). |
 | **`Store.json` / `Pattern.json`** | The downloaded Store catalog and search index, cached under `%AppData%\Sucrose\Cache\Store`. See [Using-Store](Using-Store). |
 | **`MpvPlayer.config` / `uMpvPlayer.config`** | MpvPlayer's generated config and optional user override. See [Engine-MpvPlayer](Engine-MpvPlayer). |
 | **`Hashes.json`** | The installer's per-architecture MD5 integrity manifest. See [Bundle-Installer-Internals](Bundle-Installer-Internals). |

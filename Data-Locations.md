@@ -110,7 +110,8 @@ These canonical file names (from `Sucrose.Memory.Manage.Readonly.Content`) appea
 | `SucroseInfo.json` | Wallpaper package manifest (required). See [Create-Package-Format](Create-Package-Format). |
 | `SucroseProperties.json` | Customization control definitions / saved values. See [Create-Customization-Controls](Create-Customization-Controls). |
 | `SucroseCompatible.json` | JS bridge hook/template definitions. See [Create-JS-Bridge](Create-JS-Bridge). |
-| `SucroseStore.json` | Store metadata sidecar. |
+| `SucroseStore.json` | Empty marker flagging a Store-installed wallpaper (blocks re-publishing). |
+| `SucrosePremium.json` | Present in a wallpaper bought from the Premium (paid) Store; blocks re-publishing and exporting. Unlike `SucroseStore.json`, it carries content. |
 | `Store.json` | Store catalog snapshot (in `Cache\Store\`). |
 | `Pattern.json` | Store pattern data (in `Cache\Store\`). |
 | `MpvPlayer.config` / `uMpvPlayer.config` | Default and user-override mpv configuration. See [Engine-MpvPlayer](Engine-MpvPlayer). |

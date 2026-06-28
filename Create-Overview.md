@@ -24,7 +24,8 @@ flowchart TB
       Info["SucroseInfo.json — REQUIRED manifest"]:::req
       Props["SucroseProperties.json — optional controls"]
       Compat["SucroseCompatible.json — optional live-data hooks"]
-      Store["SucroseStore.json — optional store metadata"]
+      Store["SucroseStore.json — empty marker for Store installs"]
+      Premium["SucrosePremium.json — present in paid-store themes"]
       Thumb["Thumbnail + Preview images"]
       Lic["License.txt (optional)"]
       Src["source files: .gif / .html + js/css / video / .exe"]
@@ -54,13 +55,14 @@ Each type is rendered by a separate **Live engine process**, and the type → en
 | `SucroseInfo.json` | **Required** | The manifest: title, author, type, source, thumbnail/preview, tags, etc. See [Create Package Format](Create-Package-Format). |
 | `SucroseProperties.json` | Optional | Defines the user‑adjustable controls Sucrose renders in the "Customize" panel and the JS callback used to push changes into the wallpaper. See [Create Customization Controls](Create-Customization-Controls). |
 | `SucroseCompatible.json` | Optional | Opts the wallpaper into receiving live audio/system data and engine‑state changes via JS templates. See [Create JS Bridge](Create-JS-Bridge), [Create Audio API](Create-Audio-API), and [Create System API](Create-System-API). |
-| `SucroseStore.json` | Optional | Store metadata (used by the publishing pipeline). See [Create Sharing Publishing](Create-Sharing-Publishing). |
+| `SucroseStore.json` | Optional | Empty marker written into a wallpaper that was installed from the in‑app Store; it blocks re‑publishing. See [Create Sharing Publishing](Create-Sharing-Publishing). |
+| `SucrosePremium.json` | Optional | Present in a wallpaper **bought from the Premium (paid) Store**. It blocks both **re‑publishing and exporting**. Unlike the empty `SucroseStore.json` marker, this file carries content (licensing/purchase data). See [Create Sharing Publishing](Create-Sharing-Publishing). |
 | `Thumbnail.jpg` (or `t_*.jpg`) | Recommended | Small static preview image; its file name goes in the `Thumbnail` field. |
 | `Preview.gif` (or `p_*.gif`) | Recommended | Animated preview; its file name goes in the `Preview` field. |
 | `License.txt` | Optional | License text referenced by the `License` field. |
 | `<source files>` | Depends on type | The actual `.gif` / `.html` + JS/CSS / video / `.exe`, etc. |
 
-The canonical file names are fixed constants in the codebase (`SucroseInfo.json`, `SucroseStore.json`, `SucroseCompatible.json`, `SucroseProperties.json`). Browser engines also generate internal HTML wrappers you do **not** author (`GifContent.html`, `ImageContent.html`, `VideoContent.html`, `YouTubeContent.html`), and MpvPlayer reads `MpvPlayer.config` plus an optional user override `uMpvPlayer.config`.
+The canonical file names are fixed constants in the codebase (`SucroseInfo.json`, `SucroseStore.json`, `SucrosePremium.json`, `SucroseCompatible.json`, `SucroseProperties.json`). Browser engines also generate internal HTML wrappers you do **not** author (`GifContent.html`, `ImageContent.html`, `VideoContent.html`, `YouTubeContent.html`), and MpvPlayer reads `MpvPlayer.config` plus an optional user override `uMpvPlayer.config`.
 
 > 📷 **Screenshot needed:** A wallpaper folder open in File Explorer showing `SucroseInfo.json`, `SucroseProperties.json`, an HTML source file, and thumbnail/preview images.
 

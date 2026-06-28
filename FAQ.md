@@ -95,7 +95,7 @@ Yes, with the **Application** type and the **Aurora** engine, which embeds one i
 ## Creating wallpapers
 
 ### What is the file format of a Sucrose wallpaper?
-A wallpaper is a **folder** containing a `SucroseInfo.json` descriptor, plus optional siblings `SucroseProperties.json` (customization controls), `SucroseCompatible.json` (the JS data bridge), and `SucroseStore.json`. See [Create-Overview](Create-Overview) and [Create-Package-Format](Create-Package-Format).
+A wallpaper is a **folder** containing a `SucroseInfo.json` descriptor, plus optional siblings `SucroseProperties.json` (customization controls), `SucroseCompatible.json` (the JS data bridge), `SucroseStore.json` (an empty marker on Store-installed wallpapers), and `SucrosePremium.json` (present in wallpapers bought from the Premium Store). See [Create-Overview](Create-Overview) and [Create-Package-Format](Create-Package-Format).
 
 ### How do I add sliders/checkboxes that users can tweak?
 Define them in `SucroseProperties.json` and respond to the `SucrosePropertyListener(name, value)` callback in your wallpaper. See [Create-Customization-Controls](Create-Customization-Controls) and [Create-Property-Listener-Filters](Create-Property-Listener-Filters).

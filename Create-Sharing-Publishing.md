@@ -22,7 +22,7 @@ Once your wallpaper works, you can share it two ways: **export** it to a portabl
 | **Export** | ThemeShare → Export | A portable `.zip` saved to disk (default to Desktop) | Local; no network |
 | **Publish** | ThemeShare → Publish | Uploaded to the Store for everyone | **Soferity only** |
 
-Open both from a Library card's **Share** action (see [Managing Library](Managing-Library)). A wallpaper that came from the Store is marked with a `SucroseStore.json` file and **cannot be re-published**.
+Open both from a Library card's **Share** action (see [Managing Library](Managing-Library)). A wallpaper that came from the Store is marked with an (empty) `SucroseStore.json` file and **cannot be re-published**. A wallpaper bought from the **Premium (paid) Store** carries a `SucrosePremium.json` file and can be **neither re-published nor exported**.
 
 ## Export to a .zip
 
@@ -33,6 +33,8 @@ The Export action compresses your whole wallpaper folder into a single `.zip`:
 3. Sucrose compresses the folder using the smallest-size compression level, writing all files at the **root** of the archive (no extra nesting folder).
 
 The resulting `.zip` is the shareable package format: anyone can import it back into their Library by dropping it on the Portal (see [Managing Library](Managing-Library)). The same archive is what the publish flow uploads.
+
+> **Premium-store wallpapers cannot be exported.** If the folder contains a `SucrosePremium.json` marker (it was bought from the Premium Store), the Export action is refused with a warning — this protects paid content from being redistributed as a `.zip`.
 
 ## The .zip package contract
 
@@ -73,6 +75,7 @@ Stay within these when authoring (see [Create Step By Step](Create-Step-By-Step)
 Publishing uploads your `.zip` to the **Soferity** Store backend so other users can find and install it. From the Library card choose **Share** → **Publish**. Before anything uploads, Sucrose:
 
 - **Blocks Store-sourced wallpapers.** If the wallpaper has a `SucroseStore.json` marker (it came from the Store), publishing is refused with an "Already" warning.
+- **Blocks Premium-store wallpapers.** If the wallpaper has a `SucrosePremium.json` marker (it was bought from the Premium Store), publishing is refused with a warning. (These wallpapers also cannot be exported.)
 - **Requires connectivity** and downloads the catalog to populate a **Category** combo box (categories sorted by their localized names) so you can pick where your wallpaper goes.
 
 ## The publish pipeline
@@ -121,6 +124,7 @@ If you find a Store wallpaper that violates the rules, the **ThemeReport** dialo
 ## Tips and gotchas
 
 - **You cannot re-publish a Store wallpaper** — the `SucroseStore.json` marker blocks it.
+- **You cannot re-publish or export a Premium-store wallpaper** — the `SucrosePremium.json` marker blocks both.
 - **Mind the 90 MB cap** — measured on the compressed `.zip`; large videos are the usual culprit.
 - **Validation runs on both import and publish** — a `.zip` that imports cleanly will generally publish cleanly, and vice versa.
 - **Keep the archive un-nested** — files must sit at the root of the `.zip`, not inside a wrapper folder.

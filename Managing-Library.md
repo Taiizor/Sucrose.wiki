@@ -47,7 +47,7 @@ Import results are reported through the `ThemeImport` dialog. The `.zip` import 
 
 ### Store installs
 
-Wallpapers downloaded from the in-app Store are copied into the library as a new random 25-character folder, and an empty marker file `SucroseStore.json` is written into that folder to flag the wallpaper as Store-sourced (which prevents it from being re-published). See [Using the Store](Using-Store).
+Wallpapers downloaded from the in-app Store are copied into the library as a new random 25-character folder, and an empty marker file `SucroseStore.json` is written into that folder to flag the wallpaper as Store-sourced (which prevents it from being re-published). Wallpapers obtained from the **Premium (paid) Store** instead contain a `SucrosePremium.json` file — unlike the empty Store marker it carries content (licensing data), and it prevents the wallpaper from being re-published **or** exported. See [Using the Store](Using-Store).
 
 ## The Showcase auto-import
 

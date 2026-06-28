@@ -75,6 +75,8 @@ Click the download glyph on a card to install. The flow is:
    - **GitHub** counts the files first, then downloads each one, reporting file-count progress.
 4. On success the temporary folder is copied into the real library at `<library>\<key>`, an empty `SucroseStore.json` marker is written to flag it as Store-sourced, and — if **Store start** is enabled and your performance rules allow — it is set as the active wallpaper and launched.
 
+> **Premium Store.** Wallpapers acquired from the **Premium (paid) Store** instead carry a non-empty `SucrosePremium.json` file. Beyond blocking re-publishing (like the `SucroseStore.json` marker), it also blocks exporting the wallpaper to a `.zip`, protecting paid content.
+
 The card icon reflects the state with Fluent glyphs:
 
 | Glyph | Meaning |

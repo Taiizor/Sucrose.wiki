@@ -22,7 +22,8 @@ A wallpaper is a folder containing the manifest plus its media/source files. A t
 ├── SucroseInfo.json                <- REQUIRED manifest
 ├── SucroseProperties.json          <- OPTIONAL customization controls
 ├── SucroseCompatible.json          <- OPTIONAL live-data JS hook templates
-├── SucroseStore.json               <- OPTIONAL store metadata
+├── SucroseStore.json               <- OPTIONAL empty marker for Store installs
+├── SucrosePremium.json             <- OPTIONAL present in paid-store themes (carries license data)
 ├── Thumbnail.jpg (or t_*.jpg)      <- small preview image
 ├── Preview.gif   (or p_*.gif)      <- animated preview
 ├── License.txt                     <- optional, referenced by the License field
@@ -58,7 +59,8 @@ These names are fixed constants in the codebase and must match exactly (case‑s
 | Constant | File name | Purpose |
 |----------|-----------|---------|
 | `SucroseInfo` | `SucroseInfo.json` | Required manifest. |
-| `SucroseStore` | `SucroseStore.json` | Store metadata. |
+| `SucroseStore` | `SucroseStore.json` | Empty marker for Store-installed wallpapers (blocks re-publish). |
+| `SucrosePremium` | `SucrosePremium.json` | Premium (paid) Store file; blocks re-publish **and** export. Carries content (license/purchase data). |
 | `SucroseCompatible` | `SucroseCompatible.json` | Live‑data JS hook templates. |
 | `SucroseProperties` | `SucroseProperties.json` | Customization controls. |
 | `MpvPlayerConfig` | `MpvPlayer.config` | Default mpv config (engine‑generated). |
