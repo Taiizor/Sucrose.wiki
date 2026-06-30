@@ -49,7 +49,7 @@ If you change a value in the Portal (or by hand) and it reverts:
 
 - **The write may have failed silently.** All settings writes swallow exceptions (`catch { }`). A file that is **locked or permission-denied silently fails to persist** — no error is shown. Causes include the file being open in another program, a read-only attribute, antivirus/controlled-folder-access locking `%AppData%\Sucrose`, or a roaming-profile sync conflict. See [Settings-Persistence](Settings-Persistence).
   - **Fix:** close any program holding the file, clear the read-only attribute, and exclude `%AppData%\Sucrose` from controlled-folder-access / aggressive AV scanning.
-- **Cross-process contention.** Reads and writes are guarded by a named mutex keyed to the MD5 of each file path, so the many Sucrose processes don't corrupt each other. This is safe, but if a process hangs holding the mutex, writes can stall — fully exit Sucrose (all `Sucrose*` processes) and retry. See [Single-Instance-Mutexes](Single-Instance-Mutexes).
+- **Cross-process contention.** Reads and writes are guarded by a named mutex keyed to the SHA256 of each file path, so the many Sucrose processes don't corrupt each other. This is safe, but if a process hangs holding the mutex, writes can stall — fully exit Sucrose (all `Sucrose*` processes) and retry. See [Single-Instance-Mutexes](Single-Instance-Mutexes).
 - **It was clamped/normalized.** As above, out-of-range values are clamped, and enums are normalized to their canonical member name on read — so the saved value may differ from what you typed. See [Settings-All-Keys](Settings-All-Keys).
 
 ---

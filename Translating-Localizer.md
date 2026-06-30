@@ -103,7 +103,7 @@ The typical contributor loop is: **export** the current strings to POEditor (1 �
 
 ## The Hash key
 
-The `Hash` column is the **cross-language join key** that ties the same string together across all languages. It is computed as the **MD5** (`TextToMD5`) of `"{file-without-langcode}.{key-or-counter}"`. Because reindexing and checking (menu options 5–7) depend on the `Hash` being stable, do not hand-edit it — let the tool compute it.
+The `Hash` column is the **cross-language join key** that ties the same string together across all languages. It is computed as the **SHA256** (`TextToSHA256`) of `"{file-without-langcode}.{key-or-counter}"`. Because reindexing and checking (menu options 5–7) depend on the `Hash` being stable, do not hand-edit it — let the tool compute it.
 
 ---
 

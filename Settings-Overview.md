@@ -99,7 +99,7 @@ Key facts about the format:
 - The JSON key name equals the constant value (e.g. the key `"Culture"`).
 - Files are **self‑healing**: if a file is missing, empty, or contains invalid JSON, it is reset to `{ "Properties": {} }` on next access, and defaults are used from then on.
 
-Reads and writes are guarded by a named `Mutex` keyed to an MD5 hash of the file path, so the many Sucrose processes can read/write settings concurrently without corruption. See [Settings-Persistence](Settings-Persistence) for the internals (the three `SettingManager` variants, converters, and mutex‑guarded I/O).
+Reads and writes are guarded by a named `Mutex` keyed to an SHA256 hash of the file path, so the many Sucrose processes can read/write settings concurrently without corruption. See [Settings-Persistence](Settings-Persistence) for the internals (the three `SettingManager` variants, converters, and mutex‑guarded I/O).
 
 ## How changes are applied
 

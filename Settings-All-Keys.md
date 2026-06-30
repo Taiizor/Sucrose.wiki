@@ -280,7 +280,7 @@ Every settings file is a single JSON object with one property, `Properties`, a s
 - **IP addresses** are stored as strings (via `IPAddressConverter`).
 - **Numeric clamping** happens on read (`Skymath.Clamp`); out-of-range values in the JSON are silently clamped and the file is *not* rewritten.
 - **Self-healing:** a missing, empty, or invalid JSON file is reset to `{ "Properties": {} }` on next read.
-- **Cross-process safe I/O:** every read/write is guarded by a named mutex derived from an MD5 of the file path, so the many Sucrose processes don't corrupt a file.
+- **Cross-process safe I/O:** every read/write is guarded by a named mutex derived from an SHA256 of the file path, so the many Sucrose processes don't corrupt a file.
 - **Silent write failures:** writes swallow exceptions — a locked or permission-denied file fails to persist without an error.
 
 For the persistence engine internals and the three `SettingManager` variants, see [Settings-Persistence](Settings-Persistence).

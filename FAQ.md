@@ -38,7 +38,7 @@ Auto-update is on by default. You can choose the update source (GitHub or Soferi
 Use Windows **Apps & Features**, which runs `Sucrose.Undo.exe`, or your package manager (`choco uninstall sucrose`, `scoop uninstall sucrose`, winget). The uninstaller can optionally remove your settings/data folder too. See [Uninstalling-Sucrose](Uninstalling-Sucrose) and [Undo-Internals](Undo-Internals).
 
 ### I got a "checksum mismatch" error during install. What happened?
-The Bundle installer verifies every extracted file against an embedded MD5 manifest (`Hashes.json`). A mismatch means the download was incomplete or corrupted. The installer shows an "Installation Error" page that offers to re-download from GitHub, the Microsoft Store, SourceForge, or the official website. Re-download and run it again. See [Installation](Installation) and [Bundle-Installer-Internals](Bundle-Installer-Internals).
+The Bundle installer verifies every extracted file against an embedded SHA256 manifest (`Hashes.json`). A mismatch means the download was incomplete or corrupted. The installer shows an "Installation Error" page that offers to re-download from GitHub, the Microsoft Store, SourceForge, or the official website. Re-download and run it again. See [Installation](Installation) and [Bundle-Installer-Internals](Bundle-Installer-Internals).
 
 ---
 

@@ -1,6 +1,6 @@
 # Bundle Installer Internals
 
-`Sucrose.Bundle` is the file users actually download and run. It is a single self-extracting **WPF .NET Framework 4.8** executable, one per architecture, that carries the entire compressed app payload plus the 7-Zip binaries, an MD5 checksum manifest, and the starter Showcase wallpapers as embedded resources. This page explains the project setup, the embedded resources, the exact install flow, the integrity verification, the registry keys it writes, and how silent mode works. For how the embedded `.7z` is produced, see [Publish Pipeline](Publish-Pipeline); for the end-user view of installing, see [Installation](Installation).
+`Sucrose.Bundle` is the file users actually download and run. It is a single self-extracting **WPF .NET Framework 4.8** executable, one per architecture, that carries the entire compressed app payload plus the 7-Zip binaries, an SHA256 checksum manifest, and the starter Showcase wallpapers as embedded resources. This page explains the project setup, the embedded resources, the exact install flow, the integrity verification, the registry keys it writes, and how silent mode works. For how the embedded `.7z` is produced, see [Publish Pipeline](Publish-Pipeline); for the end-user view of installing, see [Installation](Installation).
 
 ## Contents
 
@@ -43,7 +43,7 @@ flowchart LR
     R1 --> Install["%LocalAppData%/Sucrose<br/>app installed here"]
     R2 --> Temp["%TEMP%/SevenZip<br/>extractor"]
     R5 --> Show["%AppData%/Sucrose/Showcase<br/>starter wallpapers"]
-    Install --> Check{"Hashes.json MD5 verify"}
+    Install --> Check{"Hashes.json SHA256 verify"}
     Check -->|pass| Done["create shortcuts +<br/>HKCU Uninstall key +<br/>launch Launcher"]
     Check -->|fail| Err["show Template.html<br/>checksum error page"]
 ```
@@ -54,7 +54,7 @@ Defined as `<EmbeddedResource>` items in `Sucrose.Bundle.csproj` (the logical na
 |--------|--------------|---------|
 | `Showcase\**` | `Showcase\...` | Default starter wallpapers shipped with the install |
 | `Checksum\*.html` | `Checksum\...` | The `Template.html` error page |
-| `Checksum\$(Platform)\**` | `Checksum\...` | Per-arch `Hashes.json` — the MD5 manifest of expected installed files |
+| `Checksum\$(Platform)\**` | `Checksum\...` | Per-arch `Hashes.json` — the SHA256 manifest of expected installed files |
 | `SevenZip\7z-$(Platform)\**` | `SevenZip\...` | The `7z.exe` + dlls used to extract the payload |
 | `$(BaseOutputPath)\Package\Compressed\net10.0-windows\Sucrose-$(Platform).7z` | `Packages\Sucrose.7z` | The actual app, produced by `.build/Sucrose.ps1` |
 
@@ -93,8 +93,8 @@ Steps performed in order:
 
 ## Integrity verification (Hashes.json)
 
-- The per-architecture `Checksum\<Platform>\Hashes.json` is embedded. It is a JSON `Dictionary<string,string>` of `relativeFilePath → MD5 hash`.
-- After extraction, every entry's file is hashed via `Skylark.Standard...HashExtension.FileToMD5Async` (throttled by a `SemaphoreSlim`, `ThrottlerCount = 85`) and compared case-insensitively.
+- The per-architecture `Checksum\<Platform>\Hashes.json` is embedded. It is a JSON `Dictionary<string,string>` of `relativeFilePath → SHA256 hash`.
+- After extraction, every entry's file is hashed via `Skylark.Standard...HashExtension.FileToSHA256Async` (throttled by a `SemaphoreSlim`, `ThrottlerCount = 85`) and compared case-insensitively.
 - A missing file or a mismatch → overall failure → the error page (step 9).
 - The embedded HTML/JSON templates `{Version}` and `{Architecture}` placeholders at run time; `{Architecture}` is resolved by the `X64`/`X86`/`ARM64` preprocessor symbol.
 

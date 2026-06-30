@@ -113,7 +113,7 @@ A wallpaper is a folder containing these canonical files.
 | **`SucrosePremium.json`** | Present in a wallpaper purchased from the Premium (paid) Store; blocks re-publishing **and** exporting. Unlike `SucroseStore.json`, it is not empty. See [Create-Sharing-Publishing](Create-Sharing-Publishing). |
 | **`Store.json` / `Pattern.json`** | The downloaded Store catalog and search index, cached under `%AppData%\Sucrose\Cache\Store`. See [Using-Store](Using-Store). |
 | **`MpvPlayer.config` / `uMpvPlayer.config`** | MpvPlayer's generated config and optional user override. See [Engine-MpvPlayer](Engine-MpvPlayer). |
-| **`Hashes.json`** | The installer's per-architecture MD5 integrity manifest. See [Bundle-Installer-Internals](Bundle-Installer-Internals). |
+| **`Hashes.json`** | The installer's per-architecture SHA256 integrity manifest. See [Bundle-Installer-Internals](Bundle-Installer-Internals). |
 
 ---
 

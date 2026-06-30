@@ -74,7 +74,7 @@ Where `Path.ApplicationData` is the Roaming AppData, `General.AppName` is `"Sucr
 ```mermaid
 flowchart LR
     Acc["Manage.* accessor<br/>typed default + clamp"] --> Mgr["SettingManager<br/>freshness check / in-memory copy"]
-    Mgr --> RW["mutex-guarded Reader / Writer<br/>mutex name = MD5 of file path"]
+    Mgr --> RW["mutex-guarded Reader / Writer<br/>mutex name = SHA256 of file path"]
     RW --> File["%AppData%/Sucrose/Setting/<br/>&lt;Category&gt;.json"]
     File -. invalid or missing .-> Reset["auto-reset to empty Properties"]
     Reset --> File
@@ -111,7 +111,7 @@ Because of `EnumConverter`, any enum value in a settings file is stored as text 
 
 Sucrose runs many processes that may touch the same file (Portal, the engines, Backgroundog, Commandog, …). I/O is therefore made safe across processes (`Helper/Reader.cs`, `Helper/Writer.cs`):
 
-- All reads and writes are guarded by a **named `Mutex`** whose name is an MD5-derived GUID of the file path (`Helper/Unique.cs` → `GenerateText`). The same file path yields the same mutex name in every process.
+- All reads and writes are guarded by a **named `Mutex`** whose name is an SHA256-derived GUID of the file path (`Helper/Unique.cs` → `GenerateText`). The same file path yields the same mutex name in every process.
 - `Reader.ReadStream` opens with `FileShare.None`; `Writer.WriteStream` truncates-or-creates.
 - `Helper/Cleaner.cs` strips stray doubled braces (`{{` / `}}`) as a defensive cleanup applied to all read/written content.
 - `Helper/Validator.cs` validates JSON before a file is trusted.

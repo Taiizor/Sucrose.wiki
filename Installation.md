@@ -167,7 +167,7 @@ Installation is **per-user** (everything lands under your profile; uninstall ent
 2. Refreshes the desktop.
 3. Cleans the staging and install directories.
 4. Extracts the embedded app payload (`Sucrose.7z`) into the install path.
-5. Verifies file integrity against an embedded MD5 manifest (`Hashes.json`).
+5. Verifies file integrity against an embedded SHA256 manifest (`Hashes.json`).
 6. On success: creates shortcuts, writes the uninstall registry key, and launches Sucrose.
 
 Key locations the installer uses:
@@ -186,7 +186,7 @@ The shortcut name is **`Sucrose Wallpaper Engine`** and points at `Sucrose.Launc
 
 ## Checksum-mismatch recovery
 
-After extraction, the installer hashes every installed file (MD5) and compares it against the embedded `Hashes.json` manifest. If a file is **missing or its hash does not match** (for example, a corrupted or incomplete download), the install fails and the installer opens a localized **"Installation Error / ERROR_CHECKSUM_MISMATCH"** page (`Template.html`).
+After extraction, the installer hashes every installed file (SHA256) and compares it against the embedded `Hashes.json` manifest. If a file is **missing or its hash does not match** (for example, a corrupted or incomplete download), the install fails and the installer opens a localized **"Installation Error / ERROR_CHECKSUM_MISMATCH"** page (`Template.html`).
 
 To recover:
 

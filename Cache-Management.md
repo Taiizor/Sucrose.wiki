@@ -1,6 +1,6 @@
 # Cache Management
 
-Sucrose keeps all of its transient, regenerable data under `%AppData%\Sucrose\Cache\`. This includes the in-app Store catalog and downloaded themes, update downloads, crash reports, per-wallpaper saved properties, and each render engine's working data. This page maps the cache tree, explains the GIF/web download cache (30-day expiry, SHA1-named files), and shows how to clear the cache safely from the Portal.
+Sucrose keeps all of its transient, regenerable data under `%AppData%\Sucrose\Cache\`. This includes the in-app Store catalog and downloaded themes, update downloads, crash reports, per-wallpaper saved properties, and each render engine's working data. This page maps the cache tree, explains the GIF/web download cache (30-day expiry, SHA256-named files), and shows how to clear the cache safely from the Portal.
 
 ## Contents
 
@@ -63,10 +63,10 @@ Everything under `Cache\` is regenerable — Sucrose recreates whatever it needs
 Gif wallpapers loaded from a URL are cached by the `Sucrose.XamlAnimatedGif` library (`UriLoader`):
 
 - The library's **default** download cache location is `Path.GetTempPath()`, but the Portal **repoints it** to `%AppData%\Sucrose\Cache\Store\Temporary`.
-- **Cache file names are SHA1 hashes of the source URL** (so the same URL maps to the same cache file).
+- **Cache file names are SHA256 hashes of the source URL** (so the same URL maps to the same cache file).
 - The default **cache expiry is 30 days** — entries older than that are re-downloaded.
 
-This means a remote Gif wallpaper does not re-download on every restart; it is served from the SHA1-named cache file until it expires. Clearing `Store\Temporary\` forces a fresh download on next use.
+This means a remote Gif wallpaper does not re-download on every restart; it is served from the SHA256-named cache file until it expires. Clearing `Store\Temporary\` forces a fresh download on next use.
 
 ## Engine working folders
 
