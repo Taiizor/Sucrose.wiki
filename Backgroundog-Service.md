@@ -85,7 +85,7 @@ A `Processing` flag ensures only one heavy pass runs at a time, then waits `Spec
 | **BIOS** | WMI `Win32_BIOS` | Name, Caption, Version, Description, ReleaseDate, Manufacturer, SerialNumber, CurrentLanguage. One-shot. |
 | **Date** | `DateTime.Now` | Refreshed every tick. |
 | **Ping** | `Skylark.Standard.Extension.Ping` | Host chosen by the `PingType` setting (default `"Bing"`); 1000 ms timeout. Only when online (`Network.GetHostEntryAsync`). |
-| **Audio** | NPSMLib + WASAPI | Only when `AudioRequired` is on. See the two sections below. |
+| **Audio** | Playhead + WASAPI | Only when `AudioRequired` is on. See the two sections below. |
 | **Memory** | `GlobalMemoryStatusEx` (Skylark.Wing) | Physical + virtual (page file) in GB; `MemoryLoad` %. |
 | **Battery** | WMI `Win32_Battery` + `Skylark.Wing.Utility.Power` | AC status, energy saver, life %, power plan. |
 | **Graphic** | `VorticeAdapterEnumerator` (DXGI) + "GPU Engine" perf counters | Adapter list persisted to the `GraphicInterfaces` system setting; first adapter auto-selected; usage read by LUID and clamped to 0–100. |
@@ -113,7 +113,7 @@ The result is the 128-sample mono spectrum exposed to web wallpapers as `Audio.D
 
 ## Now-playing metadata
 
-`Extension/AudioSession.cs` uses **NPSMLib** (`NowPlayingSessionManager` / `MediaPlaybackDataSource`). On `SessionListChanged` it reads:
+`Extension/AudioSession.cs` uses **Playhead** (`NowPlayingSessionManager` / `MediaPlaybackDataSource`). On `SessionListChanged` it reads:
 
 - `MediaObjectInfo` — Title, Artist, Subtitle, AlbumTitle, AlbumArtist, TrackNumber, AlbumTrackCount, MediaType.
 - `MediaPlaybackInfo` — RepeatMode, PlaybackRate/Mode/State, ShuffleEnabled, PropsValid, LastPlayingFileTime. (SourceAppId is read from the NowPlayingSession, not from MediaPlaybackInfo.)
