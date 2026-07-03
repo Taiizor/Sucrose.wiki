@@ -105,7 +105,7 @@ This is a frequent source of confusion. **No CI job builds the full solution.** 
 - It does **not** build the executables, engines, the Portal, or the full solution.
 - It uses .NET `11.0.x` quality `preview`, restores and builds with `-p:UseSharedCompilation=false`, and suppresses these warnings: `CS0067, CS0108, CS0109, CS0114, CS0169, CS0414, CS0618, CS0649, CS8632, CA1416, NU5104, NETSDK1138, SYSLIB0003`.
 
-The practical consequence: a change that breaks an engine, the Portal, or a shared project **will still pass CI**. Reviewers and contributors must build locally. Full-app builds happen only locally or via the publish pipeline. The other workflows (`congratulations.yml`, `nuxt-deploy.yml`) do not build the app.
+The practical consequence: a change that breaks an engine, the Portal, or a shared project **will still pass CI**. Reviewers and contributors must build locally. Full-app builds happen only locally or via the publish pipeline. The other workflows (`congratulations.yml`) do not build the app.
 
 ## Common build gotchas
 

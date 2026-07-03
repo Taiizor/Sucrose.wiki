@@ -145,7 +145,6 @@ The locale registry maps each code to a human display name and version, e.g. `Lo
 - The Localizer is **interactive-only** (stdin prompts, no CLI flags). Automating it would require piping the answers.
 - The `Hash` column must stay stable — it is the cross-language join key; reindexing/checking depends on it.
 - There are **two distinct CSV schemas** (working vs POEditor); do not mix them.
-- The website's translations are a **separate surface**: the `.pages/` site uses its own i18n JSON files and is **not** produced by the Localizer. See [Localization Coverage](Localization-Coverage).
 
 ---
 
