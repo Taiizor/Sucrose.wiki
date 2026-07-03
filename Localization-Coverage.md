@@ -1,36 +1,33 @@
 # Localization Coverage
 
-*Audience: users, translators.* Sucrose is translated on **two separate surfaces** that do not share the same language set or tooling: the **application** (WPF runtime, currently **23 languages**) and the **project website** (`.pages/`, currently **28 locales**). This page lists exactly which languages each surface ships, explains why the two sets differ, and points to how each is maintained. To actually add or update a translation in the app, see [Translating with the Localizer](Translating-Localizer).
+*Audience: users, translators.* Sucrose is translated on **two separate surfaces** that do not share the same language set or tooling: the **application** (WPF runtime, currently **25 languages**) and the **installer** (`Sucrose.Bundle`, currently **59 languages**). This page lists exactly which languages each surface ships and points to how each is maintained. To actually add or update a translation in the app, see [Translating with the Localizer](Translating-Localizer).
 
 ## Contents
 
-- [Two translation surfaces](#two-translation-surfaces)
-- [Application languages (23)](#application-languages-23)
-- [Website locales (28)](#website-locales-28)
-- [Why the two sets differ](#why-the-two-sets-differ)
+- [Translation surfaces](#translation-surfaces)
+- [Application languages (25)](#application-languages-25)
 - [Runtime locale files](#runtime-locale-files)
 - [How each surface is maintained](#how-each-surface-is-maintained)
 - [See also](#see-also)
 
 ---
 
-## Two translation surfaces
+## Translation surfaces
 
 | Surface | Count | Format | Tooling | Location |
 |---------|-------|--------|---------|----------|
-| **Application** (WPF runtime) | 23 languages | XAML `ResourceDictionary` | `Sucrose.Localizer` (XAML ⇄ CSV ⇄ POEditor) | `src/Library/Sucrose.Resources/Locales/` |
-| **Website** (`.pages/`, Nuxt) | 28 locales | i18n JSON | Nuxt i18n (separate, **not** the Localizer) | `.pages/i18n/locales/*.json` |
-
-The **installer** (`Sucrose.Bundle`) is a third, separate surface: it ships **48 `Resources_<LANG>.xaml` files**, and its checksum-error page has 30 inline UI translations. The installer's localization is independent of both the app's 23 and the website's 28 sets.
+| **Application** (WPF runtime) | 25 languages | XAML `ResourceDictionary` | `Sucrose.Localizer` (XAML ⇄ CSV ⇄ POEditor) | `src/Library/Sucrose.Resources/Locales/` |
+| **Installer** (`Sucrose.Bundle`) | 59 languages | XAML `ResourceDictionary` | Bundle Source | `src/Bundle/Sucrose.Bundle/Properties/` |
 
 ---
 
-## Application languages (23)
+## Application languages (25)
 
-The runtime app ships these 23 languages. The display-name and maturity-version registry lives in `src/Library/Sucrose.Resources/Locales/Locale.xaml` (singular), which records each language's two-letter code, display name, and a translation-maturity version number. The per-language `Locale.<CODE>.xaml` files are merge dictionaries that aggregate each language's area-specific resource files. (The Localizer's working CSV registry is the tooling artifact `.localize/Locale.csv`, not a file under Sucrose.Resources.)
+The runtime app ships these 25 languages. The display-name and maturity-version registry lives in `src/Library/Sucrose.Resources/Locales/Locale.xaml` (singular), which records each language's two-letter code, display name, and a translation-maturity version number. The per-language `Locale.<CODE>.xaml` files are merge dictionaries that aggregate each language's area-specific resource files. (The Localizer's working CSV registry is the tooling artifact `.localize/Locale.csv`, not a file under Sucrose.Resources.)
 
 | Code | Display name |
 |------|--------------|
+| AR | العربية |
 | CS | Čeština |
 | DA | Dansk |
 | DE | Deutsch |
@@ -38,6 +35,7 @@ The runtime app ships these 23 languages. The display-name and maturity-version 
 | EN | English |
 | ES | Español |
 | FR | Français |
+| HE | עברית |
 | HI | हिन्दी |
 | ID | Indonesia |
 | IT | Italiano |
@@ -59,28 +57,6 @@ The runtime app ships these 23 languages. The display-name and maturity-version 
 
 ---
 
-## Website locales (28)
-
-The marketing website in `.pages/` (Nuxt + Tailwind, built with **bun**, deployed to GitHub Pages by `nuxt-deploy.yml`) ships 28 locale JSON files under `.pages/i18n/locales/*.json`:
-
-```
-bg, cs, da, de, el, en, es, fi, fr, hi, hu, id, it, ja, ko,
-nl, no, pl, pt, ro, ru, sk, sv, th, tr, uk, vi, zh
-```
-
----
-
-## Why the two sets differ
-
-The website set is a **superset** of the app set, plus one code difference:
-
-- The website **adds six locales** the app does not have: `bg` (Bulgarian), `fi` (Finnish), `hu` (Hungarian), `sk` (Slovak), `th` (Thai), `vi` (Vietnamese).
-- For Norwegian, the **website uses `no`** while the **app uses `NB`**.
-
-These are **separate translation surfaces**: the website's i18n JSON is maintained inside the Nuxt project and is **not** produced by the `Sucrose.Localizer` tool, which targets only the app's XAML resources. Updating one does not update the other.
-
----
-
 ## Runtime locale files
 
 At runtime the app loads one XAML `ResourceDictionary` per language from `src/Library/Sucrose.Resources/Locales/`:
@@ -96,8 +72,7 @@ The active language is chosen by the `Culture` setting (see [Settings — Genera
 ## How each surface is maintained
 
 - **Application** — maintained with `Sucrose.Localizer`, which round-trips between the runtime XAML, the working CSVs in `.localize/`, and POEditor CSVs in `.localize/POEditor/`. Adding a language is menu option 9 of the tool. Full pipeline: [Translating with the Localizer](Translating-Localizer).
-- **Website** — maintained directly as Nuxt i18n JSON in `.pages/i18n/locales/`, independent of the app and the Localizer.
-- **Installer** — its ~70 `Resources_<LANG>.xaml` files and the error-page translations are maintained within the `Sucrose.Bundle` project (see [Bundle Installer Internals](Bundle-Installer-Internals)).
+- **Installer** — its 59 `Resources_<LANG>.xaml` files are maintained within the `Sucrose.Bundle` project (see [Bundle Installer Internals](Bundle-Installer-Internals)).
 
 Contributions to app translations are welcome — open an issue or PR per the [Contributing](Contributing) guidelines.
 
