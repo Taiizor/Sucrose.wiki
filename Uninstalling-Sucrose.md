@@ -72,7 +72,7 @@ To actually uninstall, run `Sucrose.Undo.exe` **with no arguments** and choose *
 When you confirm with **Yes** or **No**, `Sucrose.Undo.exe`:
 
 1. **Terminates all `Sucrose*` processes** (two passes, one second apart) — the Launcher, Portal, services, and the running render engine.
-2. **Restores desktop icon visibility** and refreshes the desktop (undoing the "hide desktop icons" option if it was on — v26.6.4.0 added restoring previously hidden desktop icons).
+2. **Restores desktop icon visibility** and refreshes the desktop (undoing the "hide desktop icons" option if it was on — v26.7.5.0 added restoring previously hidden desktop icons).
 3. **Deletes the install path** `%LocalAppData%\Sucrose` (preserving the still-running `Undo` and `Sucrose.Runtime` folders, which are cleaned up afterward).
 4. **Deletes user data** `%AppData%\Sucrose` — only when you chose **Yes**.
 5. **Removes shortcuts** — the Desktop and Start Menu `Sucrose Wallpaper Engine.lnk`.

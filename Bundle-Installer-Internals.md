@@ -117,7 +117,7 @@ Steps performed in order:
 | `URLInfoAbout` / `URLUpdateInfo` | `https://github.com/Taiizor/Sucrose` |
 | `Comments` | description |
 
-The install is **per-user** (HKCU, `%LocalAppData%`), so the uninstall entries are HKCU too. The actual uninstall logic lives in the separate `Sucrose.Undo` project — see [Undo Internals](Undo-Internals) and [Uninstalling Sucrose](Uninstalling-Sucrose). As of v26.6.4.0, uninstall also restores previously hidden desktop icons.
+The install is **per-user** (HKCU, `%LocalAppData%`), so the uninstall entries are HKCU too. The actual uninstall logic lives in the separate `Sucrose.Undo` project — see [Undo Internals](Undo-Internals) and [Uninstalling Sucrose](Uninstalling-Sucrose). As of v26.7.5.0, uninstall also restores previously hidden desktop icons.
 
 ## Silent mode
 

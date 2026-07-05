@@ -4,6 +4,6 @@
 
 [Issues](https://github.com/Taiizor/Sucrose/issues) · [Discussions](https://github.com/Taiizor/Sucrose/discussions) · [Discord](https://discord.gg/nxG977byXb) · [Store](https://github.com/Taiizor/Store) · [Website](https://sucrose.dev)
 
-**Version:** release line `26.6.4.0` — version format `yy.MM.dd.0`.
+**Version:** release line `26.7.5.0` — version format `yy.MM.dd.0`.
 
 *Documentation generated for the Sucrose Wallpaper Engine.*

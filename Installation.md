@@ -47,7 +47,7 @@ Click **Get / Install** in the Store, then launch **Sucrose Wallpaper Engine**.
 
 ## GitHub Releases (direct installer)
 
-The canonical source. Each release is tagged `v<version>` (version format `yy.MM.dd.0`, e.g. `v26.6.4.0`).
+The canonical source. Each release is tagged `v<version>` (version format `yy.MM.dd.0`, e.g. `v26.7.5.0`).
 
 Download the installer that matches your architecture from:
 
@@ -55,13 +55,13 @@ Download the installer that matches your architecture from:
 https://github.com/Taiizor/Sucrose/releases/download/v<version>/Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe
 ```
 
-where `<arch>` is one of `x64`, `x86`, `ARM64`. For example, version `26.6.4.0`:
+where `<arch>` is one of `x64`, `x86`, `ARM64`. For example, version `26.7.5.0`:
 
 | Architecture | File name |
 |--------------|-----------|
-| x64 | `Sucrose_Bundle_.NET_Framework_4.8_x64_26.6.4.0.exe` |
-| x86 | `Sucrose_Bundle_.NET_Framework_4.8_x86_26.6.4.0.exe` |
-| ARM64 | `Sucrose_Bundle_.NET_Framework_4.8_ARM64_26.6.4.0.exe` |
+| x64 | `Sucrose_Bundle_.NET_Framework_4.8_x64_26.7.5.0.exe` |
+| x86 | `Sucrose_Bundle_.NET_Framework_4.8_x86_26.7.5.0.exe` |
+| ARM64 | `Sucrose_Bundle_.NET_Framework_4.8_ARM64_26.7.5.0.exe` |
 
 Double-click the downloaded `.exe` to install. The Bundle requires **.NET Framework 4.8** to run (see [System Requirements](System-Requirements)).
 
@@ -152,7 +152,7 @@ The Bundle installer accepts any of the following switches to run **silently** (
 Example:
 
 ```powershell
-Sucrose_Bundle_.NET_Framework_4.8_x64_26.6.4.0.exe /s
+Sucrose_Bundle_.NET_Framework_4.8_x64_26.7.5.0.exe /s
 ```
 
 The installer localizes its UI at startup based on `CurrentUITwoLetterISOLanguageName` (48 language resource files ship with it), defaulting to English.
