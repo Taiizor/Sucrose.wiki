@@ -203,7 +203,7 @@ Performance/rules engine. Each per-condition `*Performance` key is a `Performanc
 | Key | Type | Default | Range / options | Docs |
 |-----|------|---------|-----------------|------|
 | `Active` | bool | `false` | cycling on/off | [Wallpaper-Cycling](Wallpaper-Cycling) |
-| `TransitionTime` | int | `30` | 1–999 (minutes) | [Wallpaper-Cycling](Wallpaper-Cycling) |
+| `TransitionTime` | int | `1800` | 10–99999 (seconds) | [Wallpaper-Cycling](Wallpaper-Cycling) |
 | `PassingTime` | int | `0` | 0–99999 | [Wallpaper-Cycling](Wallpaper-Cycling) |
 | `TransitionType` | enum | (`SSDMMC.TransitionType`) | `Random` / `Sequential` | [Wallpaper-Cycling](Wallpaper-Cycling) |
 | `Exclusion` | `List<string>` | `[]` | per-wallpaper cycling exclusions | [Wallpaper-Cycling](Wallpaper-Cycling) |

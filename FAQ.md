@@ -54,7 +54,7 @@ The tray icon is owned by the **Launcher** process, not the Portal. Click it (or
 Use the **Display Preferences** dialog. The display mode is **Screen** (`PerDisplay`, the default, one wallpaper per chosen monitor), **Expand** (`SpanAcross`), or **Duplicate** (`SameDuplicate`, currently disabled). See [Multi-Monitor](Multi-Monitor).
 
 ### Can Sucrose rotate through several wallpapers automatically?
-Yes — turn on **Wallpaper Cycling**. Set the transition time (1–999 minutes, default 30) and choose `Random` or `Sequential`. You can exclude individual wallpapers. See [Wallpaper-Cycling](Wallpaper-Cycling).
+Yes — turn on **Wallpaper Cycling**. Set the transition time (10–99999 seconds, default 1800) and choose `Random` or `Sequential`. You can exclude individual wallpapers. See [Wallpaper-Cycling](Wallpaper-Cycling).
 
 ### How do I make a wallpaper start automatically when Windows boots?
 Set **Application Startup** on the General settings page. The options are `0=None`, `1=Normal`, `2=Priority` (admin), `3=Scheduler`. The Scheduler option creates a Windows Task Scheduler task named **Autorun for Sucrose**. See [Theme-Tray-Startup](Theme-Tray-Startup) and [Settings-General](Settings-General).

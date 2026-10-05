@@ -26,11 +26,11 @@ Open the **Wallpaper Cycling** dialog from the Portal top toolbar (icon `PlayCir
 | Setting | Control | Key | Default | Range / options |
 |---|---|---|---|---|
 | **Cycling active** | ToggleSwitch | `Active` | `false` | on / off |
-| **Transition time** | NumberBox | `TransitionTime` | `30` | 1–999 minutes |
+| **Transition time** | NumberBox | `TransitionTime` | `1800` | 10–99999 seconds |
 | **Transition type** | ComboBox | `TransitionType` | (default from `SSDMMC.TransitionType`) | `Random`, `Sequential` |
 | **Reset exclusion list** | Button | `Exclusion` | `[]` | clears all per-wallpaper exclusions |
 
-Turn **Cycling active** on, set how many minutes each wallpaper stays up via **Transition time**, and choose how the next wallpaper is picked with **Transition type**.
+Turn **Cycling active** on, set how many seconds each wallpaper stays up via **Transition time**, and choose how the next wallpaper is picked with **Transition type**.
 
 ## Transition types
 
