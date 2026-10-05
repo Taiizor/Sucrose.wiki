@@ -74,7 +74,7 @@ Like other engines, Aurora starts the shared `Awakening.Start()` (Stay Awake), `
 
 ## Per-monitor embedding
 
-A key behavior: Aurora **launches one process instance per screen**. On a multi-monitor setup, the application is started once for each display, then each window is reparented onto its monitor. If display settings change at runtime (`DisplaySettingsChanged`), Aurora re-applies the layout to every instance. See [Multi-Monitor](Multi-Monitor) for how Sucrose tracks displays and `ScreenIndex`.
+A key behavior: Aurora **launches one process instance per screen**. On a multi-monitor setup, the application is started once for each display, then each window is reparented onto its monitor. If display settings change at runtime (`DisplaySettingsChanged`), Aurora re-applies the layout to every instance. See [Multi-Monitor](Multi-Monitor) for how Sucrose tracks displays and `ScreenDevice`.
 
 `Info.Arguments` (command-line arguments for the embedded app, ≤250 characters as validated by the Create dialog) are passed to each launched instance — see [Create-Step-By-Step](Create-Step-By-Step) and [Create-Package-Format](Create-Package-Format).
 
@@ -122,6 +122,6 @@ Unlike the pure-media engines, Aurora **references `RawInput.Sharp`** (as do the
 - [Engines-Overview](Engines-Overview) — how engines are selected and launched
 - [Type-Application](Type-Application) — using application wallpapers
 - [Engine-Comparison](Engine-Comparison) — full engine matrix
-- [Multi-Monitor](Multi-Monitor) — per-display behavior and `ScreenIndex`
+- [Multi-Monitor](Multi-Monitor) — per-display behavior and `ScreenDevice`
 - [Create-Package-Format](Create-Package-Format) — `Source` and `Arguments` fields
 - [Choosing-Engines](Choosing-Engines) — per-type engine selection

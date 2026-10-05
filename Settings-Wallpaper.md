@@ -45,7 +45,7 @@ These settings decide whether (and how) mouse and keyboard events reach interact
 | Screen Layout | ComboBox | `ScreenType` | `DisplayBound` | `Skylark.Enum.ScreenType` | How the wallpaper surface is bounded relative to the display geometry. |
 | Stretch Mode | ComboBox | `StretchType` | `UniformToFill` | `None` / `Fill` / `Uniform` / `UniformToFill` | How the wallpaper content is scaled to fill the target screen. |
 
-> Multi-monitor placement (per-display vs. span vs. duplicate, and the target `ScreenIndex`) is configured in the separate **Display Preferences** dialog, not on this page. See [Multi-Monitor](Multi-Monitor).
+> Multi-monitor placement (per-display vs. span vs. duplicate, and the target `ScreenDevice`) is configured in the separate **Display Preferences** dialog, not on this page. See [Multi-Monitor](Multi-Monitor).
 
 ## Global behavior toggles
 
@@ -103,6 +103,6 @@ Settings keys for this page are defined as constants in `Sucrose.Memory.Manage.C
 - [Settings-Overview](Settings-Overview) — how all settings pages and JSON files fit together
 - [Choosing-Engines](Choosing-Engines) — task-oriented guide to per-type engine selection
 - [Engines-Overview](Engines-Overview) — the eight render engines and what each supports
-- [Multi-Monitor](Multi-Monitor) — per-display placement and `ScreenIndex`
+- [Multi-Monitor](Multi-Monitor) — per-display placement and `ScreenDevice`
 - [Performance-Rules](Performance-Rules) — automatic Close/Pause/Resume behavior
 - [Settings-All-Keys](Settings-All-Keys) — every setting key, file, default, and range

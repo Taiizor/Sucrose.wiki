@@ -77,7 +77,7 @@ This is the **master reference** for every persisted Sucrose setting: the on-dis
 | `InputModuleType` | enum | `RawInput` | `RawInput` (only enabled; `Native` commented out) | [Settings-Wallpaper](Settings-Wallpaper) |
 | `InputDesktop` | bool | `false` | forward input only when desktop shown | [Settings-Wallpaper](Settings-Wallpaper) |
 | `ScreenType` | `Skylark.Enum.ScreenType` | `DisplayBound` | `Skylark.Enum.ScreenType` | [Settings-Wallpaper](Settings-Wallpaper) |
-| `ScreenIndex` | int | `0` | 0–100 (clamped to monitor count) | [Multi-Monitor](Multi-Monitor) |
+| `ScreenDevice` | string | empty | Windows device name (e.g. `\\.\DISPLAY1`), falls back to primary | [Multi-Monitor](Multi-Monitor) |
 | `DisplayScreenType` | enum | `PerDisplay` | `PerDisplay` / `SpanAcross` / `SameDuplicate` | [Multi-Monitor](Multi-Monitor) |
 | `ExpandScreenType` | `Skylark.Enum.ExpandScreenType` | `Default` | `Skylark.Enum.ExpandScreenType` | [Multi-Monitor](Multi-Monitor) |
 | `DuplicateScreenType` | `Skylark.Enum.DuplicateScreenType` | `Default` | `Skylark.Enum.DuplicateScreenType` | [Multi-Monitor](Multi-Monitor) |

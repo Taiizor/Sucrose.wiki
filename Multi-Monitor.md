@@ -1,12 +1,12 @@
 # Multi-Monitor Setup
 
-Sucrose can place a wallpaper on a single chosen display, or span one wallpaper across all displays. You configure this in the **Display Preferences** dialog reached from the Portal's top toolbar — not from the Settings pages. This page explains the three display modes, how the monitor tiles pick a target screen (`ScreenIndex`), the per-mode sub-options, and the fact that changing any of these settings restarts the live engine.
+Sucrose can place a wallpaper on a single chosen display, or span one wallpaper across all displays. You configure this in the **Display Preferences** dialog reached from the Portal's top toolbar — not from the Settings pages. This page explains the three display modes, how the monitor tiles pick a target screen (`ScreenDevice`), the per-mode sub-options, and the fact that changing any of these settings restarts the live engine.
 
 ## Contents
 
 - [Opening Display Preferences](#opening-display-preferences)
 - [The three display modes](#the-three-display-modes)
-- [Screen mode and ScreenIndex](#screen-mode-and-screenindex)
+- [Screen mode and ScreenDevice](#screen-mode-and-screendevice)
 - [Expand mode](#expand-mode)
 - [Duplicate mode](#duplicate-mode)
 - [Defaults](#defaults)
@@ -32,9 +32,9 @@ The dialog's top radio group selects the **display mode** (`DisplayScreenType`):
 | **Expand** | `SpanAcross` | Stretch one wallpaper across all monitors as a single surface. |
 | **Duplicate** | `SameDuplicate` | Show the same wallpaper on every monitor — **currently disabled** in the dialog (`IsEnabled=false`). |
 
-## Screen mode and ScreenIndex
+## Screen mode and ScreenDevice
 
-In **Screen** mode the dialog shows clickable **monitor tiles**, one per connected display. Clicking a tile selects the target monitor and stores its index in `ScreenIndex` — a **0-based** index that is clamped to the actual number of connected screens. The wallpaper renders only on that one display.
+In **Screen** mode the dialog shows a scaled canvas preview with one clickable rectangle per connected display, positioned to match the real monitor layout. Clicking a rectangle selects the target monitor and stores its stable Windows device name in `ScreenDevice` (e.g. `\\.\DISPLAY1`) — unlike the old 0-based `ScreenIndex`, the device name keeps pointing at the right monitor when display order changes. An empty or unrecognized value falls back to the primary display. The wallpaper renders only on that one display.
 
 ## Expand mode
 
@@ -49,7 +49,7 @@ In **Expand** mode the wallpaper spans every display. The dialog offers an `Expa
 | Setting | Key (file) | Default |
 |---|---|---|
 | Display mode | `DisplayScreenType` (Engine) | `PerDisplay` |
-| Target screen | `ScreenIndex` (Engine) | `0` |
+| Target screen | `ScreenDevice` (Engine) | empty (primary display) |
 | Expand layout | `ExpandScreenType` (Engine) | `Default` |
 | Duplicate layout | `DuplicateScreenType` (Engine) | `Default` |
 
