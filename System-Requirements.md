@@ -40,7 +40,7 @@ Pick the build that matches your Windows installation. See [Choosing an architec
 ## Application runtime (.NET 10)
 
 - The app targets **.NET 10.0-windows**.
-- You do **not** need to install .NET 10 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs the .NET SDK `10.0.111` (which provides the .NET runtime `10.0.11`) into this folder.
+- You do **not** need to install .NET 10 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs the .NET SDK `10.0.112` (which provides the .NET runtime `10.0.12`) into this folder.
 - Net effect: a clean Windows install with no .NET present can still run Sucrose out of the box.
 
 > Building from source is different — that requires a .NET 11 preview SDK. See [Building From Source](Building-From-Source).
