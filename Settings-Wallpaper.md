@@ -55,7 +55,8 @@ These settings decide whether (and how) mouse and keyboard events reach interact
 | Crash Mode | ToggleSwitch | `CrashExplorer` | `false` | Restart Windows Explorer if the wallpaper host crashes (recovers a black/frozen desktop). |
 | Loop Mode | ToggleSwitch | `WallpaperLoop` | `true` | Loop video/GIF playback. |
 | Shuffle Mode | ToggleSwitch | `WallpaperShuffle` | `true` | Shuffle when multiple media are present (and during cycling). |
-| Background Image | ToggleSwitch | `BackgroundImage` | `false` | Also sets/resets the **static** Windows desktop wallpaper (so the desktop isn't blank behind a transparent/letterboxed wallpaper). |
+| Background Image | ToggleSwitch | `BackgroundImage` | `false` | Also sets/resets the **static** Windows desktop wallpaper (so the desktop isn't blank behind a transparent/letterboxed wallpaper). Expands to a **Disable Windows slideshow** checkbox (`DisableSlideshow`, default `false`) that turns off the Windows slideshow when the background image is applied, so the slideshow cannot paint over it. |
+| Windows Slideshow | ToggleSwitch | `DisableSlideshowLive` | `false` | Automatically turns off the Windows slideshow whenever a **live** wallpaper is applied. One-way: a previous slideshow album is not restored afterwards. |
 | Hardware Acceleration | ToggleSwitch | `HardwareAcceleration` | `true` | Enables GPU-accelerated rendering paths in the engines. Disable only to work around buggy drivers. |
 
 > Disabling **Hardware Acceleration** can dramatically increase CPU usage. Leave it on unless you are troubleshooting GPU driver problems. See [Performance-Rules](Performance-Rules).

@@ -88,6 +88,8 @@ This is the **master reference** for every persisted Sucrose setting: the on-dis
 | `WallpaperShuffle` | bool | `true` | shuffle | [Settings-Wallpaper](Settings-Wallpaper) |
 | `BackgroundImage` | bool | `false` | also set static desktop wallpaper | [Settings-Wallpaper](Settings-Wallpaper) |
 | `BackgroundImagePath` | string | empty | path to static desktop image | [Settings-Wallpaper](Settings-Wallpaper) |
+| `DisableSlideshow` | bool | `false` | turn off Windows slideshow when setting the background image | [Settings-Wallpaper](Settings-Wallpaper) |
+| `DisableSlideshowLive` | bool | `false` | turn off Windows slideshow when a live wallpaper is applied | [Settings-Wallpaper](Settings-Wallpaper) |
 | `HardwareAcceleration` | bool | `true` | GPU-accelerated rendering | [Settings-Wallpaper](Settings-Wallpaper) |
 | `Gif` | `EngineType` | platform default (`GifEngine`) | Vexana / Xavier / WebView / CefSharp / MpvPlayer / VlcPlayer | [Settings-Wallpaper](Settings-Wallpaper) |
 | `Video` | `EngineType` | platform default | Nebula / WebView / CefSharp / MpvPlayer / VlcPlayer | [Settings-Wallpaper](Settings-Wallpaper) |

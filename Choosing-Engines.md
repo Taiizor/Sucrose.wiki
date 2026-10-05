@@ -115,7 +115,8 @@ The same **Settings → Wallpaper** page also exposes cross-engine options that 
 | **Stretch Mode** | `StretchType` | `UniformToFill` | `None`, `Fill`, `Uniform`, `UniformToFill` — how media is scaled to the screen. |
 | **Loop Mode** | `WallpaperLoop` | `true` | Loops video/GIF playback. |
 | **Shuffle Mode** | `WallpaperShuffle` | `true` | Shuffles when multiple sources are available. |
-| **Background Image** | `BackgroundImage` | `false` | Also sets/resets the static desktop wallpaper (a fallback image behind the live wallpaper). |
+| **Background Image** | `BackgroundImage` | `false` | Also sets/resets the static desktop wallpaper (a fallback image behind the live wallpaper). Has a **Disable Windows slideshow** sub-checkbox (`DisableSlideshow`). |
+| **Windows Slideshow** | `DisableSlideshowLive` | `false` | Turns off the Windows slideshow when a live wallpaper is applied (one-way; the old slideshow album is not restored). |
 | **Input Mode** | `InputType` | `MouseKeyboard` | `Close`, `OnlyMouse`, `OnlyKeyboard`, `MouseKeyboard` — which input is forwarded to interactive wallpapers. |
 | → **Input module** | `InputModuleType` | `RawInput` | Only `RawInput` is available (the `Native` option is disabled in current builds). |
 | → **Input on desktop** | `InputDesktop` | `false` | Forwards input only when the desktop is shown. |
