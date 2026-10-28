@@ -20,7 +20,7 @@ This page is the developer's guide to compiling Sucrose locally. It covers the r
 | Requirement | Detail |
 |-------------|--------|
 | **SDK** | A **.NET 11 preview SDK**. `global.json` pins `"version": "11.0.0"` with `"allowPrerelease": true` and `"rollForward": "latestMajor"`. CI uses `dotnet-version: 11.0.x`, `dotnet-quality: preview`. |
-| **Target framework (app)** | `net10.0-windows` (set via `TargetFrameworks` in `Directory.Build.props`). The .NET 11 SDK *builds* the .NET 10 target. |
+| **Target framework (app)** | `net11.0-windows` (set via `TargetFrameworks` in `Directory.Build.props`). The .NET 11 SDK *builds* the .NET 11 target. |
 | **Target framework (installer)** | `net48` (.NET Framework 4.8) — only the `Sucrose.Bundle` installer project uses this; you also need the .NET Framework 4.8 targeting pack to build it. |
 | **OS** | Windows (WPF, Windows-only). |
 | **NuGet source** | nuget.org only (`NuGet.Config`). Packages are centrally pinned in `Directory.Packages.props` (transitive pinning enabled). |
@@ -109,7 +109,7 @@ The practical consequence: a change that breaks an engine, the Portal, or a shar
 
 ## Common build gotchas
 
-- **Building the Bundle first fails.** `Sucrose.Bundle` embeds `src/Sucrose/Package/Compressed/net10.0-windows/Sucrose-<Platform>.7z`, which only exists after the publish pipeline runs with `CompressPackage=true`. Run [Publish Pipeline](Publish-Pipeline) before building the Bundle.
+- **Building the Bundle first fails.** `Sucrose.Bundle` embeds `src/Sucrose/Package/Compressed/net11.0-windows/Sucrose-<Platform>.7z`, which only exists after the publish pipeline runs with `CompressPackage=true`. Run [Publish Pipeline](Publish-Pipeline) before building the Bundle.
 - **Style errors are build errors.** Because `EnforceCodeStyleInBuild=true`, an `.editorconfig` violation will stop your local build even though CI (which only compiles 7 projects) might not catch it.
 - **`Optimize=false`** is global, so Release output is not optimized — expected, not a misconfiguration.
 

@@ -67,7 +67,7 @@ The installer (the `Sucrose.Bundle` package) extracts per-user into `%LocalAppDa
 | Item | Path | Notes |
 |------|------|-------|
 | Install root | `%LocalAppData%\Sucrose` | Each executable lives at `<Name>\<Name>.exe`. |
-| Private runtime | `%LocalAppData%\Sucrose\Sucrose.Runtime` | The bundled, trimmed .NET 10 runtime, so no system-wide .NET install is needed. See [System-Requirements](System-Requirements). |
+| Private runtime | `%LocalAppData%\Sucrose\Sucrose.Runtime` | The bundled, trimmed .NET 11 runtime, so no system-wide .NET install is needed. See [System-Requirements](System-Requirements). |
 | Data dir (removed on uninstall) | `%AppData%\Sucrose` | The Roaming tree above. |
 | Uninstall registry root (read) | `Software\Microsoft\Windows\CurrentVersion\Uninstall` | The uninstall entry is read from the per-user (`HKCU`) Uninstall key. See [Uninstalling-Sucrose](Uninstalling-Sucrose). |
 | Start Menu shortcut | `…\Programs\Sucrose Wallpaper Engine.lnk` | |

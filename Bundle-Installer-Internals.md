@@ -56,7 +56,7 @@ Defined as `<EmbeddedResource>` items in `Sucrose.Bundle.csproj` (the logical na
 | `Checksum\*.html` | `Checksum\...` | The `Template.html` error page |
 | `Checksum\$(Platform)\**` | `Checksum\...` | Per-arch `Hashes.json` — the SHA256 manifest of expected installed files |
 | `SevenZip\7z-$(Platform)\**` | `SevenZip\...` | The `7z.exe` + dlls used to extract the payload |
-| `$(BaseOutputPath)\Package\Compressed\net10.0-windows\Sucrose-$(Platform).7z` | `Packages\Sucrose.7z` | The actual app, produced by `.build/Sucrose.ps1` |
+| `$(BaseOutputPath)\Package\Compressed\net11.0-windows\Sucrose-$(Platform).7z` | `Packages\Sucrose.7z` | The actual app, produced by `.build/Sucrose.ps1` |
 
 The 7-Zip binaries live at `src/Bundle/Sucrose.Bundle/SevenZip/7z-{x64,x86,ARM64}/`. **Building the Bundle requires that `.build/Sucrose.ps1` has already produced `Sucrose-<arch>.7z`** — building the Bundle first will fail to find that embedded resource.
 

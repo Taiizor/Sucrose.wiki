@@ -78,7 +78,7 @@ See [Runtime Dependencies](Runtime-Dependencies) and the per-engine pages ([Engi
 |-------------|-------------|----------|
 | Windows (DPI-aware, `asInvoker`) | Everything | — |
 | x64 / x86 / ARM64 build | Everything | — |
-| .NET 10 runtime | The app | **Yes** (`Sucrose.Runtime`) |
+| .NET 11 runtime | The app | **Yes** (`Sucrose.Runtime`) |
 | .NET Framework 4.8 | The installer (`Sucrose.Bundle`) | No (in Windows 10/11) |
 | WebView2 runtime | WebView engine (Web/Url/YouTube) | No (auto-download) |
 | VC++ redistributable | CefSharp engine | No |
