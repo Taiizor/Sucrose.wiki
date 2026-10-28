@@ -115,7 +115,7 @@ Notes:
 | **Xavier** | None (pure managed WPF) | n/a | — |
 | **Aurora** | None beyond .NET + Skylark; the embedded app supplies its own | n/a | — |
 
-All engines target `.NET 10.0-windows` and ship for x86, x64, and ARM64. The .NET 10 runtime is bundled privately as `Sucrose.Runtime` — no system .NET install is required. See [System-Requirements](System-Requirements) and [Runtime-Dependencies](Runtime-Dependencies).
+All engines target `.NET 11.0-windows` and ship for x86, x64, and ARM64. The .NET 11 runtime is bundled privately as `Sucrose.Runtime` — no system .NET install is required. See [System-Requirements](System-Requirements) and [Runtime-Dependencies](Runtime-Dependencies).
 
 ## Hardware acceleration behavior
 

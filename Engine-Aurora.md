@@ -56,7 +56,7 @@ Aurora renders the **Application** type only. It explicitly **rejects URLs**: if
 
 ## Runtime requirements
 
-Aurora itself has **no extra native runtime** beyond Sucrose's bundled .NET 10 runtime (`Sucrose.Runtime`) and Skylark — it is pure managed (WPF) plus Skylark. However, the **embedded application** brings its own requirements: the program you run as the wallpaper must be installed/runnable and supplies whatever runtime it needs. Aurora targets `.NET 10.0-windows` and builds for x86, x64, and ARM64.
+Aurora itself has **no extra native runtime** beyond Sucrose's bundled .NET 11 runtime (`Sucrose.Runtime`) and Skylark — it is pure managed (WPF) plus Skylark. However, the **embedded application** brings its own requirements: the program you run as the wallpaper must be installed/runnable and supplies whatever runtime it needs. Aurora targets `.NET 11.0-windows` and builds for x86, x64, and ARM64.
 
 See [System-Requirements](System-Requirements) and [Runtime-Dependencies](Runtime-Dependencies).
 

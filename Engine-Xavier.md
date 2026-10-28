@@ -55,7 +55,7 @@ Xavier's window `switch` handles only the **Gif** case; any other type routed to
 
 ## Runtime requirements
 
-Xavier has **no extra native runtime** beyond Sucrose's privately bundled .NET 10 runtime (`Sucrose.Runtime`). There is no WebView2 runtime, no Visual C++ Redistributable, and no libmpv DLL. It targets `.NET 10.0-windows` (WPF + WinForms interop) and builds for x86, x64, and ARM64.
+Xavier has **no extra native runtime** beyond Sucrose's privately bundled .NET 11 runtime (`Sucrose.Runtime`). There is no WebView2 runtime, no Visual C++ Redistributable, and no libmpv DLL. It targets `.NET 11.0-windows` (WPF + WinForms interop) and builds for x86, x64, and ARM64.
 
 See [System-Requirements](System-Requirements) and [Runtime-Dependencies](Runtime-Dependencies).
 

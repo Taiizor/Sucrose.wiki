@@ -58,7 +58,7 @@ Vexana's window `switch` only handles the **Gif** case. If a type it cannot rend
 
 ## Runtime requirements
 
-Vexana has **no extra native runtime** beyond the .NET 10 runtime that Sucrose bundles privately (`Sucrose.Runtime`). There is no WebView2 runtime, no Visual C++ Redistributable, and no libmpv DLL to ship — unlike [Engine-MpvPlayer](Engine-MpvPlayer), [Engine-WebView](Engine-WebView), or [Engine-CefSharp](Engine-CefSharp). It targets `.NET 10.0-windows` (WPF + WinForms interop) and builds for x86, x64, and ARM64.
+Vexana has **no extra native runtime** beyond the .NET 11 runtime that Sucrose bundles privately (`Sucrose.Runtime`). There is no WebView2 runtime, no Visual C++ Redistributable, and no libmpv DLL to ship — unlike [Engine-MpvPlayer](Engine-MpvPlayer), [Engine-WebView](Engine-WebView), or [Engine-CefSharp](Engine-CefSharp). It targets `.NET 11.0-windows` (WPF + WinForms interop) and builds for x86, x64, and ARM64.
 
 See [System-Requirements](System-Requirements) and [Runtime-Dependencies](Runtime-Dependencies) for the full dependency picture.
 

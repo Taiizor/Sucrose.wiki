@@ -29,7 +29,7 @@ Pick any channel: the Microsoft Store (product ID `XP8JGPBHTJGLCQ`), a GitHub Re
 No. The installer requests `asInvoker` (no elevation) and installs per-user to `%LocalAppData%\Sucrose`. It writes only to your user profile and the `HKCU` registry hive. See [Installation](Installation).
 
 ### What are the system requirements?
-Windows (WPF), per-monitor-DPI aware, on x64, x86, or ARM64. Sucrose ships a trimmed private .NET 10 runtime (`Sucrose.Runtime`), so you do not need a system-wide .NET install. The installer itself needs **.NET Framework 4.8**. Web/Video engines additionally need the WebView2 runtime and the VC++ redistributable. See [System-Requirements](System-Requirements) and [Runtime-Dependencies](Runtime-Dependencies).
+Windows (WPF), per-monitor-DPI aware, on x64, x86, or ARM64. Sucrose ships a trimmed private .NET 11 runtime (`Sucrose.Runtime`), so you do not need a system-wide .NET install. The installer itself needs **.NET Framework 4.8**. Web/Video engines additionally need the WebView2 runtime and the VC++ redistributable. See [System-Requirements](System-Requirements) and [Runtime-Dependencies](Runtime-Dependencies).
 
 ### How does updating work?
 Auto-update is on by default. You can choose the update source (GitHub or Soferity), channel (Release or PreRelease), and how silently it runs (`Visible`, `SemiSilent`, `CompleteSilent`). See [Updating-Sucrose](Updating-Sucrose) and the internals in [Update-Internals](Update-Internals).

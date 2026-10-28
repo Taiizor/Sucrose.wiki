@@ -174,7 +174,7 @@ The `PropertiesType` enum (`Shared.Dependency/Enum/PropertiesType.cs`) — `Base
 
 ## Platform support
 
-All engines target `.NET 10.0-windows` (WPF + WinForms interop) and build for **x86, x64, ARM64**, each with separate output folders. Engine-specific notes:
+All engines target `.NET 11.0-windows` (WPF + WinForms interop) and build for **x86, x64, ARM64**, each with separate output folders. Engine-specific notes:
 
 - **MpvPlayer** ships its own `libmpv-{arch}.dll`; needs Windows 10 1607+ (Redstone 1).
 - **VlcPlayer** ships its own bundled libVLC (`VideoLAN.LibVLC.Windows`, one architecture per build); no OS-version check and no runtime download.
