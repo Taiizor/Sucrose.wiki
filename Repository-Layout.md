@@ -64,7 +64,7 @@ All three use the `.slnx` (XML-based) solution format. See [Building From Source
 | `src/Sucrose/Live/<EngineName>/<arch>/` | Per-engine build output. |
 | `src/Sucrose/Object/<Project>/` | Per-project intermediate (obj) output. |
 | `src/Sucrose/Package` | Publish output — `dotnet publish` per project lands here. |
-| `src/Sucrose/Package/Compressed/net10.0-windows/Sucrose-<arch>.7z` | The compressed app payload the Bundle installer embeds. |
+| `src/Sucrose/Package/Compressed/net11.0-windows/Sucrose-<arch>.7z` | The compressed app payload the Bundle installer embeds. |
 | `src/Sucrose/Bundle/<arch>` | The compiled installer `.exe`. |
 
 Everything under `src/Sucrose/` is generated; do not check it in or hand-edit it.

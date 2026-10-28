@@ -20,7 +20,7 @@ Sucrose ships almost everything it needs, but a few wallpaper engines depend on 
 
 | Dependency | Needed by | Minimum version | Bundled / auto-install | Link |
 |------------|-----------|-----------------|------------------------|------|
-| .NET 10 runtime | The whole app (all engines/services) | `10.0.12` (trimmed private runtime) | **Bundled** as `Sucrose.Runtime` — no system install needed | — |
+| .NET 11 runtime | The whole app (all engines/services) | `11.0.0-rc.3` (trimmed private runtime) | **Bundled** as `Sucrose.Runtime` — no system install needed | — |
 | .NET Framework 4.8 | The Bundle installer `.exe` only | `4.8.0.20220524` (Chocolatey dep) | Required to run the installer | https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48 |
 | Edge WebView2 runtime | `Sucrose.Live.WebView` engine | `131.0.2903.70` | **Auto-download offered** | https://go.microsoft.com/fwlink/p/?LinkId=2124703 |
 | Visual C++ Redistributable | `Sucrose.Live.CefSharp` engine | `14.40.33816.0` | **Auto-download offered** | https://aka.ms/vc14/vc_redist.&lt;arch&gt;.exe |
@@ -32,7 +32,7 @@ Sucrose ships almost everything it needs, but a few wallpaper engines depend on 
 
 ## .NET runtime (bundled)
 
-The Sucrose application targets **.NET 10.0-windows**, but you do **not** need a system-wide .NET install. The default publish is framework-dependent yet ships a **trimmed private runtime** in a `Sucrose.Runtime` folder next to the app, and every executable is configured to probe it (`AppHostDotnetRoot=..\Sucrose.Runtime`). The publish pipeline installs the **.NET SDK `10.0.112`** and trims it down to the `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App` shared frameworks (the .NET runtime, version `10.0.12`) the WPF apps need.
+The Sucrose application targets **.NET 11.0-windows**, but you do **not** need a system-wide .NET install. The default publish is framework-dependent yet ships a **trimmed private runtime** in a `Sucrose.Runtime` folder next to the app, and every executable is configured to probe it (`AppHostDotnetRoot=..\Sucrose.Runtime`). The publish pipeline installs the **.NET SDK `11.0.100-rc.3`** and trims it down to the `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App` shared frameworks (the .NET runtime, version `11.0.0-rc.3`) the WPF apps need.
 
 This means:
 
@@ -48,7 +48,7 @@ If you build a fully standalone copy (`-SelfContained true` in the publish scrip
 
 The **Bundle installer** (`Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe`) is itself a .NET Framework 4.8 application — it is the only part of Sucrose that needs the classic .NET Framework. Modern Windows 10/11 includes .NET Framework 4.8, so this is rarely a problem; the Chocolatey package nonetheless declares a hard dependency `dotnetfx >= 4.8.0.20220524`.
 
-If the installer won't launch, install .NET Framework 4.8 from `https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48` and run the installer again. The installed application (post-install) does **not** use .NET Framework — it uses the bundled .NET 10 runtime described above. See [Installation](Installation) and [Bundle-Installer-Internals](Bundle-Installer-Internals).
+If the installer won't launch, install .NET Framework 4.8 from `https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48` and run the installer again. The installed application (post-install) does **not** use .NET Framework — it uses the bundled .NET 11 runtime described above. See [Installation](Installation) and [Bundle-Installer-Internals](Bundle-Installer-Internals).
 
 ---
 

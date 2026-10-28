@@ -20,7 +20,7 @@ A reference of the terms, process names, file names, and identifiers used throug
 
 | Term | Definition |
 |------|------------|
-| **Sucrose** | The wallpaper engine itself: a free, open-source (GPL-3.0), multi-process WPF/.NET 10 live-wallpaper app for Windows. See [Home](Home). |
+| **Sucrose** | The wallpaper engine itself: a free, open-source (GPL-3.0), multi-process WPF/.NET 11 live-wallpaper app for Windows. See [Home](Home). |
 | **Portal** | The main settings/management window (`Sucrose.Portal`), built with WPF-UI + MVVM + DI. Hosts the Library, Store, and the settings pages. See [Portal-Interface-Tour](Portal-Interface-Tour). |
 | **Library** | Your collection of installed wallpapers, stored under `%AppData%\Sucrose\Library` (relocatable). See [Managing-Library](Managing-Library). |
 | **Store** | The in-app catalog of community wallpapers, served from a GitHub or Soferity backend. See [Using-Store](Using-Store). |

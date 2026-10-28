@@ -38,14 +38,14 @@ flowchart LR
 | `PlatformTarget` | x64 / x86 / ARM64 / "" | env `Platform` or `x64` | |
 | `SelfContained` | true / false | `false` | |
 | `RuntimeIdentifier` | win-x64 / win-x86 / win-arm64 / "" | derived from `PlatformTarget` | |
-| `TargetFramework` | string | auto-detected from first project (`net10.0-windows`) | |
+| `TargetFramework` | string | auto-detected from first project (`net11.0-windows`) | |
 | `PublishDir` | string | `..\src\Sucrose\Package` | |
 | `PublishBaseDir` | string | script dir (`.build`) | |
 | `MaxAttempts` | 1–10 | `3` | retry per project |
 | `RetryDelay` | 1–60 | `2` | seconds (README table says 2; the `.DESCRIPTION`/help text says 3 — actual default in code is **2**) |
 | `InstallRuntime` | true / false | `true` | bundle the trimmed private .NET runtime |
 | `CompressPackage` | true / false | `true` | produce the `.7z` |
-| `DotNetVersion` | string | `10.0.112` | .NET SDK version to install (provides the .NET runtime `10.0.12`) |
+| `DotNetVersion` | string | `11.0.100-rc.3` | .NET SDK version to install (provides the .NET runtime `11.0.0-rc.3`) |
 
 ## Usage examples
 
@@ -86,10 +86,10 @@ Each project is published into its own folder and the script retries on failure:
 
 After publishing `Sucrose.Live.CefSharp`, the function `Configure-CefSharpSubprocess` writes a custom `CefSharp.BrowserSubprocess.runtimeconfig.json` so the CefSharp subprocess uses the bundled private runtime rather than a machine-wide one:
 
-- `tfm = net10.0`, `rollForward = LatestMajor`, framework `Microsoft.NETCore.App` v`10.0.0`
-- `additionalProbingPaths = ../Sucrose.Runtime/shared/Microsoft.NETCore.App/10.0.0`
+- `tfm = net11.0`, `rollForward = LatestMajor`, framework `Microsoft.NETCore.App` v`11.0.0`
+- `additionalProbingPaths = ../Sucrose.Runtime/shared/Microsoft.NETCore.App/11.0.0`
 - `configProperties`: `DOTNET_ROOT = ../Sucrose.Runtime`, `DOTNET_MULTILEVEL_LOOKUP = 0`
-- (The version is clamped to the net6.0..net10.0 range.)
+- (The version is clamped to the net6.0..net11.0 range.)
 
 This is what lets the CefSharp browser subprocess resolve the same trimmed runtime as the rest of the app. See [Engine CefSharp](Engine-CefSharp) for the engine itself.
 
@@ -97,7 +97,7 @@ This is what lets the CefSharp browser subprocess resolve the same trimmed runti
 
 When `InstallRuntime=true` (the default), `Install-DotNetRuntime`:
 
-- Runs `.build/dotnet-install.ps1 -Version 10.0.112 -NoPath -Architecture <plat> -InstallDir <...\Sucrose.Runtime>`.
+- Runs `.build/dotnet-install.ps1 -Version 11.0.100-rc.3 -NoPath -Architecture <plat> -InstallDir <...\Sucrose.Runtime>`.
 - Output: `<PublishDir>\<tfm>\<plat>\Sucrose.Runtime`.
 
 `Remove-UnnecessaryRuntimeFiles` then trims that runtime:
@@ -106,7 +106,7 @@ When `InstallRuntime=true` (the default), `Install-DotNetRuntime`:
 - Deletes dirs: `templates`, `sdk-manifests`, `sdk`, `packs`, `shared\Microsoft.AspNetCore.App`.
 - Leaves `shared\Microsoft.NETCore.App` (and `Microsoft.WindowsDesktop.App`, which the WPF apps need; only AspNetCore is removed).
 
-This `Sucrose.Runtime` folder is the private runtime the apps probe at run time (e.g. `Sucrose.Update.csproj` sets `AppHostDotNetSearch=AppRelative`, `AppHostDotnetRoot=..\Sucrose.Runtime`). The net effect: **end users do not need a system-wide .NET 10 install.** Passing `-SelfContained true` produces a fully standalone publish that does not rely on `Sucrose.Runtime`.
+This `Sucrose.Runtime` folder is the private runtime the apps probe at run time (e.g. `Sucrose.Update.csproj` sets `AppHostDotNetSearch=AppRelative`, `AppHostDotnetRoot=..\Sucrose.Runtime`). The net effect: **end users do not need a system-wide .NET 11 install.** Passing `-SelfContained true` produces a fully standalone publish that does not rely on `Sucrose.Runtime`.
 
 ## Compression
 
@@ -125,7 +125,7 @@ The `-xr!Sucrose.Bundle -xr!Sucrose.Localizer` excludes mean those two folders a
 
 ## End-to-end build-and-ship order
 
-1. Run `.build/Sucrose.ps1 -PlatformTarget <arch>` → publishes the app, trims the runtime, and writes `src/Sucrose/Package/Compressed/net10.0-windows/Sucrose-<arch>.7z`.
+1. Run `.build/Sucrose.ps1 -PlatformTarget <arch>` → publishes the app, trims the runtime, and writes `src/Sucrose/Package/Compressed/net11.0-windows/Sucrose-<arch>.7z`.
 2. Build `Sucrose.Bundle` (`src/Sucrose.Bundle.slnx`) for the same `<arch>` → Costura.Fody merges dependencies and embeds the `.7z`, the 7-Zip binaries, the Checksum `Hashes.json`, and the Showcase → a single `Sucrose.Bundle.exe` in `src/Sucrose/Bundle/<arch>`.
 3. Rename/upload it as `Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe` to GitHub Releases / SourceForge / Soferity, then update the package-manager manifests (`.packages/...`) with the new SHA256 hashes.
 

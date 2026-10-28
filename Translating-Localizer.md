@@ -21,7 +21,7 @@
 
 `Sucrose.Localizer` lives in `src/Localizer/Sucrose.Localizer/` and has its **own solution**, `src/Sucrose.Localizer.slnx` (one of the project's three solutions — see [Repository Layout](Repository-Layout)). Project facts:
 
-- Targets `net10.0-windows` but with `UseWPF=false`; `OutputType=Exe`; defines the `LOCALIZER` preprocessor symbol.
+- Targets `net11.0-windows` but with `UseWPF=false`; `OutputType=Exe`; defines the `LOCALIZER` preprocessor symbol.
 - Package references: `Skylark`, `Skylark.Standard`, `CsvHelper`.
 - Output goes to `…/Localizer/{x86|x64|ARM64}`.
 

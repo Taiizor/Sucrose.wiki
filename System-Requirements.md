@@ -1,12 +1,12 @@
 # System Requirements
 
-Sucrose is a Windows-only WPF desktop application. It targets **.NET 10** and ships its own trimmed private .NET runtime, so you do **not** need a system-wide .NET install to run it. The only prerequisite for the *installer* itself is **.NET Framework 4.8**, and a couple of optional components (Microsoft Edge WebView2 runtime and the Visual C++ redistributable) are needed only by the web/video render engines. This page lists every requirement and which component each part of Sucrose depends on. To install, see [Installation](Installation); for the optional engine components, see [Runtime Dependencies](Runtime-Dependencies).
+Sucrose is a Windows-only WPF desktop application. It targets **.NET 11** and ships its own trimmed private .NET runtime, so you do **not** need a system-wide .NET install to run it. The only prerequisite for the *installer* itself is **.NET Framework 4.8**, and a couple of optional components (Microsoft Edge WebView2 runtime and the Visual C++ redistributable) are needed only by the web/video render engines. This page lists every requirement and which component each part of Sucrose depends on. To install, see [Installation](Installation); for the optional engine components, see [Runtime Dependencies](Runtime-Dependencies).
 
 ## Table of contents
 
 - [Operating system](#operating-system)
 - [Supported architectures](#supported-architectures)
-- [Application runtime (.NET 10)](#application-runtime-net-10)
+- [Application runtime (.NET 11)](#application-runtime-net-11)
 - [Installer runtime (.NET Framework 4.8)](#installer-runtime-net-framework-48)
 - [Engine-specific components](#engine-specific-components)
 - [Summary table](#summary-table)
@@ -37,10 +37,10 @@ Pick the build that matches your Windows installation. See [Choosing an architec
 
 ---
 
-## Application runtime (.NET 10)
+## Application runtime (.NET 11)
 
-- The app targets **.NET 10.0-windows**.
-- You do **not** need to install .NET 10 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs the .NET SDK `10.0.112` (which provides the .NET runtime `10.0.12`) into this folder.
+- The app targets **.NET 11.0-windows**.
+- You do **not** need to install .NET 11 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs the .NET SDK `11.0.100-rc.3` (which provides the .NET runtime `11.0.0-rc.3`) into this folder.
 - Net effect: a clean Windows install with no .NET present can still run Sucrose out of the box.
 
 > Building from source is different — that requires a .NET 11 preview SDK. See [Building From Source](Building-From-Source).
@@ -49,7 +49,7 @@ Pick the build that matches your Windows installation. See [Choosing an architec
 
 ## Installer runtime (.NET Framework 4.8)
 
-The **Bundle installer** (`Sucrose.Bundle`) is itself built on **.NET Framework 4.8** (separate from the .NET 10 app it installs). Every released installer is named `Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe`.
+The **Bundle installer** (`Sucrose.Bundle`) is itself built on **.NET Framework 4.8** (separate from the .NET 11 app it installs). Every released installer is named `Sucrose_Bundle_.NET_Framework_4.8_<arch>_<version>.exe`.
 
 - Windows 10/11 already include .NET Framework 4.8, so this is usually already present.
 - The **Chocolatey** package declares it as an explicit dependency: `dotnetfx >= 4.8.0.20220524` (Chocolatey installs it automatically if missing). The other package managers do not declare it.
