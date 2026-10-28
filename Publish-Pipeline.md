@@ -86,8 +86,8 @@ Each project is published into its own folder and the script retries on failure:
 
 After publishing `Sucrose.Live.CefSharp`, the function `Configure-CefSharpSubprocess` writes a custom `CefSharp.BrowserSubprocess.runtimeconfig.json` so the CefSharp subprocess uses the bundled private runtime rather than a machine-wide one:
 
-- `tfm = net11.0`, `rollForward = LatestMajor`, framework `Microsoft.NETCore.App` v`11.0.0`
-- `additionalProbingPaths = ../Sucrose.Runtime/shared/Microsoft.NETCore.App/11.0.0`
+- `tfm = net11.0`, `rollForward = LatestMajor`, framework `Microsoft.NETCore.App` (extracted from `Sucrose.Live.CefSharp.runtimeconfig.json`, defaulting to `11.0.0`)
+- `additionalProbingPaths = ../Sucrose.Runtime/shared/Microsoft.NETCore.App/<version>`
 - `configProperties`: `DOTNET_ROOT = ../Sucrose.Runtime`, `DOTNET_MULTILEVEL_LOOKUP = 0`
 - (The version is clamped to the net6.0..net11.0 range.)
 
