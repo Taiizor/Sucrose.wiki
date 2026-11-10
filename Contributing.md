@@ -93,7 +93,7 @@ A common misconception: there is **no automated full-app build or release CI**. 
 
 | Workflow | Trigger | What it does |
 |----------|---------|--------------|
-| `codeql-analysis.yml` | push/PR to `develop`, and nightly (`cron: '0 0 * * *'`) on `windows-2022` | CodeQL analysis, language matrix **`csharp`** only. Builds **only 7 `src/Library/` projects**: `Pipe, Memory, Signal, Manager, Resources, Transmission, XamlAnimatedGif` (`Mpv.NET` is excluded). Uses .NET `11.0.x` quality `preview`; restore + build with `-p:UseSharedCompilation=false`. |
+| `codeql-analysis.yml` | push/PR to `develop`, and nightly (`cron: '0 0 * * *'`) on `windows-2022` | CodeQL analysis, language matrix **`csharp`** only. Builds **only 7 `src/Library/` projects**: `Pipe, Memory, Signal, Manager, Resources, Transmission, XamlAnimatedGif` (`Mpv.NET` is excluded). Uses .NET `11.0.x`; restore + build with `-p:UseSharedCompilation=false`. |
 | `congratulations.yml` | first-time contributor's first issue or first PR to `develop` | Posts a welcome comment (via `actions/first-interaction@v3`) with the PR checklist below. |
 
 **Consequences for contributors:**

@@ -45,7 +45,7 @@ flowchart LR
 | `RetryDelay` | 1–60 | `2` | seconds (README table says 2; the `.DESCRIPTION`/help text says 3 — actual default in code is **2**) |
 | `InstallRuntime` | true / false | `true` | bundle the trimmed private .NET runtime |
 | `CompressPackage` | true / false | `true` | produce the `.7z` |
-| `DotNetVersion` | string | `11.0.100-rc.3.26522.148` | .NET SDK version to install (provides the .NET runtime `11.0.0-rc.3.26522.148`) |
+| `DotNetVersion` | string | `11.0.100` | .NET SDK version to install (provides the .NET runtime `11.0.0`) |
 
 ## Usage examples
 
@@ -97,7 +97,7 @@ This is what lets the CefSharp browser subprocess resolve the same trimmed runti
 
 When `InstallRuntime=true` (the default), `Install-DotNetRuntime`:
 
-- Runs `.build/dotnet-install.ps1 -Version 11.0.100-rc.3.26522.148 -NoPath -Architecture <plat> -InstallDir <...\Sucrose.Runtime>`.
+- Runs `.build/dotnet-install.ps1 -Version 11.0.100 -NoPath -Architecture <plat> -InstallDir <...\Sucrose.Runtime>`.
 - Output: `<PublishDir>\<tfm>\<plat>\Sucrose.Runtime`.
 
 `Remove-UnnecessaryRuntimeFiles` then trims that runtime:

@@ -40,10 +40,10 @@ Pick the build that matches your Windows installation. See [Choosing an architec
 ## Application runtime (.NET 11)
 
 - The app targets **.NET 11.0-windows**.
-- You do **not** need to install .NET 11 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs the .NET SDK `11.0.100-rc.3.26522.148` (which provides the .NET runtime `11.0.0-rc.3.26522.148`) into this folder.
+- You do **not** need to install .NET 11 yourself. Sucrose ships a **trimmed private .NET runtime** in a folder named `Sucrose.Runtime` next to the binaries, and every Sucrose process is configured to probe that folder (via `DOTNET_ROOT`, `DOTNET_MULTILEVEL_LOOKUP=0`, and `DOTNET_ROLL_FORWARD=LatestMajor`). The publish pipeline installs the .NET SDK `11.0.100` (which provides the official .NET runtime `11.0.0`) into this folder.
 - Net effect: a clean Windows install with no .NET present can still run Sucrose out of the box.
 
-> Building from source is different — that requires a .NET 11 preview SDK. See [Building From Source](Building-From-Source).
+> Building from source is different — that requires the .NET 11 SDK. See [Building From Source](Building-From-Source).
 
 ---
 
@@ -93,4 +93,4 @@ See [Runtime Dependencies](Runtime-Dependencies) and the per-engine pages ([Engi
 - [Runtime Dependencies](Runtime-Dependencies) — WebView2 and VC++ details and links.
 - [Engines Overview](Engines-Overview) — which engine each wallpaper type uses.
 - [Quick Start](Quick-Start) — apply your first wallpaper.
-- [Building From Source](Building-From-Source) — the .NET 11 preview SDK build prerequisites.
+- [Building From Source](Building-From-Source) — the .NET 11 SDK build prerequisites.
