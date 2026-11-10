@@ -19,7 +19,7 @@ This page is the developer's guide to compiling Sucrose locally. It covers the r
 
 | Requirement | Detail |
 |-------------|--------|
-| **SDK** | A **.NET 11 SDK** (`11.0.100` or newer). `global.json` pins `"version": "11.0.0"` with `"allowPrerelease": true` and `"rollForward": "latestMajor"`. CI uses `dotnet-version: 11.0.x`. |
+| **SDK** | A **.NET 11 SDK** (`11.0.100` or newer). `global.json` pins `"version": "11.0.0"` with `"allowPrerelease": true` and `"rollForward": "latestMajor"`. CI uses `dotnet-version: 11.0.x`, `dotnet-quality: preview`. |
 | **Target framework (app)** | `net11.0-windows` (set via `TargetFrameworks` in `Directory.Build.props`). The .NET 11 SDK *builds* the .NET 11 target. |
 | **Target framework (installer)** | `net48` (.NET Framework 4.8) — only the `Sucrose.Bundle` installer project uses this; you also need the .NET Framework 4.8 targeting pack to build it. |
 | **OS** | Windows (WPF, Windows-only). |
@@ -103,7 +103,7 @@ This is a frequent source of confusion. **No CI job builds the full solution.** 
 - `.github/workflows/codeql-analysis.yml` runs on push/PR to `develop` and nightly (`cron: '0 0 * * *'`), on `windows-2022`, language matrix `csharp` only.
 - It builds a matrix of **only 7 `src/Library/` projects**: `Pipe`, `Memory`, `Signal`, `Manager`, `Resources`, `Transmission`, `XamlAnimatedGif`. **`Mpv.NET` is excluded** (commented out).
 - It does **not** build the executables, engines, the Portal, or the full solution.
-- It uses .NET `11.0.x`, restores and builds with `-p:UseSharedCompilation=false`, and suppresses these warnings: `CS0067, CS0108, CS0109, CS0114, CS0169, CS0414, CS0618, CS0649, CS8632, CA1416, NU5104, NETSDK1138, SYSLIB0003`.
+- It uses .NET `11.0.x` quality `preview`, restores and builds with `-p:UseSharedCompilation=false`, and suppresses these warnings: `CS0067, CS0108, CS0109, CS0114, CS0169, CS0414, CS0618, CS0649, CS8632, CA1416, NU5104, NETSDK1138, SYSLIB0003`.
 
 The practical consequence: a change that breaks an engine, the Portal, or a shared project **will still pass CI**. Reviewers and contributors must build locally. Full-app builds happen only locally or via the publish pipeline. The other workflows (`congratulations.yml`) do not build the app.
 
